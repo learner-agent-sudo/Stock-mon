@@ -25,8 +25,9 @@ from datetime import date, datetime, timedelta, timezone
 from html import escape
 from typing import Any
 
-from ..data_layer.holdings_13f import (business_days_before, business_days_early, filing_deadline,
-                                       next_quarter_end, quarter_end_on_or_before, quarter_label)
+from ..data_layer.holdings_13f import (LATE_GRACE_DAYS, business_days_before, business_days_early,
+                                       filing_deadline, next_quarter_end, quarter_end_on_or_before,
+                                       quarter_label)
 from .timefmt import fmt_et
 
 ACTIONS = ["NEW", "ADD", "TRIM", "EXIT"]  # index = action code in the payload
@@ -299,14 +300,16 @@ def filing_calendar(dataset: dict[str, Any]) -> dict | None:
     {q, end, due, open, built, scan, rows: {investor id: {fl, ue, nx}}}
       q/end/due = the next quarter to be reported, its quarter end and its
                   13F deadline (weekends and federal holidays rolled forward)
-      open      = its filing window is open now (some may have filed it)
+      open      = its filing window is open now, or closed less than
+                  LATE_GRACE_DAYS ago (some may have filed it)
       scan      = the first Saturday rebuild after the deadline
       fl        = [[quarter, filed date, days before that quarter's deadline]], newest first
       ue        = median days before the deadline they file (negative = late)
       nx        = ["filed", date] for the upcoming quarter, ["exp", date] = the
                   deadline minus their median lead in *business* days (filing
                   "the business day before" lands on a Friday when the deadline
-                  is a Tuesday after a holiday Monday), ["stale"] for a filer
+                  is a Tuesday after a holiday Monday), ["late"] for one that
+                  hasn't filed a deadline that just passed, ["stale"] for a filer
                   that seems to have stopped, or ["none"]
     """
     investors = dataset.get("investors", [])
@@ -315,9 +318,13 @@ def filing_calendar(dataset: dict[str, Any]) -> dict | None:
     except (KeyError, TypeError, ValueError):
         built = datetime.now(timezone.utc).date()
     recent = quarter_end_on_or_before(built)
-    is_open = built <= filing_deadline(recent)
+    # Stay on the quarter that just closed until filers who missed its deadline
+    # are marked stale (mark_stale's grace), so a build the day after the
+    # deadline doesn't jump ahead to a quarter nobody can have filed yet.
+    is_open = built <= filing_deadline(recent) + timedelta(days=LATE_GRACE_DAYS)
     upcoming = recent if is_open else next_quarter_end(recent)
     due = filing_deadline(upcoming)
+    overdue = built > due
     rows = {}
     for n, i in enumerate(investors):
         fl, bd = [], []
@@ -338,6 +345,8 @@ def filing_calendar(dataset: dict[str, Any]) -> dict | None:
             nx = ["filed", fl[0][1]]
         elif i.get("status") != "ok":
             nx = ["stale" if i.get("status") == "stale" else "none"]
+        elif overdue:
+            nx = ["late"]
         else:
             nx = ["exp", business_days_before(due, sorted(bd)[len(bd) // 2]).isoformat()]
         rows[n] = {"fl": fl, "ue": ue, "nx": nx}
@@ -626,6 +635,7 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.78rem}
 .chart .dl{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3}
 .chart .cal-now{fill:var(--accent);stroke:var(--card);stroke-width:1.5}
 .chart .cal-past{fill:var(--ink2);opacity:.45}
+.chart .cal-past.pt-dim{opacity:.15}
 .chart .hrow{fill:var(--line2);pointer-events:none}
 .legend .dot.now{background:var(--accent)} .legend .dot.past{background:var(--ink2);opacity:.45}
 .legend .ln.dl{border-top:1px dashed var(--ink2)}
@@ -1860,7 +1870,7 @@ function earlyTxt(e){
   var a = Math.abs(e), d = a + (a === 1 ? ' day' : ' days');
   return e > 0 ? d + ' before the deadline' : d + ' late';
 }
-function nextTxt(nx){ return nx[0] === 'filed' ? 'filed ' + fmtD(nx[1]) : nx[0] === 'exp' ? '≈ ' + fmtD(nx[1]) : nx[0] === 'stale' ? 'stopped?' : '—'; }
+function nextTxt(nx){ return nx[0] === 'filed' ? 'filed ' + fmtD(nx[1]) : nx[0] === 'exp' ? '≈ ' + fmtD(nx[1]) : nx[0] === 'late' ? 'late' : nx[0] === 'stale' ? 'stopped?' : '—'; }
 function calIds(){  // the investor group picked above, incl. stale filers, earliest filers first
   var ids = [];
   INV.forEach(function(v, i){
@@ -1879,6 +1889,7 @@ function calTip(i){
     r.fl.forEach(function(f){ t.appendChild(el('div', 'tr', f[0] + ' · filed ' + fmtD(f[1], true, true) + ' · ' + earlyTxt(f[2]))); });
     if (r.nx[0] === 'exp') t.appendChild(el('div', 'tr', 'Next (' + CAL.q + '): expected ' + fmtD(r.nx[1], true) + ', due ' + fmtD(CAL.due, true)));
     else if (r.nx[0] === 'filed') t.appendChild(el('div', 'tr', CAL.q + ' already filed ' + fmtD(r.nx[1], true)));
+    else if (r.nx[0] === 'late') t.appendChild(el('div', 'tr', 'No ' + CAL.q + ' 13F found yet — it was due ' + fmtD(CAL.due, true)));
     if (!v.ok) t.appendChild(el('div', 'tr', v.det));
   };
 }
@@ -1890,9 +1901,13 @@ function renderTiming(){
   function add(txt, bold){ lead.appendChild(bold ? el('b', null, txt) : document.createTextNode(txt)); }
   if (CAL.open) {
     var nf = cur.filter(function(i){ return CAL.rows[i].nx[0] === 'filed'; }).length;
-    add(CAL.q + ' filings are coming in: ', true); add(nf + ' of ' + cur.length, true);
-    add(' of these investors have filed; the rest are due by '); add(fmtD(CAL.due, true, true), true);
-    add(' (' + rel(daysFrom(CAL.due)) + ').');
+    var over = daysFrom(CAL.due) < 0;
+    add(CAL.q + ' filings ' + (over ? 'were due ' : 'are coming in: '), true);
+    if (over) { add(fmtD(CAL.due, true, true), true); add(' (' + rel(daysFrom(CAL.due)) + '): '); }
+    add(nf + ' of ' + cur.length, true);
+    if (over) add(' of these investors have filed so far; the rest may be late or filing under another name.');
+    else { add(' of these investors have filed; the rest are due by '); add(fmtD(CAL.due, true, true), true);
+           add(' (' + rel(daysFrom(CAL.due)) + ').'); }
   } else {
     add('Positions on this page are as of '); add(fmtD(CAL.asof, false, true), true);
     add(' (' + CAL.asq + ', ' + rel(daysFrom(CAL.asof)) + '). The next batch — '); add(CAL.q + ' holdings, to ' + fmtD(CAL.end, false, true), true);
@@ -1920,12 +1935,13 @@ function renderTiming(){
                     'When each investor filed their recent 13Fs, in days before each deadline');
   var EMAX = 46, EMIN = -4;  // left edge ≈ the quarter end; right edge = a few days late
   function X(e){ return F.L + (EMAX - Math.max(EMIN, Math.min(EMAX, e))) / (EMAX - EMIN) * (F.R - F.L); }
+  var narrow = X(0) - X(15) < 50;  // phone width: "15 days" and "deadline" would collide
   [45, 30, 15].forEach(function(e){
     S('line', {x1: X(e), x2: X(e), y1: F.T - 4, y2: F.B, 'class': 'gl'}, F.svg);
-    stext(F.svg, X(e), F.B + 14, e + ' days', 'tick', 'middle');
+    stext(F.svg, X(e), F.B + 14, e + (narrow ? 'd' : ' days'), 'tick', 'middle');
   });
   S('line', {x1: X(0), x2: X(0), y1: F.T - 4, y2: F.B, 'class': 'dl'}, F.svg);
-  stext(F.svg, X(0), F.B + 14, 'deadline', 'tick', 'middle');
+  stext(F.svg, X(0), F.B + 14, narrow ? 'due' : 'deadline', 'tick', 'middle');
   stext(F.svg, F.W - 2, 12, 'next ' + CAL.q, 'tick', 'end');
   // Row highlight (hidden until hover; the SVG draws overflow, so it can't
   // just be parked off-canvas).

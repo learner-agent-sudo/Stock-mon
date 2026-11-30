@@ -42,6 +42,7 @@ BUDGET_SEC = 300               # per run; the first backfill spans a few runs
 XML_ERA_START = "2013-06-30"   # 13F information tables are XML from Q2 2013
 SUBMISSIONS_PAGE_URL = "https://data.sec.gov/submissions/{name}"
 MAX_GAP_DAYS = 100             # consecutive quarter-ends are 90-92 days apart
+MOVED_IN_RATIO = 10            # a book this many times its previous quarter's moved in (see series)
 # Split detection. A k-for-1 split shows as a quarter-end price ~1/k of the
 # one before (times whatever the stock did that quarter) and share counts
 # that are exactly k times bigger for every holder who didn't trade. A
@@ -264,12 +265,20 @@ def series(inv, entry: dict | None) -> tuple[list[str], dict[str, dict]]:
     if inv.prior_as_of and inv.prior:
         q[inv.prior_as_of] = compact(inv.prior)
     dates = sorted(d for d in q if inv.as_of and d <= inv.as_of)
+    hold = {d: prices_of(q[d]) for d in dates}
+
+    def book(d: str) -> float:
+        return sum(s * (p or 0) for s, p in hold[d].values())
     run: list[str] = dates[-1:]
     for d in reversed(dates[:-1]):
-        if _days(d, run[0]) > MAX_GAP_DAYS:
+        # A gap ends the run, and so does a book that jumps MOVED_IN_RATIO x
+        # in one quarter: that is a portfolio moved in from another filer
+        # entity (Pershing Square Inc. filed one-stock stubs until Q2'26),
+        # and positions it brought along were bought before, not that quarter.
+        if _days(d, run[0]) > MAX_GAP_DAYS or book(d) * MOVED_IN_RATIO < book(run[0]):
             break
         run.insert(0, d)
-    return run, {d: prices_of(q[d]) for d in run}
+    return run, {d: hold[d] for d in run}
 
 
 def indexes(all_series: list[tuple[list[str], dict]]) -> tuple[dict, dict]:

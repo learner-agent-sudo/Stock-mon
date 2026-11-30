@@ -72,6 +72,8 @@ def filings(cik: int) -> tuple[str, list[dict]]:
 
 def describe(cik: int, name_hint: str = "") -> tuple[str, str] | None:
     entity, rows = filings(cik)
+    if entity.startswith("(HTTP"):  # couldn't check it — say so rather than drop it
+        return "", f"CIK {cik:>8}  {name_hint}  NOT CHECKED {entity} - rerun"
     hr = [r for r in rows if r["form"] == "13F-HR"]
     if not hr and name_hint:
         return None
@@ -110,7 +112,7 @@ def main(argv: list[str]) -> int:
         found.sort(reverse=True)  # most recent 13F-HR first
         for _, text in found:
             print(text)
-        print(f"({len(found)} of {len(matches)} matching entities have filed a 13F-HR)")
+        print(f"({sum(1 for d, _ in found if d)} of {len(matches)} matching entities have filed a 13F-HR)")
     return 0
 
 

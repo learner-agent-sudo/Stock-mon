@@ -250,7 +250,8 @@ def us_federal_holidays(year: int) -> set[date]:
 
 
 def is_business_day(d: date) -> bool:
-    return d.weekday() < 5 and d not in _holidays(d.year)
+    # New Year's Day on a Saturday is observed on Dec 31 of the year before.
+    return d.weekday() < 5 and d not in _holidays(d.year) and d not in _holidays(d.year + 1)
 
 
 def business_days_early(filed: date, due: date) -> int:

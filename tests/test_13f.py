@@ -298,6 +298,11 @@ def test_history_series_and_helpers():
     dates, hold = hh.series(inv, entry)
     assert dates == ["2025-12-31", "2026-03-31", "2026-06-30"]
     assert hold["2026-06-30"]["C"] == (10, 10.0)
+    # A book that grows 10x+ in a quarter moved in from another filer entity
+    # (Pershing Square Inc.'s one-stock stubs): the run starts after the jump.
+    stub = {"q": {"2025-12-31": {"h": {"C": [1, 3]}}}}                  # $3 vs $40 next quarter
+    assert hh.series(inv, stub)[0] == ["2026-03-31", "2026-06-30"]
+    assert hh.series(inv, {"q": {"2025-12-31": {"h": {"C": [1, 4]}}}})[0][0] == "2025-12-31"
     # A CUSIP change looks like an exit + a new position of the same issuer.
     inv.prior = {"OLD": {"issuer": "ACME CORP", "shares": 5, "value": 50}}
     inv.latest = {"NEW": {"issuer": "ACME CORP NEW", "shares": 5, "value": 50}}
@@ -390,6 +395,9 @@ def test_filing_deadlines_and_quarters():
     assert h.business_days_before(date(2027, 2, 16), 0) == date(2027, 2, 16)
     assert h.business_days_before(date(2027, 2, 16), 1) == date(2027, 2, 12)    # skips Presidents' Day
     assert h.business_days_before(date(2027, 2, 16), -1) == date(2027, 2, 17)
+    # New Year's Day on a Saturday is observed on Friday Dec 31 the year before.
+    assert not h.is_business_day(date(2027, 12, 31)) and not h.is_business_day(date(2021, 12, 31))
+    assert h.is_business_day(date(2026, 12, 31))
 
 
 def test_filing_timing_uses_first_filing():
@@ -464,6 +472,17 @@ def test_filing_calendar_payload():
                                    "as_of": "2026-12-31", "investors": investors})
     assert opened["open"] and opened["q"] == "Q4'26"
     assert opened["rows"][1]["nx"] == ["filed", "2027-01-30"] and opened["rows"][0]["nx"][0] == "exp"
+    # The day after the deadline, stay on Q4 (late filers still count as current
+    # until mark_stale's grace runs out) instead of jumping to Q1'27...
+    late = page.filing_calendar({"generated_at": "2027-02-18T12:00:00+00:00",
+                                 "as_of": "2026-12-31", "investors": investors})
+    assert late["open"] and late["q"] == "Q4'26" and late["due"] == "2027-02-16"
+    assert late["rows"][0]["nx"] == ["late"] and late["rows"][1]["nx"][0] == "filed"
+    assert late["rows"][2]["nx"] == ["stale"]
+    # ...and move on once it has (Feb 16 + 3 days).
+    nxt = page.filing_calendar({"generated_at": "2027-02-20T12:00:00+00:00",
+                                "as_of": "2026-12-31", "investors": investors})
+    assert not nxt["open"] and nxt["q"] == "Q1'27" and nxt["due"] == "2027-05-17"
     # Archives from before filing dates were recorded: no card.
     assert page.filing_calendar({"generated_at": "2026-11-24T03:00:00+00:00", "as_of": "2026-09-30",
                                  "investors": [inv("X", "2026-09-30", [])]}) is None

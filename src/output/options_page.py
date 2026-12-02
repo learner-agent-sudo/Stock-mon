@@ -28,7 +28,7 @@ def payload(dataset: dict) -> dict:
             short.append([s["s"], s.get("x"), s.get("m")])
         elif status == "none":
             none.append(s["s"])
-        else:
+        elif s.get("s"):
             err.append([s["s"], s.get("why") or "error"])
     return {"built": dataset.get("built_at"), "snap": dataset.get("snapshot"),
             "rule": {"rate": BENCH_RATE, "per": BENCH_MONTHS, "min": MIN_MONTHS,
@@ -106,6 +106,10 @@ tr.none td{color:var(--muted)}
 .chip.p{color:#69f0ae;border-color:#2e7d53;background:#1a3a2a}
 .chip.f{color:#ff8a80;border-color:#7d2e2e;background:#3a1a1a}
 .chip.o{color:var(--accent);border-color:#7a4a00;background:#2a1d0a}
+.chip.n{color:var(--ink2);border-color:var(--line);background:var(--card2);font-weight:600}
+td .chip{margin-left:.15rem}
+.detail td .chip{margin-left:0}
+button.link{font:inherit;background:none;border:0;padding:0;color:var(--muted);cursor:pointer;text-decoration:underline dotted}
 td.detail{padding:.5rem .4rem .8rem;background:var(--card2);text-align:left;white-space:normal}
 .detail table{font-size:.7rem}
 .detail tr.cut td{background:#1a2a1a}
@@ -130,6 +134,7 @@ footer{color:var(--faint);font-size:.66rem;margin-top:1rem;border-top:1px solid 
   td,th{padding:.3rem .2rem}
   .nm{max-width:5.5rem}
 }
+@media (max-width:340px){ .pk{display:none} .nm{max-width:4.3rem} }
 """
 
 PAGE = """<!doctype html>
@@ -165,7 +170,7 @@ PAGE = """<!doctype html>
 JS = r"""
 'use strict';
 var LS = 'stockmon.options.k', INFO = 'stock-mon page lock v1';
-var D = null, st = {grp: 'all', pass: true, sort: 'lev', q: '', open: {}};
+var D = null, CW = 0, st = {grp: 'all', pass: true, sort: 'lev', q: '', open: {}};
 
 function $(id){ return document.getElementById(id); }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -226,14 +231,22 @@ function evalStock(s, today){
             cost: cost, pass: cost < bench, age: age, old: age == null || age > R.old,
             mv: a[7] ? s.p / a[7] - 1 : null};
   });
+  // Same as cutoff() in options_leaps.py: the cut-off comes from recent
+  // trades (all, if none is recent); any strike under the benchmark, however
+  // old its trade, still makes the stock pass, but only as "weak".
   var use = rows.filter(function(r){ return !r.old; });
   if (!use.length) use = rows;
-  var cut = null, broken = false, best = null;
+  var cut = null, broken = false, best = null, top = null;
   use.forEach(function(r){
     if (r.pass) { if (broken) r.odd = true; else cut = r; } else broken = true;
-    if (!best || r.cost < best.cost) best = r;
   });
-  return {s: s, months: months, bench: bench, rows: rows, cut: cut, best: best,
+  rows.forEach(function(r){
+    if (!best || r.cost < best.cost) best = r;
+    if (r.pass && (!top || r.k > top.k)) top = r;
+  });
+  if (cut) top = cut;
+  return {s: s, months: months, bench: bench, rows: rows, cut: cut, top: top, best: best,
+          kind: !top ? 'none' : top === cut && !cut.old ? 'cut' : 'weak',
           eligible: months != null && months >= R.min};
 }
 
@@ -254,10 +267,16 @@ function etTime(iso){
 
 // ---- page ------------------------------------------------------------------
 function render(){
-  var today = localToday(), main = clear($('main'));
+  var fid = document.activeElement && document.activeElement.id;
+  var main = $('main');
+  CW = main.clientWidth || CW;   // before clearing (see redraw)
+  var today = localToday();
+  clear(main);
   var all = D.st.map(function(s){ return evalStock(s, today); });
   var elig = all.filter(function(e){ return e.eligible; });
   var late = all.filter(function(e){ return !e.eligible; });
+  var skipped = late.map(function(e){ return e.s.s; }).concat(D.short.map(function(a){ return a[0]; }), D.none,
+    D.err.map(function(a){ return a[0]; }));
 
   var rule = main.appendChild(el('div', 'card rule'));
   var r1 = rule.appendChild(el('div'));
@@ -271,60 +290,75 @@ function render(){
   r2.style.marginTop = '.3rem';
   r2.textContent = 'Each stock’s longest call expiry, if it is at least ' + D.rule.min + ' months away. Months counted from ' +
     dfmt(iso(today), true) + ' (this device’s date, like TODAY()). ' +
-    'Option price = last trade; trades more than ' + D.rule.old + ' days older than the stock price are “old” and don’t set the cut-off.';
+    'Option price = last trade. A trade more than ' + D.rule.old + ' days older than the stock price is “old”: it still counts, ' +
+    'but doesn’t set the cut-off, and a stock that passes only on old or out-of-line trades is marked and listed after the rest.';
 
   var ctl = main.appendChild(el('div', 'ctl'));
   var seg = ctl.appendChild(el('div', 'seg'));
   [['all', 'All'], ['H', 'Holdings'], ['W', 'Watchlist']].forEach(function(o){
     var b = seg.appendChild(el('button', null, o[1]));
+    b.id = 'g-' + o[0];
     b.setAttribute('aria-pressed', st.grp === o[0]);
     b.onclick = function(){ st.grp = o[0]; render(); };
   });
   var tg = ctl.appendChild(el('label', 'tg'));
-  var cb = tg.appendChild(el('input')); cb.type = 'checkbox'; cb.checked = st.pass;
+  var cb = tg.appendChild(el('input')); cb.type = 'checkbox'; cb.checked = st.pass; cb.id = 'f-pass';
   cb.onchange = function(){ st.pass = cb.checked; render(); };
   tg.appendChild(document.createTextNode('only stocks with a pass'));
   var sel = ctl.appendChild(el('select'));
+  sel.id = 'f-sort';
   sel.setAttribute('aria-label', 'Sort');
   [['lev', 'Sort: cut-off strike, % of price'], ['room', 'Sort: room under benchmark'], ['sym', 'Sort: symbol']].forEach(function(o){
     var op = sel.appendChild(el('option', null, o[1])); op.value = o[0]; op.selected = st.sort === o[0];
   });
   sel.onchange = function(){ st.sort = sel.value; render(); };
   var q = ctl.appendChild(el('input')); q.type = 'search'; q.placeholder = 'symbol'; q.value = st.q; q.size = 8;
+  q.id = 'f-q';
   q.setAttribute('aria-label', 'Find a symbol');
-  q.oninput = function(){ st.q = q.value.trim().toUpperCase(); drawTable(); };
+  q.oninput = function(){ st.q = q.value.trim().toUpperCase(); redraw(); };
 
   var sum = main.appendChild(el('div', 'sum'));
   var box = main.appendChild(el('div', 'tscroll'));
+  var TIER = {cut: 0, weak: 1, none: 2};
 
+  // Measure before rebuilding, then swap the table in one step: reading a
+  // size halfway through a rebuild lays out a short page and loses the scroll.
+  function redraw(){ CW = box.clientWidth || CW; drawTable(); }
   function drawTable(){
+    var inGrp = function(e){ return st.grp === 'all' || e.s.c === st.grp; };
+    // A search looks at every screened stock, passing or not.
     var rows = elig.filter(function(e){
-      return (st.grp === 'all' || e.s.c === st.grp) && (!st.pass || e.cut) && (!st.q || e.s.s.indexOf(st.q) === 0);
+      return inGrp(e) && (st.q ? e.s.s.indexOf(st.q) === 0 : !st.pass || e.top);
     });
-    var nPass = elig.filter(function(e){ return e.cut && (st.grp === 'all' || e.s.c === st.grp); }).length;
-    var nGrp = elig.filter(function(e){ return st.grp === 'all' || e.s.c === st.grp; }).length;
+    var nPass = elig.filter(function(e){ return e.top && inGrp(e); }).length;
+    var nWeak = elig.filter(function(e){ return e.kind === 'weak' && inGrp(e); }).length;
+    var nGrp = elig.filter(inGrp).length;
     clear(sum);
     sum.appendChild(el('b', null, nPass + ' of ' + nGrp));
-    sum.appendChild(document.createTextNode(' stocks with a 2-year+ call have at least one strike under the benchmark.'));
+    sum.appendChild(document.createTextNode(' stocks with a 2-year+ call have at least one strike under the benchmark' +
+      (nWeak ? '; ' + nWeak + ' of them only on old or out-of-line trades (marked).' : '.')));
     rows.sort(function(a, b){
       if (st.sort === 'sym') return a.s.s.localeCompare(b.s.s);
-      if (!!a.cut !== !!b.cut) return a.cut ? -1 : 1;
-      if (!a.cut) return (a.best ? a.best.cost - a.bench : 9) - (b.best ? b.best.cost - b.bench : 9);
-      if (st.sort === 'room') return (b.bench - b.cut.cost) - (a.bench - a.cut.cost);
-      return b.cut.k / b.s.p - a.cut.k / a.s.p;
+      if (a.kind !== b.kind) return TIER[a.kind] - TIER[b.kind];
+      if (!a.top) return (a.best ? a.best.cost - a.bench : 9) - (b.best ? b.best.cost - b.bench : 9);
+      if (st.sort === 'room') return (b.bench - b.top.cost) - (a.bench - a.top.cost);
+      return b.top.k / b.s.p - a.top.k / a.s.p;
     });
-    var t = clear(box).appendChild(el('table'));
+    var t = el('table');
     var hr = t.appendChild(el('thead')).appendChild(el('tr'));
     [['Stock'], ['Price', 'hm'], ['Expiry'], ['Bench'], ['Cut-off', null, ' strike'], ['Cost %'], ['Room, pts', 'hm'], ['Leverage', 'hm'], ['Last trade', 'hm']]
       .forEach(function(h){ var th = hr.appendChild(el('th', h[1] || null, h[0])); if (h[2]) th.appendChild(el('span', 'hm', h[2])); });
     var tb = t.appendChild(el('tbody'));
     if (!rows.length) {
-      var tr0 = tb.appendChild(el('tr')), td0 = tr0.appendChild(el('td', 'dim', st.q ? 'No match.' : 'Nothing to show for this filter.'));
+      var miss = st.q && skipped.some(function(x){ return x.indexOf(st.q) === 0; });
+      var tr0 = tb.appendChild(el('tr')), td0 = tr0.appendChild(el('td', 'dim',
+        !st.q ? 'Nothing to show for this filter.' : miss ? 'Not screened — see the list below the table.' : 'No match.'));
       td0.colSpan = 9;
     }
     rows.forEach(function(e){
-      var s = e.s, c = e.cut, tr = tb.appendChild(el('tr', 'st' + (c ? '' : ' none') + (st.open[s.s] ? ' open' : '')));
+      var s = e.s, c = e.top, tr = tb.appendChild(el('tr', 'st' + (c ? '' : ' none') + (st.open[s.s] ? ' open' : '')));
       tr.tabIndex = 0;
+      tr.setAttribute('data-s', s.s);
       var td = tr.appendChild(el('td'));
       td.appendChild(el('span', 'tag ' + s.c, s.c));
       td.appendChild(el('span', 'sym', s.s));
@@ -336,7 +370,9 @@ function render(){
       tr.appendChild(el('td', null, pct(e.bench)));
       if (c) {
         var tdk = tr.appendChild(el('td', null, kfmt(c.k) + ' '));
-        tdk.appendChild(el('span', 'dim', '(' + Math.round(c.k / s.p * 100) + '%)'));
+        tdk.appendChild(el('span', 'dim pk' + (e.kind === 'weak' ? ' hm' : ''), '(' + Math.round(c.k / s.p * 100) + '%)'));
+        if (e.kind === 'weak') tdk.appendChild(el('span', 'chip n', c.old ? 'old' : 'odd')).title =
+          c.old ? 'passes only on a trade over ' + D.rule.old + ' days old' : 'passes only above a strike that fails';
         tr.appendChild(el('td', 'ok', pct(c.cost)));
         tr.appendChild(el('td', 'hm', (e.bench - c.cost >= 0 ? '+' : '') + ((e.bench - c.cost) * 100).toFixed(2)));
         tr.appendChild(el('td', 'hm', (s.p / c.r).toFixed(1) + '×'));
@@ -350,7 +386,12 @@ function render(){
         tr.appendChild(el('td', 'hm', ''));
         tr.appendChild(el('td', 'hm', ''));
       }
-      var toggle = function(){ st.open[s.s] = !st.open[s.s]; drawTable(); };
+      var toggle = function(){
+        st.open[s.s] = !st.open[s.s];
+        redraw();
+        var again = box.querySelector('tr[data-s="' + s.s + '"]');
+        if (again) again.focus({preventScroll: true});
+      };
       tr.onclick = toggle;
       tr.onkeydown = function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } };
       tr.setAttribute('aria-expanded', !!st.open[s.s]);
@@ -360,6 +401,7 @@ function render(){
         detail(dtd, e);
       }
     });
+    clear(box).appendChild(t);
   }
   drawTable();
 
@@ -377,15 +419,20 @@ function render(){
     .concat(D.short.map(function(a){ return a[0] + (a[1] ? ' ' + xfmt(a[1]) : ''); })));
   line('No options on Yahoo', D.none);
   line('Could not fetch this run', D.err.map(function(a){ return a[0]; }));
+  if (fid && $(fid)) $(fid).focus({preventScroll: true});
 }
 
 function detail(box, e){
-  var s = e.s, c = e.cut;
+  var s = e.s, c = e.cut, top = e.top;
   var n = box.appendChild(el('div', 'dnote'));
   n.appendChild(el('b', null, s.s + ' ' + usd(s.p)));
   n.appendChild(document.createTextNode(' at ' + (s.pt ? etTime(s.pt) : '?') + ' · expiry ' + dfmt(s.x, true) + ' (' + e.months +
     ' months) · benchmark ' + pct(e.bench, 3) + (s.dy ? ' · dividend ' + pct(s.dy, 1) + '/yr (not in the formula)' : '')));
-  if (!c && e.best) n.appendChild(el('div', null, 'No strike passes; the cheapest is ' + kfmt(e.best.k) + ' at ' + pct(e.best.cost) + '.'));
+  if (e.kind === 'none' && e.best) n.appendChild(el('div', null, 'No strike passes; the cheapest is ' + kfmt(e.best.k) + ' at ' + pct(e.best.cost) + '.'));
+  // (Passes only out of line: the "Out of line" note below says so.)
+  if (e.kind === 'weak' && top.old) n.appendChild(el('div', null, 'Passes only on old trades: ' + kfmt(top.k) +
+    ' last traded ' + dfmt(top.td) + (top.mv != null ? ', and the stock has moved ' + spct(top.mv) + ' since' : '') +
+    '. Check the bid / ask before relying on it.'));
   var odd = e.rows.filter(function(r){ return r.odd; });
   if (odd.length) n.appendChild(el('div', null, 'Out of line: ' + odd.map(function(r){ return kfmt(r.k); }).join(', ') +
     ' pass above a strike that fails — usually an old or odd trade, not a bargain.'));
@@ -397,7 +444,7 @@ function detail(box, e){
     .forEach(function(h){ hr.appendChild(el('th', h[1] || null, h[0])); });
   var tb = t.appendChild(el('tbody'));
   e.rows.forEach(function(r){
-    var tr = tb.appendChild(el('tr', (c && r === c ? 'cut' : '') + (r.old ? ' old' : '')));
+    var tr = tb.appendChild(el('tr', (r === top ? 'cut' : '') + (r.old ? ' old' : '')));
     tr.appendChild(el('td', null, kfmt(r.k)));
     tr.appendChild(el('td', 'hm', Math.round(r.k / s.p * 100) + '%'));
     tr.appendChild(el('td', null, usd(r.r)));
@@ -405,8 +452,11 @@ function detail(box, e){
     if (r.age) tdd.appendChild(el('span', 'hm', ' · ' + ago(r.age)));
     tr.appendChild(el('td', 'hm', spct(r.mv)));
     tr.appendChild(el('td', r.pass ? 'ok' : 'bad', pct(r.cost)));
-    var tdc = tr.appendChild(el('td'));
-    tdc.appendChild(el('span', 'chip ' + (r.odd ? 'o' : r.pass ? 'p' : 'f'), r.odd ? 'odd' : r.pass ? (c && r === c ? 'cut-off' : 'pass') : 'fail'));
+    // Old trades: their cost % compares an old option price with today's
+    // stock price, so they get a neutral chip whichever way they come out.
+    var lab = r === c ? 'cut-off' : r.odd ? 'odd' : r.pass ? 'pass' : 'fail';
+    var cls = r.old ? 'n' : r.odd ? 'o' : r.pass ? 'p' : 'f';
+    tr.appendChild(el('td')).appendChild(el('span', 'chip ' + cls, lab + (r.old ? ' · old' : '')));
     tr.appendChild(el('td', 'hm', nfmt(r.v)));
     tr.appendChild(el('td', 'hm', nfmt(r.oi)));
     tr.appendChild(el('td', 'hm', (r.b ? usd(r.b) : '—') + ' / ' + (r.a ? usd(r.a) : '—')));
@@ -415,7 +465,8 @@ function detail(box, e){
 
 function chart(box, e){
   var rows = e.rows; if (rows.length < 2) return;
-  var NS = 'http://www.w3.org/2000/svg', W = Math.max(280, box.clientWidth || 600), H = 150, L = 38, R = 10, T = 10, B = 24;
+  // Width from the last measurement (CW), never read mid-rebuild.
+  var NS = 'http://www.w3.org/2000/svg', W = Math.max(280, (CW || 600) - 14), H = 150, L = 38, R = 10, T = 10, B = 24;
   function S(tag, at, p){ var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); p.appendChild(n); return n; }
   var svg = S('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Cost % by strike against the benchmark'}, box);
   var xs = rows.map(function(r){ return r.k / e.s.p; });
@@ -429,7 +480,7 @@ function chart(box, e){
   S('line', {x1: L, x2: W - R, y1: Y(0), y2: Y(0), 'class': 'ax'}, svg);
   S('line', {x1: L, x2: W - R, y1: Y(e.bench), y2: Y(e.bench), 'class': 'bl'}, svg);
   var bt = S('text', {x: L + 2, y: Y(e.bench) - 4, 'class': 'bt'}, svg); bt.textContent = 'benchmark ' + pct(e.bench);
-  if (e.cut) S('line', {x1: X(e.cut.k / e.s.p), x2: X(e.cut.k / e.s.p), y1: T, y2: H - B, 'class': 'cl'}, svg);
+  if (e.top) S('line', {x1: X(e.top.k / e.s.p), x2: X(e.top.k / e.s.p), y1: T, y2: H - B, 'class': 'cl'}, svg);
   [0, ymax / 2, ymax].forEach(function(v){
     var t = S('text', {x: L - 4, y: Y(v) + 3, 'text-anchor': 'end'}, svg); t.textContent = (v * 100).toFixed(0) + '%';
   });
@@ -456,8 +507,18 @@ async function start(){
   var m = clear($('meta'));
   m.appendChild(document.createTextNode('Stock prices as of '));
   m.appendChild(el('strong', null, D.snap ? etTime(D.snap) : '?'));
-  m.appendChild(document.createTextNode(' · built ' + (D.built ? etTime(D.built) : '?')));
+  m.appendChild(document.createTextNode(' · built ' + (D.built ? etTime(D.built) : '?') + ' · '));
+  var fg = m.appendChild(el('button', 'link', 'lock this device'));
+  fg.title = 'Forget the key saved in this browser; the bookmarked link still opens the page';
+  fg.onclick = function(){
+    lsSet(null);
+    history.replaceState(null, '', location.pathname + location.search);   // drop #k= too
+    location.reload();
+  };
   render();
 }
+// Opening the bookmark in a tab already on this page only changes the #
+// part, which doesn't reload it.
+window.addEventListener('hashchange', function(){ if (hashKey()) location.reload(); });
 start();
 """

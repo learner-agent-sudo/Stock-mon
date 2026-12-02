@@ -65,14 +65,28 @@ def test_cutoff():
     rows = [{"k": k, "cost": c, "old": False} for k, c in [(60, .062), (65, .073), (70, .086), (75, .07)]]
     c = ol.cutoff(rows, b)
     assert c["cut"]["k"] == 65 and c["odd"] == [75] and c["best"]["k"] == 60
+    assert c["top"] is c["cut"] and c["kind"] == "cut"
     # An old trade neither sets nor breaks the cut-off...
     rows = [{"k": 60, "cost": .062, "old": False}, {"k": 65, "cost": .20, "old": True},
             {"k": 70, "cost": .08, "old": False}, {"k": 80, "cost": .11, "old": False}]
     assert ol.cutoff(rows, b)["cut"]["k"] == 70
-    # ...unless every trade is old.
+    # ...unless every trade is old; then the stock passes, but only "weak".
     rows = [{"k": 60, "cost": .05, "old": True}, {"k": 70, "cost": .09, "old": True}]
-    assert ol.cutoff(rows, b)["cut"]["k"] == 60
-    assert ol.cutoff([{"k": 60, "cost": .09, "old": False}], b)["cut"] is None
+    c = ol.cutoff(rows, b)
+    assert c["cut"]["k"] == 60 and c["kind"] == "weak"
+    c = ol.cutoff([{"k": 60, "cost": .09, "old": False}], b)
+    assert c["cut"] is None and c["top"] is None and c["kind"] == "none"
+    # The owner's rule counts any last trade: a deep strike that passes on an
+    # old trade still makes the stock pass, even when fresh trades fail.
+    rows = [{"k": 30, "cost": .02, "old": True}, {"k": 60, "cost": .09, "old": False},
+            {"k": 70, "cost": .10, "old": False}]
+    c = ol.cutoff(rows, b)
+    assert c["cut"] is None and c["top"]["k"] == 30 and c["kind"] == "weak" and c["best"]["k"] == 30
+    # Fresh passes above a fresh fail: out of line, also "weak".
+    rows = [{"k": 40, "cost": .09, "old": False}, {"k": 60, "cost": .062, "old": False},
+            {"k": 65, "cost": .073, "old": False}]
+    c = ol.cutoff(rows, b)
+    assert c["odd"] == [60, 65] and c["top"]["k"] == 65 and c["kind"] == "weak"
 
 
 # ---- a fake yfinance -------------------------------------------------------
@@ -161,8 +175,33 @@ def test_fetch_and_evaluate():
     # 25 months -> 8.333%; 60: 6.2% and 65: 7.3% pass, 70: 8.6% fails; 75 (7%) is
     # a month-old trade, so it can't extend the cut-off.
     assert abs(a["bench"] - 0.08 / 24 * 25) < 1e-12 and a["cut"] == 65 and a["odd"] == []
+    assert a["kind"] == "cut"
     assert by["SHORT"]["status"] == "short" and by["SHORT"]["m"] == 18
     assert ds["snapshot"].startswith("2026-12-02T21:00")
+
+
+def test_stopped_run_still_renders():
+    """Yahoo rate limits stop the run partway: the rest are errors, and the
+    page still builds."""
+    syms = [("AAPL", "H", "Apple Inc."), ("SHORT", "W", ""), ("NONE", "W", "")]
+    f = ol.Fetcher(pause=0)
+    real = ol.fetch_symbol
+
+    def fetch(sym, today, fetcher, yf_module=None):
+        if sym != "AAPL":
+            fetcher.stopped = True
+            return {"status": "error", "why": "expiries: YFRateLimitError"}
+        return real(sym, today, fetcher, yf_module)
+    ol.fetch_symbol = fetch
+    try:
+        ds = ol.build_dataset(syms, now=NOW, yf_module=_FakeYF(), fetcher=f, retry_pause=0)
+    finally:
+        ol.fetch_symbol = real
+    assert ds["stopped"] and ds["counts"] == {"ok": 1, "short": 0, "none": 0, "error": 2}
+    pub, priv = lockbox.new_keypair()
+    html = options_page.render(ds, pub)
+    box = json.loads(html.split('<script type="application/json" id="box">')[1].split("</script>")[0])
+    assert [e[0] for e in lockbox.open_box(box, priv)["err"]] == ["SHORT", "NONE"]
 
 
 def test_lock_and_page():
@@ -229,6 +268,52 @@ def test_build_script_floor_and_skip():
                 assert run.main() == 1
             assert "keeping the previous page" in buf.getvalue()
             assert (tmp / "options.html").read_text() == before
+
+            # A run cut short (same close, fewer stocks) is published, and
+            # the backup slot that reaches everyone replaces it.
+            os.environ.pop("FORCE", None)
+            full = json.loads(json.dumps(ds))
+            full["us_symbols"] = 10
+            full["counts"] = {"ok": 8, "short": 1, "none": 1, "error": 0}
+            nxt = json.loads(json.dumps(full))                  # the next day, complete
+            nxt["snapshot"] = "2026-12-03T21:00:00+00:00"
+            part = json.loads(json.dumps(nxt))                  # the next day, cut short
+            part["counts"], part["stopped"] = {"ok": 5, "short": 1, "none": 0, "error": 4}, True
+            many = [_Row({"symbol": f"S{i}", "exchange": "US", "category": "HOLDING", "description": ""})
+                    for i in range(10)]
+            run.db.get_active_stocks = lambda: many
+            for d, rc, changed in [(full, 0, "true"), (part, 0, "true"), (nxt, 0, "true"), (nxt, 0, "false")]:
+                run.options_leaps.build_dataset = lambda syms, d=d: json.loads(json.dumps(d))
+                with redirect_stdout(io.StringIO()):
+                    assert run.main() == rc
+                assert out.read_text().strip().endswith("changed=" + changed), d["counts"]
+
+            # The owner halves the list (10 -> 5 stocks, all reached; 9 before):
+            # judged by share, not by count.
+            small = json.loads(json.dumps(full))
+            small["us_symbols"], small["counts"] = 5, {"ok": 4, "short": 1, "none": 0, "error": 0}
+            small["snapshot"] = "2026-12-04T21:00:00+00:00"
+            run.db.get_active_stocks = lambda: many[:5]
+            run.options_leaps.build_dataset = lambda syms: json.loads(json.dumps(small))
+            with redirect_stdout(io.StringIO()):
+                assert run.main() == 0
+            assert out.read_text().strip().endswith("changed=true")
+
+            # Half reached, under 60% of the last build's share (all): a
+            # scheduled run keeps the old page; a manual run publishes it.
+            low = json.loads(json.dumps(small))
+            low["us_symbols"], low["counts"] = 4, {"ok": 2, "short": 0, "none": 2, "error": 0}
+            low["snapshot"] = "2026-12-05T21:00:00+00:00"
+            run.db.get_active_stocks = lambda: many[:4]
+            run.options_leaps.build_dataset = lambda syms: json.loads(json.dumps(low))
+            prev_status = run.STATUS.read_text()
+            with redirect_stdout(io.StringIO()) as buf:
+                assert run.main() == 1
+            assert "keeping the previous page" in buf.getvalue() and run.STATUS.read_text() == prev_status
+            os.environ["FORCE"] = "1"
+            with redirect_stdout(io.StringIO()):
+                assert run.main() == 0
+            assert out.read_text().strip().endswith("changed=true")
         finally:
             run.db.init_schema, run.db.get_active_stocks, run.options_leaps.build_dataset = saved
             os.environ.pop("GITHUB_OUTPUT", None)
@@ -240,6 +325,7 @@ if __name__ == "__main__":
     test_contracts()
     test_cutoff()
     test_fetch_and_evaluate()
+    test_stopped_run_still_renders()
     test_lock_and_page()
     test_build_script_floor_and_skip()
     print("all options tests passed")

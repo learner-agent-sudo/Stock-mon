@@ -49,9 +49,12 @@ owner's rule: cost % = (last − (stock − strike)) / stock must be below
 0.08 / 24 × whole months to expiry. The page's data is sealed to the public
 key in `data/options_pubkey.txt`; only the private key in the owner's
 bookmark link (`options.html#k=…`, never sent to the server) opens it. There
-is no secret in the repo or in GitHub settings. To replace a lost link,
+is no secret in the repo or in GitHub settings. A browser that opened the
+link remembers the key so the plain `options.html` link works there too;
+"lock this device" on the page forgets it. To replace a lost or leaked link,
 generate a new pair with `src/output/lockbox.py`'s `new_keypair()`, commit
-the new public key, run the workflow, and bookmark the new link.
+the new public key, run the workflow, and bookmark the new link (the old key
+still opens copies of the page already in the git history).
 
 ## Setup (one-time)
 

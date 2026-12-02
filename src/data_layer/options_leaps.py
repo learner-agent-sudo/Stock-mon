@@ -80,8 +80,15 @@ def cutoff(rows: list[dict], bench: float) -> dict:
     the cut-off is the last pass before the first fail. Passes above that
     fail are "out of line" (stale or odd prints), not bargains.
 
+    The owner's rule still decides whether a stock passes at all: any
+    strike whose last trade, however old, costs under the benchmark. A
+    stock that passes only that way is "weak": shown, but marked.
+
     rows: [{"k": strike, "cost": cost %, "old": bool}], any order.
-    Returns {"cut": row | None, "best": lowest-cost row, "odd": [strikes]}.
+    Returns {"cut": row | None, "top": the headline row (the cut-off, else
+    the highest strike that passes) | None, "kind": "cut" (in-line cut-off
+    on recent trades) | "weak" (passes only on old or out-of-line trades) |
+    "none", "best": lowest-cost row, "odd": [strikes]}.
     """
     rows = sorted(rows, key=lambda r: r["k"])
     use = [r for r in rows if not r["old"]] or rows
@@ -94,8 +101,11 @@ def cutoff(rows: list[dict], bench: float) -> dict:
                 cut = r
         else:
             broken = True
-    best = min(use, key=lambda r: r["cost"]) if use else None
-    return {"cut": cut, "best": best, "odd": odd}
+    passing = [r for r in rows if r["cost"] < bench]
+    top = cut or (passing[-1] if passing else None)
+    kind = "none" if top is None else "cut" if top is cut and not cut["old"] else "weak"
+    best = min(rows, key=lambda r: r["cost"]) if rows else None
+    return {"cut": cut, "top": top, "kind": kind, "best": best, "odd": odd}
 
 
 # --------------------------------------------------------------------------
@@ -293,7 +303,8 @@ def build_dataset(symbols: list[tuple[str, str, str]], now: datetime | None = No
     def run(batch):
         for sym, cat, name in batch:
             if f.stopped:
-                res.setdefault(sym, {"status": "error", "why": "stopped: Yahoo rate limit"})
+                res.setdefault(sym, {"status": "error", "why": "stopped: Yahoo rate limit",
+                                     "s": sym, "c": cat, "n": name})
                 continue
             r = fetch_symbol(sym, today, f, yf_module)
             r.update(s=sym, c=cat, n=name)
@@ -343,8 +354,9 @@ def evaluate(stock: dict, today: date) -> None:
         age = (snap - date.fromisoformat(r["td"])).days if r["td"] else None
         rows.append({"k": r["k"], "cost": r["cost"], "old": age is None or age > OLD_DAYS})
     stock["bench"] = bench
-    c = cutoff(rows, bench) if rows else {"cut": None, "best": None, "odd": []}
-    stock["cut"] = c["cut"]["k"] if c["cut"] else None
+    c = cutoff(rows, bench) if rows else {"top": None, "kind": "none", "odd": []}
+    stock["cut"] = c["top"]["k"] if c["top"] else None
+    stock["kind"] = c["kind"]
     stock["odd"] = c["odd"]
 
 

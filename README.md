@@ -42,6 +42,17 @@ The output page exposes only ticker symbols, % moves, and headlines. It does
 not include quantities, cost basis, or watchlist target prices, and the page
 has a `noindex, nofollow` meta tag.
 
+**Long calls (`options.html`) is locked.** Every weekday after the US close,
+`.github/workflows/options.yml` takes each US stock's longest call expiry
+(24+ months away), prices each strike by its last trade, and applies the
+owner's rule: cost % = (last − (stock − strike)) / stock must be below
+0.08 / 24 × whole months to expiry. The page's data is sealed to the public
+key in `data/options_pubkey.txt`; only the private key in the owner's
+bookmark link (`options.html#k=…`, never sent to the server) opens it. There
+is no secret in the repo or in GitHub settings. To replace a lost link,
+generate a new pair with `src/output/lockbox.py`'s `new_keypair()`, commit
+the new public key, run the workflow, and bookmark the new link.
+
 ## Setup (one-time)
 
 1. **Push to GitHub.** The repo at `learner-agent-sudo/stock-mon` is already

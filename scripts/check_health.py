@@ -1,4 +1,4 @@
-"""Health check for the latest briefing and 13F outputs.
+"""Health check for the latest briefing, 13F and long-call outputs.
 
 Inspects what got written to docs/ and prints a markdown diagnosis.
 - Exits 0 if everything looks healthy.
@@ -32,6 +32,12 @@ MIN_PRICE_SUCCESS_PCT = 70.0     # alert if >30% of tickers fail to price
 # briefing. A same-date test then cried wolf almost every night.
 BRIEFING_MAX_AGE_HOURS = 24
 TF13F_FRESHNESS_DAYS = 9         # 13F runs weekly; >9d means a missed run
+# The long-call page builds once per weekday evening (US time), and GitHub
+# may start it hours late or drop a run: Friday's build to Monday's late
+# build plus a holiday is ~4 days, so only alarm past 5.
+OPTIONS_STATUS = "options-status.json"
+OPTIONS_MAX_AGE_HOURS = 120
+OPTIONS_MIN_OK = 20              # stocks with a 2-year+ call priced (~120 expected)
 MIN_HEALTHY_NEWS_SOURCES = 1     # at least one news source must work
 REQUIRED_NEWS_SOURCE = "yahoo"   # primary source — others are nice-to-have
 
@@ -161,21 +167,53 @@ def check_13f(now: datetime | None = None) -> list[str]:
     return problems
 
 
+def check_options(now: datetime | None = None) -> list[str]:
+    """The locked long-call page: only its plaintext counts can be read."""
+    now = now or datetime.now(timezone.utc)
+    path = REPO_ROOT / "docs" / OPTIONS_STATUS
+    if not path.exists():
+        return ["**Long calls**: no `docs/options-status.json` — the options workflow hasn't "
+                "produced a page yet."]
+    try:
+        status = json.loads(path.read_text())
+        built = datetime.fromisoformat(status["built_at"])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return [f"**Long calls**: cannot read `{OPTIONS_STATUS}` ({exc})."]
+    if built.tzinfo is None:
+        built = built.replace(tzinfo=timezone.utc)
+    problems = []
+    age_h = (now - built).total_seconds() / 3600
+    if age_h > OPTIONS_MAX_AGE_HOURS:
+        problems.append(
+            f"**Long calls page is stale** — last built {age_h / 24:.1f} days ago "
+            f"(threshold {OPTIONS_MAX_AGE_HOURS // 24} days; it runs every weekday evening).")
+    counts = status.get("counts") or {}
+    if counts.get("ok", 0) < OPTIONS_MIN_OK:
+        problems.append(
+            f"**Long calls: few stocks priced** — {counts.get('ok', 0)} stocks with a "
+            f"2-year option (threshold {OPTIONS_MIN_OK}); Yahoo may be blocking the runner.")
+    if not (REPO_ROOT / "docs" / "options.html").exists():
+        problems.append("**Long calls page missing** — `docs/options.html` is absent.")
+    return problems
+
+
 def main() -> int:
-    # CLI flags so workflows can scope the check to their own output.
-    # No flags = check everything (watchdog mode).
+    # CLI flags so workflows can scope the check to their own output; each
+    # flag selects its own check. No flags = check everything (watchdog mode).
     args = sys.argv[1:]
-    check_b = "--13f" not in args
-    check_f = "--briefing" not in args
-    briefing_problems = check_briefing() if check_b else []
-    f13_problems = check_13f() if check_f else []
-    all_problems = briefing_problems + f13_problems
+    everything = not any(a in args for a in ("--briefing", "--13f", "--options"))
+    briefing_problems = check_briefing() if everything or "--briefing" in args else []
+    f13_problems = check_13f() if everything or "--13f" in args else []
+    opt_problems = check_options() if everything or "--options" in args else []
+    all_problems = briefing_problems + f13_problems + opt_problems
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     if not all_problems:
         print(f"✅ Health check passed at {today}.")
         print(f"  Latest briefing: {_latest_briefing_json().name if _latest_briefing_json() else 'n/a'}")
         print(f"  Latest 13F:      {_latest_13f_json().name if _latest_13f_json() else 'n/a'}")
+        opt = REPO_ROOT / "docs" / OPTIONS_STATUS
+        print(f"  Long calls:      {'built' if opt.exists() else 'n/a'}")
         return 0
 
     print(f"❌ Health check failed at {today}.\n")

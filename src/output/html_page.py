@@ -246,6 +246,7 @@ def render(b: Briefing) -> str:
   {sources_html}
   <nav>
     <a href="./13f.html">13F net flow &rarr;</a>
+    <a href="./options.html">Long calls</a>
     <a href="./manage.html">Manage tickers</a>
   </nav>
 </header>

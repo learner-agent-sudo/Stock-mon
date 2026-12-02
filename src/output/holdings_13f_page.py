@@ -2300,7 +2300,7 @@ def render(dataset: dict[str, Any]) -> str:
   <div class="meta">What famous investors bought &amp; sold last quarter &middot;
     latest filings <strong>{escape(mix or 'n/a')}</strong> &middot; built <strong>{escape(when)}</strong>{next_due}</div>
   <div class="strip" aria-label="Investors">{"".join(chips)}</div>
-  <nav><a href="./index.html">&larr; Daily briefing</a><a href="./manage.html">Manage tickers</a></nav>
+  <nav><a href="./index.html">&larr; Daily briefing</a><a href="./options.html">Long calls</a><a href="./manage.html">Manage tickers</a></nav>
 </header>
 <main id="dash">
 {noscript}

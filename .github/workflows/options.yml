@@ -1,0 +1,158 @@
+name: Long Calls
+
+# Builds the locked long-call screener (docs/options.html): each US stock's
+# longest call expiry (24+ months), priced by last trade, judged by the
+# owner's cost % vs benchmark rule.
+#
+# It uses closing prices, so it runs after the US close. GitHub often starts
+# scheduled runs hours late, which is fine here: anything before the next
+# open still sees the close. The second slot is a backup; a run whose prices
+# are unchanged since the last build (that one, a weekend, a holiday) writes
+# nothing. "Run workflow" forces a fresh build, e.g. during market hours.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 21 * * 1-5"   # 16:47 EST / 17:47 EDT, Mon-Fri
+    - cron: "17 1 * * 2-6"    # 20:17 EST / 21:17 EDT, backup
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Same group as the briefing and 13F so Pages deploys never overlap.
+concurrency:
+  group: "stock-briefing"
+  cancel-in-progress: false
+
+jobs:
+  options:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_final.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --quiet yfinance pandas requests cryptography
+
+      - name: Initialize DB and load seed
+        run: |
+          python scripts/init_db.py
+          python scripts/load_seed.py
+
+      # Prints counts only: this repo's logs are public.
+      - name: Build long-call page
+        id: build
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: python scripts/run_options_to_html.py
+
+      - name: Check before publishing
+        if: steps.build.outputs.changed == 'true'
+        run: python scripts/check_health.py --options
+
+      - name: Commit the page
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Only the page and its counts: nothing else the run touched.
+          git add docs/options.html docs/options-status.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "options: $(date -u +%Y-%m-%d_%H:%M)"
+          pushed=""
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && \
+               git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              pushed=1
+              break
+            fi
+            echo "push attempt $attempt failed; retrying after backoff..."
+            sleep $((attempt * 3))
+          done
+          # Deploying a page whose commit didn't land would be undone by the
+          # next briefing deploy, so fail instead.
+          if [ -z "$pushed" ]; then
+            echo "::error::Could not push the page after 4 attempts."
+            exit 1
+          fi
+
+      - name: Configure Pages
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      # Same artifact-lookup race as in briefing.yml (actions/deploy-pages
+      # issue #451): pause, then retry only the deploy step.
+      - name: Let the artifact register
+        if: steps.build.outputs.changed == 'true'
+        run: sleep 5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.build.outputs.changed == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 240000
+
+      - name: Wait before retrying deploy
+        if: steps.build.outputs.changed == 'true' && steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.build.outputs.changed == 'true' && steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 240000
+
+      - name: Wait before final deploy attempt
+        if: steps.build.outputs.changed == 'true' && steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (final attempt)
+        id: deployment_final
+        if: steps.build.outputs.changed == 'true' && steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 240000
+
+      - name: Ping healthchecks.io (success)
+        if: success()
+        env:
+          HC_URL: ${{ secrets.HEALTHCHECKS_OPTIONS_URL }}
+        run: |
+          if [ -n "$HC_URL" ]; then
+            curl -fsS -m 10 --retry 3 "${HC_URL%/}" >/dev/null || echo "healthchecks.io ping failed (non-fatal)"
+          else
+            echo "HEALTHCHECKS_OPTIONS_URL secret not set — skipping ping."
+          fi
+
+      - name: Ping healthchecks.io (failure)
+        if: failure() || cancelled()
+        env:
+          HC_URL: ${{ secrets.HEALTHCHECKS_OPTIONS_URL }}
+        run: |
+          if [ -n "$HC_URL" ]; then
+            curl -fsS -m 10 --retry 3 "${HC_URL%/}/fail" >/dev/null || true
+          fi

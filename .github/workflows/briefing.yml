@@ -69,12 +69,22 @@ jobs:
             exit 0
           fi
           git commit -m "briefing: $(date -u +%Y-%m-%d_%H:%M)"
+          pushed=""
           for attempt in 1 2 3 4; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && \
-            git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && \
+               git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              pushed=1
+              break
+            fi
             echo "push attempt $attempt failed; retrying after backoff..."
             sleep $((attempt * 3))
           done
+          # Deploying a page whose commit didn't land would be undone by the
+          # next deploy, so fail instead of carrying on.
+          if [ -z "$pushed" ]; then
+            echo "::error::Could not push after 4 attempts."
+            exit 1
+          fi
 
       # Deploy the docs/ folder to GitHub Pages from within this run.
       # This is what makes the live site update reliably — it does not

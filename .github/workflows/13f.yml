@@ -67,12 +67,22 @@ jobs:
           git commit -m "13f: $(date -u +%Y-%m-%d)"
           # Retry rebase+push a few times in case another run pushes
           # concurrently to the same branch.
+          pushed=""
           for attempt in 1 2 3 4; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && \
-            git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && \
+               git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              pushed=1
+              break
+            fi
             echo "push attempt $attempt failed; retrying after backoff..."
             sleep $((attempt * 3))
           done
+          # Deploying a page whose commit didn't land would be undone by the
+          # next deploy, so fail instead of carrying on.
+          if [ -z "$pushed" ]; then
+            echo "::error::Could not push after 4 attempts."
+            exit 1
+          fi
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

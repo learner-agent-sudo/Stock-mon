@@ -1,0 +1,941 @@
+{
+  "generated_at": "2026-12-03T12:58:21.064454+00:00",
+  "stats": {
+    "stocks_checked": 263,
+    "prices_ok": 245,
+    "prices_failed": 18,
+    "signals_matched": 35,
+    "news_source": "yahoo+finnhub",
+    "source_health": [
+      {
+        "name": "yahoo",
+        "status": "ok",
+        "detail": "10 canary articles"
+      },
+      {
+        "name": "finnhub",
+        "status": "ok",
+        "detail": "248 canary articles"
+      },
+      {
+        "name": "fmp",
+        "status": "error",
+        "detail": "HTTP 401: {\n  \"Error Message\": \"Invalid API KEY. Feel free to create a"
+      },
+      {
+        "name": "gdelt",
+        "status": "error",
+        "detail": "HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (rea"
+      }
+    ],
+    "total_articles": 2496,
+    "tickers_with_news": 150,
+    "tickers_without_news": 113
+  },
+  "results": [
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "FTHM",
+      "severity": 8.36012856944964,
+      "headline": "FTHM dropped 8.36% with NO news found",
+      "details": {
+        "pct_change": -8.36012856944964,
+        "last_close": 0.05700000002980232,
+        "prior_close": 0.0622,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Fathom Holdings",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "LAND",
+      "severity": 6.666665837384657,
+      "headline": "LAND dropped 6.67% with NO news found",
+      "details": {
+        "pct_change": -6.666665837384657,
+        "last_close": 6.440000057220459,
+        "prior_close": 6.9,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Gladstone Land",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "DIBS",
+      "severity": 4.89130434782608,
+      "headline": "DIBS dropped 4.89% with NO news found",
+      "details": {
+        "pct_change": -4.89130434782608,
+        "last_close": 5.25,
+        "prior_close": 5.52,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "1stDibs",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "DFH",
+      "severity": 4.332451858318141,
+      "headline": "DFH dropped 4.33% with NO news found",
+      "details": {
+        "pct_change": -4.332451858318141,
+        "last_close": 10.819999694824219,
+        "prior_close": 11.31,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Dream Finders Homes",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "TC.TO",
+      "severity": 3.9999985113376524,
+      "headline": "TC.TO dropped 4.00% with NO news found",
+      "details": {
+        "pct_change": -3.9999985113376524,
+        "last_close": 19.68000030517578,
+        "prior_close": 20.5,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "TC Energy",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "LTCH",
+      "severity": 3.397732958471326,
+      "headline": "LTCH dropped 3.40% with NO news found",
+      "details": {
+        "pct_change": -3.397732958471326,
+        "last_close": 0.14499999582767487,
+        "prior_close": 0.1500999927520752,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Latch",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "BOC",
+      "severity": 2.3672908416266387,
+      "headline": "BOC dropped 2.37% with NO news found",
+      "details": {
+        "pct_change": -2.3672908416266387,
+        "last_close": 13.609999656677246,
+        "prior_close": 13.94,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Bank of Communications",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "3690.HK",
+      "severity": 2.3308316567786656,
+      "headline": "3690.HK dropped 2.33% with NO news found",
+      "details": {
+        "pct_change": -2.3308316567786656,
+        "last_close": 64.94999694824219,
+        "prior_close": 66.5,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Meituan",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "ONL",
+      "severity": 2.2321403026580904,
+      "headline": "ONL dropped 2.23% with NO news found",
+      "details": {
+        "pct_change": -2.2321403026580904,
+        "last_close": 2.190000057220459,
+        "prior_close": 2.24,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Orion Office REIT",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "NNOX",
+      "severity": 2.0194485727850955,
+      "headline": "NNOX dropped 2.02% with NO news found",
+      "details": {
+        "pct_change": -2.0194485727850955,
+        "last_close": 0.2619999945163727,
+        "prior_close": 0.2674,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Nano-X Imaging",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "DBI",
+      "severity": 10.44359799110093,
+      "headline": "DBI dropped 10.44% \u2014 4 headline(s) found",
+      "details": {
+        "pct_change": -10.44359799110093,
+        "last_close": 4.489999771118164,
+        "prior_close": 5.0136,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Designer Brands",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Designer Brands faces earnings misses and guidance downgrade, UBS warns",
+          "summary": "UBS has cut its price target for Designer Brands Inc. (NYSE:DBI), the footwear retailer behind DSW, by 8% to $6 from $6.50, citing deteriorating sales and margins. The bank retains a 'neutral' rating and expects the retailer's upcoming third-quarter results to have limited impact on its share...",
+          "url": "https://www.proactiveinvestors.com/companies/news/1102769/designer-brands-faces-earnings-misses-and-guidance-downgrade-ubs-warns-1102769.html",
+          "source": "Proactive",
+          "published_at": "2026-12-01T19:56:00+00:00"
+        },
+        {
+          "headline": "Designer Brands faces earnings misses and guidance downgrade, UBS warns",
+          "summary": "UBS has cut its price target for Designer Brands Inc. (NYSE:DBI), the footwear retailer behind DSW, by 8% to $6 from $6.50, citing deteriorating sales and margins. The bank retains a 'neutral' rating and expects the retailer's upcoming third-quarter results to have limited impact on its share...",
+          "url": "https://finnhub.io/api/news?id=eafa5cac3c7f062c5e89a13f2396a730b1311588cce7933aea546a4263376e3b",
+          "source": "Yahoo",
+          "published_at": "2026-12-01T19:56:00+00:00"
+        },
+        {
+          "headline": "12 Consumer Discretionary Stocks Moving In Tuesday's Intraday Session",
+          "summary": "Gainers\n\n707 Cayman Holdings (NASDAQ:JEM) shares moved upwards by 443.2% to $10.05 during Tuesday&#39;s regular session. The company&#39;s market cap stands at $1.2 million. \nNewton Golf Co (NASDAQ:NWTG) stock rose",
+          "url": "https://finnhub.io/api/news?id=98f7f722994f52606f61b86f253de5ca3d01142db1956de72943a7ef36f65db2",
+          "source": "Benzinga",
+          "published_at": "2026-12-01T13:05:41+00:00"
+        },
+        {
+          "headline": "UBS Maintains Neutral on Designer Brands, Lowers Price Target to $6",
+          "summary": "UBS  analyst Mauricio Serna   maintains Designer Brands (NYSE:DBI) with a Neutral and lowers the price target from $6.5 to $6.",
+          "url": "https://finnhub.io/api/news?id=1d199e9bae77784b468ad5164f45d64d16430f3cf496e9bb91656cb234551d40",
+          "source": "Benzinga",
+          "published_at": "2026-12-01T10:02:26+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "SNOW",
+      "severity": 6.816392579496916,
+      "headline": "SNOW dropped 6.82% \u2014 49 headline(s) found",
+      "details": {
+        "pct_change": -6.816392579496916,
+        "last_close": 298.75,
+        "prior_close": 320.6036,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Snowflake",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Dow Jones Futures Fall As Salesforce, Bitcoin Dive; Nvidia's Huang Faces Senate Hearing",
+          "summary": "Futures fell as Salesforce leads earnings movers. Bitcoin dived on cryptography fears. Nvidia CEO Huang faces a Senate panel Thursday.",
+          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-salesforce-snowflake-earnings-movers-nvidia-ceo-jensen-huang-faces-senate-hearing/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-03T12:40:19+00:00"
+        },
+        {
+          "headline": "Snowflake Product Revenue Outlook 'Conservative' Amid Strong Business Momentum, Truist Says",
+          "summary": "Snowflake (SNOW) fiscal fourth-quarter product revenue outlook appears \"conservative\" given strong u",
+          "url": "https://finance.yahoo.com/technology/ai/articles/snowflake-product-revenue-outlook-apos-114553475.html",
+          "source": "MT Newswires",
+          "published_at": "2026-12-03T11:45:53+00:00"
+        },
+        {
+          "headline": "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Snowflake to Rise, Strategy to Fall",
+          "summary": "The most-talked-about stocks in the Reddit subforum Wallstreetbets were mixed hours before Thursday'",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-mixed-113654723.html",
+          "source": "MT Newswires",
+          "published_at": "2026-12-03T11:36:54+00:00"
+        },
+        {
+          "headline": "Snowflake Shares Jump After Earnings Beat and Major Forecast Boost",
+          "summary": "Snowflake Shares Rally as Strong AI Demand Fuels Fourth Straight Quarter of Faster Growth",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/snowflake-shares-jump-earnings-beat-111906043.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-03T11:19:06+00:00"
+        },
+        {
+          "headline": "Salesforce Forecast Falls Short, Snowflake Raises Its Own",
+          "summary": "Today's big story: Buy, Sell Or Hold Nvidia Stock At $152.",
+          "url": "https://www.trefis.com/stock/crm/articles/630765/salesforce-forecast-falls-short-snowflake-raises-its-own/2026-12-03",
+          "source": "Trefis",
+          "published_at": "2026-12-03T11:03:12+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "MTCH",
+      "severity": 2.6166870030857754,
+      "headline": "MTCH dropped 2.62% \u2014 3 headline(s) found",
+      "details": {
+        "pct_change": -2.6166870030857754,
+        "last_close": 41.310001373291016,
+        "prior_close": 42.42,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Match Group",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Why Is Match Group (MTCH) Up 10.2% Since Last Earnings Report?",
+          "summary": "Match Group (MTCH) reported earnings 30 days ago. What's next for the stock? We take a look at earnings estimates for some clues.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/why-match-group-mtch-10-153014768.html",
+          "source": "Zacks",
+          "published_at": "2026-12-02T15:30:14+00:00"
+        },
+        {
+          "headline": "Match Group (MTCH) Stock Looks Below Fair Value After a 67% Fall",
+          "summary": "Match Group has delivered solid gains over the past year, yet the longer five year record tells a very different story for anyone who held through the downturn. With the share price now at US$42.42, the real issue is whether the current market tag lines up with the cash flows the business can generate. Over 5 years the stock has fallen 67.0%, which puts the spotlight firmly on whether the cash the company produces can support a sustained recovery case. The group relies heavily on...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/match-group-mtch-stock-looks-141048823.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-02T14:10:48+00:00"
+        },
+        {
+          "headline": "AI Will \u201cRoot Around the App Store,\u201d Predicts Leopold Aschenbrenner. That\u2019s a Risk for Apple Near All-Time Highs",
+          "summary": "Key TakeawaysLeopold Aschenbrenner\u2019s leaked investor letter argues that AI agents will bypass Apple\u2019s App Store and the fees Apple collects there. Agents probably won\u2019t pull people off the iPhone soon, but a smaller App Store cut would still hurt the stock.",
+          "url": "https://www.tikr.com/blog/ai-will-root-around-the-app-store-predicts-leopold-aschenbrenner-thats-a-risk-for-apple-near-all-time-highs?ref=yahoofinance&tlnk=yf-261201-46xw8v87",
+          "source": "TIKR",
+          "published_at": "2026-12-01T21:58:20+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "AI",
+      "severity": 22.433038694517943,
+      "headline": "AI gained +22.43%",
+      "details": {
+        "pct_change": 22.433038694517943,
+        "last_close": 10.970000267028809,
+        "prior_close": 8.96,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "C3.ai",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Why Is C3.ai Stock Plunging Today?",
+          "summary": "C3. ai (NYSE:AI) shares fell 17.",
+          "url": "https://investorshub.advfn.com/market-news/article/41167/why-is-c3-ai-stock-plunging-today",
+          "source": "InvestorsHub",
+          "published_at": "2026-12-03T11:22:26+00:00"
+        },
+        {
+          "headline": "C3.ai Stock Plunges After Pulling Guidance\u2014and That\u2019s Not the Only Red Flag",
+          "summary": "It blames the move on its transition to a new business model.",
+          "url": "https://www.barrons.com/articles/c3-ai-earnings-stock-price-dbda3480?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-03T10:52:00+00:00"
+        },
+        {
+          "headline": "C3.ai (AI) Q2 2027 Earnings Call Transcript",
+          "summary": "Consumption pricing and a withdrawn full-year outlook are reshaping the story.",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/c3ai-ai-q2-2027-earnings-call-transcript/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-03T04:14:55+00:00"
+        },
+        {
+          "headline": "C3.ai (AI) Q2 2027 Earnings Call Transcript",
+          "summary": "Consumption pricing and a withdrawn full-year outlook are reshaping the story.",
+          "url": "https://finnhub.io/api/news?id=d2b9f5c5cb70c897035cd21cd79988e842f06d57fba3a3777901763c413f5111",
+          "source": "Yahoo",
+          "published_at": "2026-12-03T04:14:55+00:00"
+        },
+        {
+          "headline": "Why Is AI Stock Plunging 18% Overnight Today?",
+          "summary": "C3.ai withdrew its FY27 outlook amid business model uncertainty, while declining revenue and weak subscription sales pressured the stock.",
+          "url": "https://stocktwits.com/news-articles/markets/equity/why-is-ai-stock-plunging-overnight-c3-code-guidance-withdraw/cN557fRR9qd",
+          "source": "Stocktwits",
+          "published_at": "2026-12-03T01:48:26+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "CRM",
+      "severity": 11.979739866806863,
+      "headline": "CRM gained +11.98%",
+      "details": {
+        "pct_change": 11.979739866806863,
+        "last_close": 192.3699951171875,
+        "prior_close": 171.79,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Salesforce",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "CRM Stock Eyes 4-Month Low After Q4 Outlook Prompts Wall Street Price Target Cuts: Citi Warns Of 'Increased Uncertainty' Into FY28",
+          "summary": "Bernstein, BofA and UBS lowered their price targets, while Citi maintained its \u2018Neutral\u2019 rating and $198 target.",
+          "url": "https://stocktwits.com/news-articles/markets/equity/crm-stock-eyes-4-month-low-after-q4-outlook-prompts-wall-street-price-target-cuts-citi-warns-of-increased-uncertainty-into-fy-28/cN55oyeR9Ab",
+          "source": "Stocktwits",
+          "published_at": "2026-12-03T12:48:25+00:00"
+        },
+        {
+          "headline": "Dow Jones Futures Fall As Salesforce, Bitcoin Dive; Nvidia's Huang Faces Senate Hearing",
+          "summary": "Futures fell as Salesforce leads earnings movers. Bitcoin dived on cryptography fears. Nvidia CEO Huang faces a Senate panel Thursday.",
+          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-salesforce-snowflake-earnings-movers-nvidia-ceo-jensen-huang-faces-senate-hearing/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-03T12:40:19+00:00"
+        },
+        {
+          "headline": "Every Office Runs on Workday\u2014Yet AI Fears Knocked Shares Down 13%",
+          "summary": "Investing.com and Yahoo Finance LLC may earn commission or revenue on some items through the links below.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/every-office-runs-workday-yet-114500974.html",
+          "source": "Investing.com",
+          "published_at": "2026-12-03T11:45:00+00:00"
+        },
+        {
+          "headline": "Every Office Runs on Workday\u2014Yet AI Fears Knocked Shares Down 13%",
+          "summary": "Investing.com and Yahoo Finance LLC may earn commission or revenue on some items through the links below.",
+          "url": "https://finnhub.io/api/news?id=06da61abf354205a1ea068ff9fb75530d35fd65efbf46905854cbdef8a50e028",
+          "source": "Yahoo",
+          "published_at": "2026-12-03T11:45:00+00:00"
+        },
+        {
+          "headline": "Main Street Businesses Run on HubSpot\u2014Yet Shares Fell 14% This Month",
+          "summary": "Investing.com and Yahoo Finance LLC may earn commission or revenue on some items through the links below.",
+          "url": "https://finance.yahoo.com/small-business/articles/main-street-businesses-run-hubspot-114453917.html",
+          "source": "Investing.com",
+          "published_at": "2026-12-03T11:44:53+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "OM",
+      "severity": 10.344825119807803,
+      "headline": "OM gained +10.34%",
+      "details": {
+        "pct_change": 10.344825119807803,
+        "last_close": 3.8399999141693115,
+        "prior_close": 3.48,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Outset Medical",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BIP-UN.TO",
+      "severity": 8.592176846325883,
+      "headline": "BIP-UN.TO gained +8.59%",
+      "details": {
+        "pct_change": 8.592176846325883,
+        "last_close": 70.2699966430664,
+        "prior_close": 64.70999908447266,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Brookfield Infrastructure Partners",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Can You Retire on $500,000? At 6.5% It Pays $2,708 a Month. Here\u2019s What That Covers and What It Doesn\u2019t",
+          "summary": "A half-million-dollar nest egg looks big until you turn it into a monthly check. One expense category can wreck the math, and the highest-yielding funds may quietly shrink the very paycheck they promise.",
+          "url": "https://247wallst.com/personal-finance/2026/12/02/can-you-retire-on-500000-at-6-5-it-pays-2708-a-month-heres-what-that-covers-and-what-it-doesnt/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-02T17:04:37+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "GTM",
+      "severity": 5.317277086153987,
+      "headline": "GTM gained +5.32%",
+      "details": {
+        "pct_change": 5.317277086153987,
+        "last_close": 3.174999952316284,
+        "prior_close": 3.0147,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "GTM Holdings",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "ZoomInfo Technologies Bets on GTM One and Usage-Based Pricing to Revive Growth",
+          "summary": "ZoomInfo Technologies (NASDAQ:ZI) is counting on a shift toward consumption-based pricing and the rollout of its GTM One platform to help address weak incremental purchasing, particularly among software customers, Chief Financial Officer Graham O\u2019Brien said at the UBS Tech and AI Conference. O\u2019Brie",
+          "url": "https://www.marketbeat.com/instant-alerts/event-zoominfo-technologies-bets-on-gtm-one-and-usage-based-pricing-to-revive-growth-2026-12-01/?utm_source=yahoofinance&utm_medium=yahoofinance",
+          "source": "MarketBeat",
+          "published_at": "2026-12-01T13:13:17+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "PTON",
+      "severity": 4.488333423004967,
+      "headline": "PTON gained +4.49%",
+      "details": {
+        "pct_change": 4.488333423004967,
+        "last_close": 5.820000171661377,
+        "prior_close": 5.57,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Peloton",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Coinbase swipes Peloton CAO",
+          "summary": "Saqib Baig steps into the chief accounting officer role as the company seeks to broaden its strategy beyond crypto and become an \u201ceverything platform.\u201d",
+          "url": "https://www.cfodive.com/news/coinbase-swipes-peloton-cao-compensation-crypto/876050/",
+          "source": "CFO Dive",
+          "published_at": "2026-12-01T20:02:37+00:00"
+        },
+        {
+          "headline": "Coinbase swipes Peloton CAO",
+          "summary": "Saqib Baig steps into the chief accounting officer role as the company seeks to broaden its strategy beyond crypto and become an \u201ceverything platform.\u201d",
+          "url": "https://finnhub.io/api/news?id=f638d36fc3d69930cb8e3762b8a210e9ef4e6a689d984c89ad0bab3e176cea09",
+          "source": "Yahoo",
+          "published_at": "2026-12-01T20:02:37+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "MUSA",
+      "severity": 4.066303110456748,
+      "headline": "MUSA gained +4.07%",
+      "details": {
+        "pct_change": 4.066303110456748,
+        "last_close": 515.4299926757812,
+        "prior_close": 495.29,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Murphys USA",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BMO.TO",
+      "severity": 3.995517337268778,
+      "headline": "BMO.TO gained +4.00%",
+      "details": {
+        "pct_change": 3.995517337268778,
+        "last_close": 231.91000366210938,
+        "prior_close": 223.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Bank of Montreal",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "TD Bank profit rises on robust interest income, capital markets",
+          "summary": "Dec 3 (Reuters) - Canada's Toronto-Dominion Bank reported a rise in fourth-quarter profit on Thursday, boosted by robust interest income and capital markets activity.",
+          "url": "https://ca.finance.yahoo.com/news/td-bank-profit-rises-robust-113919699.html",
+          "source": "Reuters",
+          "published_at": "2026-12-03T11:39:19+00:00"
+        },
+        {
+          "headline": "Canadian Banks Report Strong Earnings",
+          "summary": "Canadian banks continue to turn in strong earnings reports. Christine Dobby, Canada finance reporter for Bloomberg News, talks about the sector's outlook at Bay Street Edition Live in Toronto, an exclusive event for Bloomberg.com subscribers.",
+          "url": "https://finance.yahoo.com/video/canadian-banks-report-strong-earnings-000911264.html",
+          "source": "Bloomberg",
+          "published_at": "2026-12-03T00:09:11+00:00"
+        },
+        {
+          "headline": "BMO (TSX:BMO) Stock May Be Below Fair Value On Strong Q4 Earnings",
+          "summary": "Bank of Montreal has delivered a powerful share price run in recent years, and the question now is whether that move lines up with the returns it earns on its capital. With the stock recently around C$222.86 and fresh headlines on earnings, dividends and credit quality, investors are asking if the current valuation is still supported by the business it sits on top of. Over the past 3 years the stock has gained about 117.6%, which puts the focus squarely on whether Bank of Montreal\u2019s...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/bmo-tsx-bmo-stock-may-211303013.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-02T21:13:03+00:00"
+        },
+        {
+          "headline": "Bank Montreal (BMO) Q4 2026 Earnings Call Transcript",
+          "summary": "Record quarters and easing credit costs pushed results past key targets",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/bank-montreal-bmo-q4-2026-earnings-call-transcript/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-02T20:28:02+00:00"
+        },
+        {
+          "headline": "Bank of Montreal (TSX:BMO) Shows Quantum Utility In AI Models",
+          "summary": "Bank of Montreal (TSX:BMO) reported progress on applying quantum computing to AI-driven machine learning models using IBM quantum systems. The bank worked with an academic partner to show quantum utility in machine learning aimed at more efficient client insight generation. BMO was ranked the highest Canadian commercial bank in a global quantum readiness benchmark and recognized as a top global bank for AI outcomes and responsible AI governance. The quantum utility breakthrough with IBM...",
+          "url": "https://finance.yahoo.com/technology/ai/articles/bank-montreal-tsx-bmo-shows-201310802.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-02T20:13:10+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "QSR.TO",
+      "severity": 3.65377500407147,
+      "headline": "QSR.TO gained +3.65%",
+      "details": {
+        "pct_change": 3.65377500407147,
+        "last_close": 111.48999786376953,
+        "prior_close": 107.55999755859375,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Restaurant Brands International",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Burger King remodels take center stage",
+          "summary": "The fast-food giant has built a marketing campaign around its renovated stores and is asking customers to suggest which store to remodel next. Sales have increased 26% in some cases, the company says.",
+          "url": "https://www.facilitiesdive.com/news/burger-king-remodels-take-center-stage/875954/",
+          "source": "Facilities Dive",
+          "published_at": "2026-12-01T13:29:44+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NBIX",
+      "severity": 3.611646797534771,
+      "headline": "NBIX gained +3.61%",
+      "details": {
+        "pct_change": 3.611646797534771,
+        "last_close": 172.99000549316406,
+        "prior_close": 166.96,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Neurocrine Biosciences",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Dow Jones Futures Fall As Salesforce, Bitcoin Dive; Nvidia's Huang Faces Senate Hearing",
+          "summary": "Futures fell as Salesforce leads earnings movers. Bitcoin dived on cryptography fears. Nvidia CEO Huang faces a Senate panel Thursday.",
+          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-salesforce-snowflake-earnings-movers-nvidia-ceo-jensen-huang-faces-senate-hearing/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-03T12:40:19+00:00"
+        },
+        {
+          "headline": "Berkshire could drop 99% and still beat the S&P: Buffett's lesson",
+          "summary": "Warren Buffett's death has the Market Hang crew thinking about compounding, and one stat steals the show: Berkshire could fall 99% today and still beat the S&amp;P 500 since 1965. Today's Market Hang panel debates what that means for investors staring down Nvidia's China-smuggling admission.",
+          "url": "https://finance.yahoo.com/video/berkshire-could-drop-99-and-still-beat-the-sp-buffetts-lesson-192922885.html",
+          "source": "Yahoo Finance Video",
+          "published_at": "2026-12-02T19:29:22+00:00"
+        },
+        {
+          "headline": "Neurocrine (NBIX) Up 1.3% Since Last Earnings Report: Can It Continue?",
+          "summary": "Neurocrine (NBIX) reported earnings 30 days ago. What's next for the stock? We take a look at earnings estimates for some clues.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/neurocrine-nbix-1-3-since-153015272.html",
+          "source": "Zacks",
+          "published_at": "2026-12-02T15:30:15+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "CSU.TO",
+      "severity": 3.17897077674612,
+      "headline": "CSU.TO gained +3.18%",
+      "details": {
+        "pct_change": 3.17897077674612,
+        "last_close": 3257.360107421875,
+        "prior_close": 3157.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Constellation Software",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "KXS.TO",
+      "severity": 3.037308383321363,
+      "headline": "KXS.TO gained +3.04%",
+      "details": {
+        "pct_change": 3.037308383321363,
+        "last_close": 244.92999267578125,
+        "prior_close": 237.7100067138672,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Kinaxis",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "RMNI",
+      "severity": 2.996254681647943,
+      "headline": "RMNI gained +3.00%",
+      "details": {
+        "pct_change": 2.996254681647943,
+        "last_close": 5.5,
+        "prior_close": 5.34,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Rimini Street",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BL",
+      "severity": 2.6924532563748715,
+      "headline": "BL gained +2.69%",
+      "details": {
+        "pct_change": 2.6924532563748715,
+        "last_close": 27.079999923706055,
+        "prior_close": 26.37,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "BlackLine",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "GSY.TO",
+      "severity": 2.595704494781646,
+      "headline": "GSY.TO gained +2.60%",
+      "details": {
+        "pct_change": 2.595704494781646,
+        "last_close": 39.130001068115234,
+        "prior_close": 38.13999938964844,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "goeasy",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BN.TO",
+      "severity": 2.493309438280067,
+      "headline": "BN.TO gained +2.49%",
+      "details": {
+        "pct_change": 2.493309438280067,
+        "last_close": 61.25,
+        "prior_close": 59.7599983215332,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Brookfield Corp",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "George Soros and 6 Other Big Funds Sold Freeport-McMoRan Last Quarter, While 7 Bought. Who\u2019s Right?",
+          "summary": "Key TakeawaysSeven big funds sold Freeport-McMoRan in the third quarter, George Soros\u2019 fund among them, and seven bought, including Brookfield. Castle Hook Partners made the biggest buy, about $225 million of stock at Sept.",
+          "url": "https://www.tikr.com/blog/george-soros-and-6-other-big-funds-sold-freeport-mcmoran-last-quarter-while-7-bought-whos-right?ref=yahoofinance&tlnk=yf-261201-9fv44x3g",
+          "source": "TIKR",
+          "published_at": "2026-12-01T15:53:28+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "WSO",
+      "severity": 2.3791382155482634,
+      "headline": "WSO gained +2.38%",
+      "details": {
+        "pct_change": 2.3791382155482634,
+        "last_close": 308.9700012207031,
+        "prior_close": 301.79,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Watsco",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "1299.HK",
+      "severity": 2.3019696855274048,
+      "headline": "1299.HK gained +2.30%",
+      "details": {
+        "pct_change": 2.3019696855274048,
+        "last_close": 75.55000305175781,
+        "prior_close": 73.8499984741211,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "AIA Group",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NOW",
+      "severity": 2.2356972391903644,
+      "headline": "NOW gained +2.24%",
+      "details": {
+        "pct_change": 2.2356972391903644,
+        "last_close": 90.04000091552734,
+        "prior_close": 88.071,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "ServiceNow",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Microsoft\u2019s Copilot Has \u201cLess Than 50 Million\u201d Users, per Karen Finerman. That\u2019s a Problem for Its Capex",
+          "summary": "Key TakeawaysMicrosoft stock fell 2. 4% on Dec.",
+          "url": "https://www.tikr.com/blog/microsofts-copilot-has-less-than-50-million-users-per-karen-finerman-thats-a-problem-for-its-capex?ref=yahoofinance&tlnk=yf-261203-hvgwwm32",
+          "source": "TIKR",
+          "published_at": "2026-12-03T09:10:17+00:00"
+        },
+        {
+          "headline": "Every Homebuyer Signs With DocuSign\u2014Now Profit Is Set to Jump 222%",
+          "summary": "Investing.com and Yahoo Finance LLC may earn commission or revenue on some items through the links below.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/every-homebuyer-signs-docusign-now-201312155.html",
+          "source": "Investing.com",
+          "published_at": "2026-12-02T20:13:12+00:00"
+        },
+        {
+          "headline": "ServiceNow CEO bought a deli at 16\u2014and says he learned the \u2018one rule\u2019 about winning that still comes in handy running his $94 billion tech giant",
+          "summary": "Bill McDermott learned as a teen that customers are the bellwether of success when running a business\u2014a lesson he still carries as CEO of ServiceNow.",
+          "url": "https://finance.yahoo.com/small-business/articles/servicenow-ceo-bought-deli-16-155342769.html",
+          "source": "Fortune",
+          "published_at": "2026-12-02T15:53:42+00:00"
+        },
+        {
+          "headline": "ServiceNow, Inc. (NOW) is Attracting Investor Attention: Here is What You Should Know",
+          "summary": "Recently, Zacks.com users have been paying close attention to ServiceNow (NOW). This makes it worthwhile to examine what the stock has in store.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/servicenow-inc-now-attracting-investor-130003264.html",
+          "source": "Zacks",
+          "published_at": "2026-12-02T13:00:03+00:00"
+        },
+        {
+          "headline": "ServiceNow expands AWS partnership for AI agent governance",
+          "summary": "The integration is part of an expanded partnership between ServiceNow and AWS, linking the Super Intelligence Control Tower with Amazon Bedrock AgentCore.",
+          "url": "https://www.verdict.co.uk/servicenow-expands-aws-partnership/",
+          "source": "Verdict",
+          "published_at": "2026-12-02T12:34:56+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NTR.TO",
+      "severity": 2.2217609602897945,
+      "headline": "NTR.TO gained +2.22%",
+      "details": {
+        "pct_change": 2.2217609602897945,
+        "last_close": 99.37999725341797,
+        "prior_close": 97.22000122070312,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Nutrien",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Why Nutrien Investors Could Look To ETFs After Its New Plan",
+          "summary": "You can own Nutrien outright or hold it inside a broader fund. Buying a single stock leaves you carrying company specific issues on their own, including what Simply Wall St flags as a high level of debt and pressure on phosphate profits from higher sulfur and ammonia costs. Owning Nutrien through a fund that also holds other businesses spreads out how much those risks can move your overall portfolio, and also tempers any strong upside from Nutrien itself. Nutrien has outlined a new three year...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/why-nutrien-investors-could-look-130844435.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-01T13:08:44+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "HYLB",
+      "severity": 2.1451610976585425,
+      "headline": "HYLB gained +2.15%",
+      "details": {
+        "pct_change": 2.1451610976585425,
+        "last_close": 34.7599983215332,
+        "prior_close": 34.03,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Xtrackers USD High Yield Bond ETF",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NCNO",
+      "severity": 2.1393068987338624,
+      "headline": "NCNO gained +2.14%",
+      "details": {
+        "pct_change": 2.1393068987338624,
+        "last_close": 20.530000686645508,
+        "prior_close": 20.1,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "nCino",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "NCino's Core Subscription Growth Seen Reaching Mid-Teens by Fiscal 2027-End, Morgan Stanley Says",
+          "summary": "NCino's (NCNO) fiscal Q3 results give greater confidence that its core subscription business, exclud",
+          "url": "https://finance.yahoo.com/technology/ai/articles/ncino-apos-core-subscription-growth-155729649.html",
+          "source": "MT Newswires",
+          "published_at": "2026-12-02T15:57:29+00:00"
+        },
+        {
+          "headline": "nCino (NCNO) Q3 2027 Earnings Call Transcript",
+          "summary": "Mortgage weakness dented results, but AI adoption and international growth stood out.",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/ncino-ncno-q3-2027-earnings-call-transcript/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-02T15:28:37+00:00"
+        },
+        {
+          "headline": "nCino, Inc. Q3 2027 Earnings Call Summary",
+          "summary": "Moby summary of nCino, Inc.'s Q3 2027 earnings call",
+          "url": "https://app.moby.co/home/research/tools/earningsCalendar/earnings-ncino-inc-q3-2027-earnings-call-summary?utm_source=yahoo_finance&utm_medium=rss",
+          "source": "Moby",
+          "published_at": "2026-12-02T13:30:00+00:00"
+        },
+        {
+          "headline": "nCino Q3 Earnings Call Highlights",
+          "summary": "nCino (NASDAQ:NCNO) reported 10% subscription revenue growth in its fiscal 2027 third quarter, but lowered its fourth-quarter U.S. mortgage forecast as higher rates and lower loan volumes weighed on that business. Total revenue rose 7% year over year to $163.6 million, while subscription revenue re",
+          "url": "https://www.marketbeat.com/instant-alerts/transcript-ncino-q3-earnings-call-highlights-2026-12-01/?utm_source=yahoofinance&utm_medium=yahoofinance",
+          "source": "MarketBeat",
+          "published_at": "2026-12-02T01:14:02+00:00"
+        },
+        {
+          "headline": "Ncino Inc (NCNO) (Q3 2027) Earnings Call Highlights: AI Adoption Accelerates as Mortgage ...",
+          "summary": "AI-generated: Ncino Inc (NCNO) posted 10% subscription revenue growth and a 388% jump in free cash flow, but lowered its Q4 subscription outlook on U.S. mortgage weakness.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/ncino-inc-ncno-q3-2027-232022326.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-01T23:20:22+00:00"
+        }
+      ]
+    }
+  ]
+}

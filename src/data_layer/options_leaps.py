@@ -4,12 +4,15 @@ From the owner's spreadsheet:
 
     cost %    = (R - (C - T)) / C          R = the option's last trade price
                                            C = the stock price, T = the strike
-    benchmark = 0.08 / 24 * DATEDIF(TODAY(), expiry, "M")
+    benchmark = 0.08 / M * M, M = DATEDIF(TODAY(), expiry, "M")
     a call is reasonably priced when cost % < benchmark
+
+The 0.08/24 in the sheet was "8% over a 2-year option"; the owner divides by
+the option's own months instead, so the benchmark is 8% whatever the expiry.
 
 cost % is how far above today's price the stock must be at expiry for the
 call to break even (for an in-the-money call: its time value as a % of the
-stock price). The benchmark is 8% per 24 whole months, i.e. 4% a year.
+stock price).
 
 Only each stock's longest expiry is used, and only when it is at least
 MIN_MONTHS whole months away; stocks without one are left out. Calls only.
@@ -34,8 +37,7 @@ except Exception:  # pragma: no cover
     from datetime import timedelta
     NY = timezone(timedelta(hours=-5))
 
-BENCH_RATE = 0.08       # 8% ...
-BENCH_MONTHS = 24       # ... per 24 months (the owner's 0.08/24)
+BENCH_RATE = 0.08       # 8% over the option's whole life (0.08 / months * months)
 MIN_MONTHS = 24         # the expiry must be at least this many whole months away
 MAX_STRIKE_X = 1.15     # strikes above 1.15x the stock price can't pass (cost >= 15%): left out
 OLD_DAYS = 7            # a last trade older than this (calendar days) is an "old price"
@@ -62,7 +64,8 @@ def datedif_months(start: date, end: date) -> int | None:
 
 
 def benchmark(months: int) -> float:
-    return BENCH_RATE / BENCH_MONTHS * months
+    """0.08 / months * months: the same 8% for any expiry."""
+    return BENCH_RATE
 
 
 def cost_pct(last: float, stock: float, strike: float) -> float:
@@ -329,7 +332,7 @@ def build_dataset(symbols: list[tuple[str, str, str]], now: datetime | None = No
         "built_at": now.isoformat(),
         "today": today.isoformat(),
         "snapshot": max(pts) if pts else None,
-        "rule": {"rate": BENCH_RATE, "per": BENCH_MONTHS, "min_months": MIN_MONTHS,
+        "rule": {"rate": BENCH_RATE, "min_months": MIN_MONTHS,
                  "old_days": OLD_DAYS, "max_strike_x": MAX_STRIKE_X},
         "counts": counts,
         "us_symbols": len(symbols),

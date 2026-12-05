@@ -34,7 +34,7 @@ def test_owner_formulas():
     for a, b, m in cases:
         assert ol.datedif_months(date(*a), date(*b)) == m, (a, b)
     assert ol.datedif_months(date(2026, 12, 2), date(2026, 12, 1)) is None     # #NUM!
-    assert abs(ol.benchmark(24) - 0.08) < 1e-12 and abs(ol.benchmark(30) - 0.10) < 1e-12
+    assert ol.benchmark(24) == 0.08 and ol.benchmark(30) == 0.08          # 0.08 / months * months
     # The owner's worked example: stock 100, strike 60, last 45 -> 5%.
     assert abs(ol.cost_pct(45, 100, 60) - 0.05) < 1e-12
     # Out of the money: 17 + (110 - 100) = 27% to break even.
@@ -172,9 +172,9 @@ def test_fetch_and_evaluate():
     r60 = a["rows"][1]
     assert r60["td"] == "2026-12-02" and r60["pc"] == 100.0 and r60["v"] is None and r60["oi"] == 0
     assert a["rows"][4]["pc"] == 92.0                                         # stock was 92 a month ago
-    # 25 months -> 8.333%; 60: 6.2% and 65: 7.3% pass, 70: 8.6% fails; 75 (7%) is
+    # 8% benchmark; 60: 6.2% and 65: 7.3% pass, 70: 8.6% fails; 75 (7%) is
     # a month-old trade, so it can't extend the cut-off.
-    assert abs(a["bench"] - 0.08 / 24 * 25) < 1e-12 and a["cut"] == 65 and a["odd"] == []
+    assert a["bench"] == 0.08 and a["cut"] == 65 and a["odd"] == []
     assert a["kind"] == "cut"
     assert by["SHORT"]["status"] == "short" and by["SHORT"]["m"] == 18
     assert ds["snapshot"].startswith("2026-12-02T21:00")
@@ -215,7 +215,7 @@ def test_lock_and_page():
     data = lockbox.open_box(box, priv)
     st = {s["s"]: s for s in data["st"]}
     assert set(st) == {"AAPL", "FLAKY"} and data["short"] == [["SHORT", "2028-06-16", 18]]
-    assert data["none"] == ["NONE"] and data["rule"]["rate"] == 0.08 and data["rule"]["per"] == 24
+    assert data["none"] == ["NONE"] and data["rule"]["rate"] == 0.08
     assert st["AAPL"]["k"][1] == [60, 46.2, "2026-12-02", None, 0, None, None, 100.0]
     assert st["AAPL"]["pd"] == "2026-12-02"
     # A different key can't open it.

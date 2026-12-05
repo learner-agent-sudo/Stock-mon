@@ -46,7 +46,7 @@ has a `noindex, nofollow` meta tag.
 `.github/workflows/options.yml` takes each US stock's longest call expiry
 (24+ months away), prices each strike by its last trade, and applies the
 owner's rule: cost % = (last − (stock − strike)) / stock must be below
-0.08 / 24 × whole months to expiry. The page's data is sealed to the public
+8% (0.08 ÷ months to expiry × months, the same for any expiry). The page's data is sealed to the public
 key in `data/options_pubkey.txt`; only the private key in the owner's
 bookmark link (`options.html#k=…`, never sent to the server) opens it. There
 is no secret in the repo or in GitHub settings. A browser that opened the

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 
-from ..data_layer.options_leaps import (BENCH_MONTHS, BENCH_RATE, MAX_STRIKE_X, MIN_MONTHS,
+from ..data_layer.options_leaps import (BENCH_RATE, MAX_STRIKE_X, MIN_MONTHS,
                                         OLD_DAYS, price_day)
 from .lockbox import seal
 
@@ -31,7 +31,7 @@ def payload(dataset: dict) -> dict:
         elif s.get("s"):
             err.append([s["s"], s.get("why") or "error"])
     return {"built": dataset.get("built_at"), "snap": dataset.get("snapshot"),
-            "rule": {"rate": BENCH_RATE, "per": BENCH_MONTHS, "min": MIN_MONTHS,
+            "rule": {"rate": BENCH_RATE, "min": MIN_MONTHS,
                      "old": OLD_DAYS, "maxk": MAX_STRIKE_X},
             "st": st, "short": short, "none": none, "err": err}
 
@@ -222,7 +222,7 @@ function iso(a){ return a[0] + '-' + ('0' + a[1]).slice(-2) + '-' + ('0' + a[2])
 function dayNum(a){ return Date.UTC(a[0], a[1] - 1, a[2]) / 864e5; }
 function evalStock(s, today){
   var months = datedif(today, ymd(s.x)), R = D.rule;
-  var bench = months == null ? -1 : R.rate / R.per * months;
+  var bench = months == null ? -1 : R.rate;   // 0.08 / months × months
   var snap = s.pd ? ymd(s.pd) : today;
   var rows = s.k.map(function(a){
     var age = a[2] ? dayNum(snap) - dayNum(ymd(a[2])) : null;
@@ -284,7 +284,7 @@ function render(){
   r1.appendChild(document.createTextNode('cost % = '));
   r1.appendChild(el('code', null, '(last − (stock − strike)) / stock'));
   r1.appendChild(document.createTextNode(' must be below the benchmark '));
-  r1.appendChild(el('code', null, D.rule.rate + '/' + D.rule.per + ' × whole months to expiry'));
+  r1.appendChild(el('code', null, pct(D.rule.rate, 0) + ' (' + D.rule.rate + ' ÷ months × months, for any expiry)'));
   r1.appendChild(document.createTextNode('.'));
   var r2 = rule.appendChild(el('div'));
   r2.style.marginTop = '.3rem';

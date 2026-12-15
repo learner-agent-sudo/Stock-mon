@@ -1,0 +1,921 @@
+{
+  "generated_at": "2026-12-15T13:06:39.918057+00:00",
+  "stats": {
+    "stocks_checked": 263,
+    "prices_ok": 244,
+    "prices_failed": 19,
+    "signals_matched": 44,
+    "news_source": "yahoo+finnhub",
+    "source_health": [
+      {
+        "name": "yahoo",
+        "status": "ok",
+        "detail": "10 canary articles"
+      },
+      {
+        "name": "finnhub",
+        "status": "ok",
+        "detail": "249 canary articles"
+      },
+      {
+        "name": "fmp",
+        "status": "error",
+        "detail": "HTTP 401: {\n  \"Error Message\": \"Invalid API KEY. Feel free to create a"
+      },
+      {
+        "name": "gdelt",
+        "status": "error",
+        "detail": "HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (rea"
+      }
+    ],
+    "total_articles": 2095,
+    "tickers_with_news": 130,
+    "tickers_without_news": 133
+  },
+  "results": [
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "DBI",
+      "severity": 12.299466005621113,
+      "headline": "DBI dropped 12.30% with NO news found",
+      "details": {
+        "pct_change": -12.299466005621113,
+        "last_close": 3.2799999713897705,
+        "prior_close": 3.74,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Designer Brands",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "DFH",
+      "severity": 5.339803510499235,
+      "headline": "DFH dropped 5.34% with NO news found",
+      "details": {
+        "pct_change": -5.339803510499235,
+        "last_close": 7.800000190734863,
+        "prior_close": 8.24,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Dream Finders Homes",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "OM",
+      "severity": 4.498270226184889,
+      "headline": "OM dropped 4.50% with NO news found",
+      "details": {
+        "pct_change": -4.498270226184889,
+        "last_close": 2.759999990463257,
+        "prior_close": 2.89,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Outset Medical",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "REAL.TO",
+      "severity": 4.452058597406397,
+      "headline": "REAL.TO dropped 4.45% with NO news found",
+      "details": {
+        "pct_change": -4.452058597406397,
+        "last_close": 2.7899999618530273,
+        "prior_close": 2.9200000762939453,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Real Matters",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "SMG",
+      "severity": 4.433210091968738,
+      "headline": "SMG dropped 4.43% with NO news found",
+      "details": {
+        "pct_change": -4.433210091968738,
+        "last_close": 53.470001220703125,
+        "prior_close": 55.9504,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Scotts Miracle-Gro",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "BAND",
+      "severity": 3.858432495701873,
+      "headline": "BAND dropped 3.86% with NO news found",
+      "details": {
+        "pct_change": -3.858432495701873,
+        "last_close": 36.130001068115234,
+        "prior_close": 37.58,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Bandwidth",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "NNOX",
+      "severity": 3.8213795989099193,
+      "headline": "NNOX dropped 3.82% with NO news found",
+      "details": {
+        "pct_change": -3.8213795989099193,
+        "last_close": 0.2240000069141388,
+        "prior_close": 0.2329,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Nano-X Imaging",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "ESTC",
+      "severity": 3.5457382442823344,
+      "headline": "ESTC dropped 3.55% with NO news found",
+      "details": {
+        "pct_change": -3.5457382442823344,
+        "last_close": 76.44000244140625,
+        "prior_close": 79.25,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Elastic",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "LTCH",
+      "severity": 3.4482726727597,
+      "headline": "LTCH dropped 3.45% with NO news found",
+      "details": {
+        "pct_change": -3.4482726727597,
+        "last_close": 0.14000000059604645,
+        "prior_close": 0.14499999582767487,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Latch",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "XPO",
+      "severity": 3.3565322629735688,
+      "headline": "XPO dropped 3.36% with NO news found",
+      "details": {
+        "pct_change": -3.3565322629735688,
+        "last_close": 187.58999633789062,
+        "prior_close": 194.1052,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "XPO",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "CLPT",
+      "severity": 3.3057853866871363,
+      "headline": "CLPT dropped 3.31% with NO news found",
+      "details": {
+        "pct_change": -3.3057853866871363,
+        "last_close": 7.019999980926514,
+        "prior_close": 7.26,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "ClearPoint Neuro",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "FVRR",
+      "severity": 3.27868956685718,
+      "headline": "FVRR dropped 3.28% with NO news found",
+      "details": {
+        "pct_change": -3.27868956685718,
+        "last_close": 7.079999923706055,
+        "prior_close": 7.32,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Fiverr",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "GLOB",
+      "severity": 3.0518300493816226,
+      "headline": "GLOB dropped 3.05% with NO news found",
+      "details": {
+        "pct_change": -3.0518300493816226,
+        "last_close": 42.529998779296875,
+        "prior_close": 43.8688,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Globant",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "BN.TO",
+      "severity": 2.8265636653759607,
+      "headline": "BN.TO dropped 2.83% with NO news found",
+      "details": {
+        "pct_change": -2.8265636653759607,
+        "last_close": 58.099998474121094,
+        "prior_close": 59.790000915527344,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Brookfield Corp",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "GTM",
+      "severity": 2.6217264182558644,
+      "headline": "GTM dropped 2.62% with NO news found",
+      "details": {
+        "pct_change": -2.6217264182558644,
+        "last_close": 2.5999999046325684,
+        "prior_close": 2.67,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "GTM Holdings",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "CRBU",
+      "severity": 2.5641056971672254,
+      "headline": "CRBU dropped 2.56% with NO news found",
+      "details": {
+        "pct_change": -2.5641056971672254,
+        "last_close": 0.30399999022483826,
+        "prior_close": 0.312,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Caribou Biosciences",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "IDXX",
+      "severity": 2.5401743228243183,
+      "headline": "IDXX dropped 2.54% with NO news found",
+      "details": {
+        "pct_change": -2.5401743228243183,
+        "last_close": 692.530029296875,
+        "prior_close": 710.58,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "IDEXX Laboratories",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "BOC",
+      "severity": 2.477479195809581,
+      "headline": "BOC dropped 2.48% with NO news found",
+      "details": {
+        "pct_change": -2.477479195809581,
+        "last_close": 12.989999771118164,
+        "prior_close": 13.32,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Bank of Communications",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "JOE",
+      "severity": 2.3255785374517024,
+      "headline": "JOE dropped 2.33% with NO news found",
+      "details": {
+        "pct_change": -2.3255785374517024,
+        "last_close": 62.58000183105469,
+        "prior_close": 64.07,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "St. Joe Company",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "FLGT",
+      "severity": 2.2500038146972656,
+      "headline": "FLGT dropped 2.25% with NO news found",
+      "details": {
+        "pct_change": -2.2500038146972656,
+        "last_close": 23.459999084472656,
+        "prior_close": 24.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Fulgent Genetics",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "9888.HK",
+      "severity": 2.2498014226542717,
+      "headline": "9888.HK dropped 2.25% with NO news found",
+      "details": {
+        "pct_change": -2.2498014226542717,
+        "last_close": 63.0,
+        "prior_close": 64.44999694824219,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Baidu",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "GXO",
+      "severity": 2.0855398977042987,
+      "headline": "GXO dropped 2.09% with NO news found",
+      "details": {
+        "pct_change": -2.0855398977042987,
+        "last_close": 55.400001525878906,
+        "prior_close": 56.58,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "GXO Logistics",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "GSY.TO",
+      "severity": 2.0523854890271047,
+      "headline": "GSY.TO dropped 2.05% with NO news found",
+      "details": {
+        "pct_change": -2.0523854890271047,
+        "last_close": 36.27000045776367,
+        "prior_close": 37.029998779296875,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "goeasy",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "OVL",
+      "severity": 2.039601543162129,
+      "headline": "OVL dropped 2.04% with NO news found",
+      "details": {
+        "pct_change": -2.039601543162129,
+        "last_close": 49.470001220703125,
+        "prior_close": 50.5,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Overlay Shares",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "NET",
+      "severity": 4.173969258121294,
+      "headline": "NET dropped 4.17% \u2014 36 headline(s) found",
+      "details": {
+        "pct_change": -4.173969258121294,
+        "last_close": 311.5400085449219,
+        "prior_close": 325.11,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Cloudflare",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Cloudflare Makes Strategic Pivot In $8.6 Billion AI Compute Deal. Here's What Investors Should Know.",
+          "summary": "Cloudflare stock climbed amid a seven-year, $8.6 billion deal to provide computing infrastructure to an unnamed, AI model maker.",
+          "url": "https://www.investors.com/news/technology/cloudflare-stock/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-15T12:39:16+00:00"
+        },
+        {
+          "headline": "Premarket movers: Oracle rises; Kodak, Cloudflare and Dave & Buster\u2019s jump",
+          "summary": "Investing.com -U.S. stock index futures rose on Tuesday as Oracle\u2019s stronger-than-expected quarterly results and upbeat revenue outlook helped ease concerns about the sustainability of artificial intelligence infrastructure spending, which have recently weighed on technology stocks.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-oracle-rises-kodak-122702690.html",
+          "source": "Investing.com",
+          "published_at": "2026-12-15T12:27:02+00:00"
+        },
+        {
+          "headline": "3 ETFs That Hold Cloudflare Very Differently After Its AI Deal",
+          "summary": "Owning Cloudflare directly means you carry its company specific risks on your own. That includes what Simply Wall St flags as heavy reliance on large enterprise customers, where changes to big contracts can jolt revenue, and the risk that usage heavy Workers and other agentic workloads might not carry enough pricing power to support earnings. An exchange traded fund that owns Cloudflare alongside many other businesses spreads those company level swings across a wider mix, while also spreading...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/3-etfs-hold-cloudflare-very-120851494.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-15T12:08:51+00:00"
+        },
+        {
+          "headline": "Oracle, Tesla, Anthropic, Cloudflare, and More Stocks That Explain Today\u2019s Market",
+          "summary": "Oracle\u2019s strong second-quarter results boost its shares, as well as other AI stocks including Broadcom, Coherent, Micron, and Sandisk.",
+          "url": "https://www.barrons.com/articles/stock-movers-8909fb64?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-15T11:54:00+00:00"
+        },
+        {
+          "headline": "Cloudflare Lands Massive $8.6 Billion AI Deal as Shares Jump 5%",
+          "summary": "Cloudflare's $8.6 Billion AI Deal Sends Shares Higher as Revenue Forecast Surges",
+          "url": "https://finance.yahoo.com/technology/ai/articles/cloudflare-lands-massive-8-6-114752910.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-15T11:47:52+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "WIX",
+      "severity": 3.242423317649148,
+      "headline": "WIX dropped 3.24% \u2014 1 headline(s) found",
+      "details": {
+        "pct_change": -3.242423317649148,
+        "last_close": 63.86000061035156,
+        "prior_close": 66.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Wix.com",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Wix.com Bets on Base44 AI Growth as Core Business Stays Flat",
+          "summary": "Wix.com (NASDAQ:WIX) expects its core business to remain broadly flat in the short term while investing more heavily in AI application builder Base44 and other new products, Chief Financial Officer Lior Shemesh said at a conference in London. Shemesh said Base44 and Symphony, including AI agents bu",
+          "url": "https://www.marketbeat.com/instant-alerts/event-wixcom-bets-on-base44-ai-growth-as-core-business-stays-flat-2026-12-13/?utm_source=yahoofinance&utm_medium=yahoofinance",
+          "source": "MarketBeat",
+          "published_at": "2026-12-14T00:12:11+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "MTCH",
+      "severity": 2.736888418750352,
+      "headline": "MTCH dropped 2.74% \u2014 2 headline(s) found",
+      "details": {
+        "pct_change": -2.736888418750352,
+        "last_close": 42.290000915527344,
+        "prior_close": 43.48,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Match Group",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Match Group CFO Says Turnaround Nears Key Test as Tinder User Trends Improve",
+          "summary": "Match Group (NASDAQ:MTCH) is making progress in its turnaround but has not yet reached the sustained user growth needed to declare it a success, Chief Financial Officer Steven Bailey said in a discussion with Morgan Stanley analyst Nathan Feather. Bailey described the dating-app company as well int",
+          "url": "https://www.marketbeat.com/instant-alerts/event-match-group-cfo-says-turnaround-nears-key-test-as-tinder-user-trends-improve-2026-12-13/?utm_source=yahoofinance&utm_medium=yahoofinance",
+          "source": "MarketBeat",
+          "published_at": "2026-12-14T03:12:15+00:00"
+        },
+        {
+          "headline": "Match Group CFO Says Turnaround Nears Key Test as Tinder User Trends Improve",
+          "summary": "Match Group (NASDAQ:MTCH) is making progress in its turnaround but has not yet reached the sustained user growth needed to declare it a success, Chief Financial Officer Steven Bailey said in a discussion with Morgan Stanley analyst Nathan Feather. Bailey described the dating-app company as well int",
+          "url": "https://finnhub.io/api/news?id=e7b33880b117127ce85552238ffbccdc4e13de7f39f172d94556eb12acdfce1e",
+          "source": "Yahoo",
+          "published_at": "2026-12-14T03:12:15+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "PUBM",
+      "severity": 2.697995603343942,
+      "headline": "PUBM dropped 2.70% \u2014 1 headline(s) found",
+      "details": {
+        "pct_change": -2.697995603343942,
+        "last_close": 22.360000610351562,
+        "prior_close": 22.98,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "PubMatic",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Magnite: Strong CTV Growth With Free Upside From Google Remedies And OpenAI",
+          "summary": "Superior growth and margins justify Magnite's premium valuation, with 15%\u00e2\u0080\u009320% upside if management targets are met.",
+          "url": "https://finnhub.io/api/news?id=c99c0f8208a2374ff7f50a67064d85bbf7dc8affbafeb5f63c6d67338e828d62",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-15T00:57:11+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "OTEX.TO",
+      "severity": 2.6167635029888006,
+      "headline": "OTEX.TO dropped 2.62% \u2014 1 headline(s) found",
+      "details": {
+        "pct_change": -2.6167635029888006,
+        "last_close": 29.399999618530273,
+        "prior_close": 30.190000534057617,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Open Text",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Top AI Cybersecurity Stocks to Buy as Digital Threats Keep Rising",
+          "summary": "Rising cyber threats and growing AI adoption are creating new opportunities for cybersecurity companies that are integrating AI into their security platforms.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/top-ai-cybersecurity-stocks-buy-124800584.html",
+          "source": "Zacks",
+          "published_at": "2026-12-14T12:48:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "QTUM",
+      "severity": 2.482067744193355,
+      "headline": "QTUM dropped 2.48% \u2014 1 headline(s) found",
+      "details": {
+        "pct_change": -2.482067744193355,
+        "last_close": 121.01000213623047,
+        "prior_close": 124.09,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Defiance Quantum ETF",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "AI Stocks Under Pressure: Where Do Markets Go From Here?",
+          "summary": "",
+          "url": "https://finnhub.io/api/news?id=6d147bfc98ed4e09d673db75cc37f2085245de615351da13d7d34938c5d798a1",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-13T22:25:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "BMO.TO",
+      "severity": 2.2663017531730922,
+      "headline": "BMO.TO dropped 2.27% \u2014 6 headline(s) found",
+      "details": {
+        "pct_change": -2.2663017531730922,
+        "last_close": 210.8800048828125,
+        "prior_close": 215.77000427246094,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Bank of Montreal",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Why Is Zimmer Biomet Stock Rising Today?",
+          "summary": "Zimmer Biomet Holdings Inc (NYSE:ZBH) shares advanced 1. 7% in premarket trading on Tuesday after BMO Capital upgraded the medical device manufacturer, citing progress in its US sales force restructuring, improved revenue growth expectations and an accelerated commercial launch timeline for its Monogram technology.",
+          "url": "https://investorshub.advfn.com/market-news/article/41854/why-is-zimmer-biomet-stock-rising-today",
+          "source": "InvestorsHub",
+          "published_at": "2026-12-15T11:08:45+00:00"
+        },
+        {
+          "headline": "Why Is Tronox Stock Sliding Today?",
+          "summary": "Shares of Tronox (NYSE:TROX) declined 2. 8% in premarket trading on Monday to $1.",
+          "url": "https://investorshub.advfn.com/market-news/article/41768/why-is-tronox-stock-sliding-today",
+          "source": "InvestorsHub",
+          "published_at": "2026-12-14T14:38:56+00:00"
+        },
+        {
+          "headline": "Why Is Sherwin-Williams Stock Rising Today?",
+          "summary": "Shares of Sherwin-Williams (NYSE:SHW) rose 0. 7% in premarket trading on Monday despite a downgrade from BMO Capital, which simultaneously increased its price target for the paint and coatings manufacturer.",
+          "url": "https://investorshub.advfn.com/market-news/article/41764/why-is-sherwin-williams-stock-rising-today",
+          "source": "InvestorsHub",
+          "published_at": "2026-12-14T14:36:18+00:00"
+        },
+        {
+          "headline": "Jefferies\u2019 Brent Thill Just Named Anthropic a Top Pick With a $165 Target. Today the Stock Is Sliding 4% Ahead of a 303 Million-Share Lockup Expiry",
+          "summary": "Three major banks are cheering Anthropic's debut, yet shares are sliding as a wave of insider stock nears the market. Can the bulls' optimism outlast the supply, and what does the IPO prospectus say about when the next release hits?",
+          "url": "https://247wallst.com/investing/2026/12/14/jefferies-brent-thill-just-named-anthropic-a-top-pick-with-a-165-target-today-the-stock-is-sliding-4-ahead-of-a-303-million-share-lockup-expiry/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-14T14:13:18+00:00"
+        },
+        {
+          "headline": "Anthropic Revenue To Grow At 81% Annual Rate Through 2031, BMO Forecasts \u2014 Sees Significant Enterprise Opportunity",
+          "summary": "Anthropic's sales scale and strong unit economics should drive steady operating leverage despite sizable spending commitments, according to Goldman Sachs.",
+          "url": "https://stocktwits.com/news-articles/markets/equity/anthropic-revenue-to-grow-at-81-annual-rate-through-2031-bmo-forecasts-sees-significant-enterprise-opportunity/cN5vtcYR9Cx",
+          "source": "Stocktwits",
+          "published_at": "2026-12-14T11:15:03+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "ULTA",
+      "severity": 2.0878058840221283,
+      "headline": "ULTA dropped 2.09% \u2014 1 headline(s) found",
+      "details": {
+        "pct_change": -2.0878058840221283,
+        "last_close": 631.530029296875,
+        "prior_close": 644.9963,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Ulta Beauty",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Target vs. Walmart: Which Stock Is Better Positioned for 2027?",
+          "summary": "If consumers prove less resilient in 2027, it could be a rocky road for both retail stocks.",
+          "url": "https://www.fool.com/coverage/better-buy/2026/12/14/target-vs-walmart-which-stock-is-better-positioned-for-2027/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-14T13:11:22+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ONL",
+      "severity": 7.174892596599768,
+      "headline": "ONL gained +7.17%",
+      "details": {
+        "pct_change": 7.174892596599768,
+        "last_close": 2.390000104904175,
+        "prior_close": 2.23,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Orion Office REIT",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "FTHM",
+      "severity": 6.66667411724743,
+      "headline": "FTHM gained +6.67%",
+      "details": {
+        "pct_change": 6.66667411724743,
+        "last_close": 0.01600000075995922,
+        "prior_close": 0.014999999664723873,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Fathom Holdings",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TMDX",
+      "severity": 5.396124926960699,
+      "headline": "TMDX gained +5.40%",
+      "details": {
+        "pct_change": 5.396124926960699,
+        "last_close": 95.12000274658203,
+        "prior_close": 90.25,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "TransMedics",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BEPC.TO",
+      "severity": 4.382887726682495,
+      "headline": "BEPC.TO gained +4.38%",
+      "details": {
+        "pct_change": 4.382887726682495,
+        "last_close": 50.4900016784668,
+        "prior_close": 48.369998931884766,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Brookfield Renewable",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "The Wind Farms, Solar Fields and Dams Behind the Grid: $90,000 Across These 3 Clean Power Stocks Pays More Than $4,100 a Year",
+          "summary": "Behind every light switch sits a ridge of turbines, a field of panels or a river held back by a dam. Three owners of those assets sell power on decades-long contracts, and one of them carries a risk that already bit shareholders this year.",
+          "url": "https://247wallst.com/investing/2026/12/14/the-wind-farms-solar-fields-and-dams-behind-the-grid-90000-across-these-3-clean-power-stocks-pays-more-than-4100-a-year/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-14T20:33:59+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "SMID",
+      "severity": 4.226418261258107,
+      "headline": "SMID gained +4.23%",
+      "details": {
+        "pct_change": 4.226418261258107,
+        "last_close": 27.6200008392334,
+        "prior_close": 26.5,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Smith-Midland",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "MITK",
+      "severity": 3.365385580642022,
+      "headline": "MITK gained +3.37%",
+      "details": {
+        "pct_change": 3.365385580642022,
+        "last_close": 16.34000015258789,
+        "prior_close": 15.808,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Mitek Systems",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Mitek Systems, Inc. 2026 Q4 - Results - Earnings Call Presentation",
+          "summary": "2026-12-14. The following slide deck was published by Mitek Systems, Inc.",
+          "url": "https://finnhub.io/api/news?id=239ecf322f76c6b6564c9f15f5d512e30500b25badcc911c526ffb5c9f4ad0c2",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-14T18:01:22+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TEAM",
+      "severity": 2.57851466659672,
+      "headline": "TEAM gained +2.58%",
+      "details": {
+        "pct_change": 2.57851466659672,
+        "last_close": 124.12000274658203,
+        "prior_close": 121.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Atlassian",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "39% Upside for ServiceNow? Canaccord Thinks So, and Here\u2019s How",
+          "summary": "Key TakeawaysCanaccord Genuity cut its ServiceNow price target to $105 from $145 on Dec. 14 and kept its Buy rating, which still leaves 39% upside.",
+          "url": "https://www.tikr.com/blog/39-upside-for-servicenow-canaccord-thinks-so-and-heres-how?ref=yahoofinance&tlnk=yf-261214-398gcwcx",
+          "source": "TIKR",
+          "published_at": "2026-12-14T16:41:24+00:00"
+        },
+        {
+          "headline": "What Just Happened To NOW Stock?",
+          "summary": "ServiceNow stock fell 5.5% on Friday, December 11. That same day, the S&P 500 rose 0.3%. The earnings calendar showed no report for the company from December 8 to December 11, and it had no S&P index change in those days. The fall came on a day every software maker on Trefis's peer list for ServiceNow dropped too, and it left the shares at their lowest close of the past 12 months.",
+          "url": "https://www.trefis.com/stock/now/articles/634666/what-just-happened-to-now-stock/2026-12-14",
+          "source": "Trefis",
+          "published_at": "2026-12-14T14:09:14+00:00"
+        },
+        {
+          "headline": "Atlassian Makes $1.7 Billion. Why Is Its Stock Lagging?",
+          "summary": "Atlassian, the company behind the Jira and Confluence work software, brought in about $6.9 billion of sales over the twelve months to September and turned about $1.7 billion of it into free cash flow. Its shareholders have little to show for that. Counting dividends, the stock lost about 65% over the past five years, while the S&P 500 gained about 67.",
+          "url": "https://www.trefis.com/stock/team/articles/634552/atlassian-makes-1-7-billion-why-is-its-stock-lagging/2026-12-14",
+          "source": "Trefis",
+          "published_at": "2026-12-14T11:02:58+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "MUSA",
+      "severity": 2.5460063780564743,
+      "headline": "MUSA gained +2.55%",
+      "details": {
+        "pct_change": 2.5460063780564743,
+        "last_close": 500.9200134277344,
+        "prior_close": 488.4832,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Murphys USA",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "PSD.TO",
+      "severity": 2.4169233688099223,
+      "headline": "PSD.TO gained +2.42%",
+      "details": {
+        "pct_change": 2.4169233688099223,
+        "last_close": 3.390000104904175,
+        "prior_close": 3.309999942779541,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Pulse Seismic",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "VTRS",
+      "severity": 2.4020919600603863,
+      "headline": "VTRS gained +2.40%",
+      "details": {
+        "pct_change": 2.4020919600603863,
+        "last_close": 19.610000610351562,
+        "prior_close": 19.15,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Viatris",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "David Einhorn Bought These 3 Dividend Stocks Last Quarter",
+          "summary": "Key TakeawaysDavid Einhorn\u2019s Greenlight Capital added to PG&E, Viatris and Comcast in the third quarter, and more than doubled its Comcast stake. All three trade at about 7x to 8x forward earnings, and each covers its dividend comfortably.",
+          "url": "https://www.tikr.com/blog/david-einhorn-bought-these-3-dividend-stocks-last-quarter-2?ref=yahoofinancedividend&tlnk=yf-261214-g69j37xc",
+          "source": "TIKR",
+          "published_at": "2026-12-14T15:21:02+00:00"
+        },
+        {
+          "headline": "Goldman Sachs Spots Undervalued Stocks That Could Outperform in 2027",
+          "summary": "Goldman Sachs Sees Opportunity in Defensive Stocks With Improving Earnings",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-spots-undervalued-stocks-114430329.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-14T11:44:30+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BYND",
+      "severity": 2.217533297297654,
+      "headline": "BYND gained +2.22%",
+      "details": {
+        "pct_change": 2.217533297297654,
+        "last_close": 7.849999904632568,
+        "prior_close": 7.6797,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Beyond Meat",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "DOL.TO",
+      "severity": 2.016251374174913,
+      "headline": "DOL.TO gained +2.02%",
+      "details": {
+        "pct_change": 2.016251374174913,
+        "last_close": 227.17999267578125,
+        "prior_close": 222.69000244140625,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Dollarama",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    }
+  ]
+}

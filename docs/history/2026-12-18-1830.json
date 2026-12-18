@@ -1,0 +1,3382 @@
+{
+  "generated_at": "2026-12-18T18:30:25.940902+00:00",
+  "stats": {
+    "stocks_checked": 263,
+    "prices_ok": 244,
+    "prices_failed": 19,
+    "signals_matched": 88,
+    "news_source": "yahoo+finnhub",
+    "source_health": [
+      {
+        "name": "yahoo",
+        "status": "ok",
+        "detail": "10 canary articles"
+      },
+      {
+        "name": "finnhub",
+        "status": "ok",
+        "detail": "249 canary articles"
+      },
+      {
+        "name": "fmp",
+        "status": "error",
+        "detail": "HTTP 401: {\n  \"Error Message\": \"Invalid API KEY. Feel free to create a"
+      },
+      {
+        "name": "gdelt",
+        "status": "error",
+        "detail": "HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (rea"
+      }
+    ],
+    "total_articles": 3153,
+    "tickers_with_news": 159,
+    "tickers_without_news": 104
+  },
+  "results": [
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "DFH",
+      "severity": 6.285715103149414,
+      "headline": "DFH dropped 6.29% with NO news found",
+      "details": {
+        "pct_change": -6.285715103149414,
+        "last_close": 6.559999942779541,
+        "prior_close": 7.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Dream Finders Homes",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "ESRT",
+      "severity": 4.115105704437908,
+      "headline": "ESRT dropped 4.12% with NO news found",
+      "details": {
+        "pct_change": -4.115105704437908,
+        "last_close": 5.331200122833252,
+        "prior_close": 5.56,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Empire State Realty",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "SDGR",
+      "severity": 3.543307086614168,
+      "headline": "SDGR dropped 3.54% with NO news found",
+      "details": {
+        "pct_change": -3.543307086614168,
+        "last_close": 24.5,
+        "prior_close": 25.4,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Schrodinger",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "BAND",
+      "severity": 3.1905961686083275,
+      "headline": "BAND dropped 3.19% with NO news found",
+      "details": {
+        "pct_change": -3.1905961686083275,
+        "last_close": 40.127498626708984,
+        "prior_close": 41.45000076293945,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Bandwidth",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "OM",
+      "severity": 3.161398502239469,
+      "headline": "OM dropped 3.16% with NO news found",
+      "details": {
+        "pct_change": -3.161398502239469,
+        "last_close": 2.9100000858306885,
+        "prior_close": 3.005000114440918,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Outset Medical",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_without_news",
+      "symbol": "CLPT",
+      "severity": 2.7548217247997075,
+      "headline": "CLPT dropped 2.75% with NO news found",
+      "details": {
+        "pct_change": -2.7548217247997075,
+        "last_close": 7.059999942779541,
+        "prior_close": 7.26,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "ClearPoint Neuro",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "BYND",
+      "severity": 11.883694182153599,
+      "headline": "BYND dropped 11.88% \u2014 5 headline(s) found",
+      "details": {
+        "pct_change": -11.883694182153599,
+        "last_close": 6.96999979019165,
+        "prior_close": 7.91,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Beyond Meat",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Beyond Meat Founder Ethan Brown Ousted as President, CEO",
+          "summary": "Beyond Meat said its financial and operational performance hasn\u2019t met expectations, and that its board believed it was time for a change in leadership.",
+          "url": "https://www.wsj.com/business/beyond-meat-founder-ethan-brown-ousted-as-president-ceo-8f3ad31a?siteid=yhoof2&yptr=yahoo",
+          "source": "The Wall Street Journal",
+          "published_at": "2026-12-18T16:04:00+00:00"
+        },
+        {
+          "headline": "Beyond Meat founder resigns as CEO, company axing jobs after it \u2018has not met expectations\u2019",
+          "summary": "The company's board said a leadership change was necessary to position Beyond Meat for the future.",
+          "url": "https://nypost.com/2026/12/18/business/beyond-meat-founder-ethan-brown-resigns-as-ceo/",
+          "source": "NY Post",
+          "published_at": "2026-12-18T16:01:42+00:00"
+        },
+        {
+          "headline": "If I Were in My 20s, I'd Build a Portfolio Around These 3 Growth Stocks",
+          "summary": "Not every stock is one you can comfortably buy with plans to hold onto it forever. These three are.",
+          "url": "https://www.fool.com/investing/2026/12/18/if-i-were-in-my-20s-id-build-a-portfolio-around-these-3-growth-stocks/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-18T12:30:02+00:00"
+        },
+        {
+          "headline": "Beyond Meat Faces Brutal Verdict: 'Uninvestable at Any Price Above Zero'",
+          "summary": "Is Beyond Meat uninvestable? Fugazi flags debt-fueled profits, heavy dilution and control weaknesses as BYND shares drop.",
+          "url": "https://finnhub.io/api/news?id=fb8b516a097c89fcaf767561c6a2d0b5be20bd195c2c05d35459bb8c967fb12a",
+          "source": "Benzinga",
+          "published_at": "2026-12-17T13:03:19+00:00"
+        },
+        {
+          "headline": "Watching Beyond Meat; Shares Move Lower; Fugazi Research Issues Report On Co Titled, \"BYND: Fake Profits & Fake Meat\"",
+          "summary": "https://www.fugaziresearch.com/p/bynd-fake-profits-and-fake-meat-f82",
+          "url": "https://finnhub.io/api/news?id=d073e3b8f2dae24df4a06e774eaa9e3fea20a957fca7ef8d8aad6d005a5b03b2",
+          "source": "Benzinga",
+          "published_at": "2026-12-17T10:39:52+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "EDIT",
+      "severity": 7.671957419662874,
+      "headline": "EDIT dropped 7.67% \u2014 4 headline(s) found",
+      "details": {
+        "pct_change": -7.671957419662874,
+        "last_close": 1.7450000047683716,
+        "prior_close": 1.89,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Editas Medicine",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Editas to Receive $30M in BEAM Shares for Certain Cas9 Patent Rights",
+          "summary": "EDIT is set to receive $30M in Beam shares for Cas9 patent rights, adding financial flexibility as its EDIT-401 program approaches clinical milestones.",
+          "url": "https://finance.yahoo.com/healthcare/articles/editas-receive-30m-beam-shares-144800718.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T14:48:00+00:00"
+        },
+        {
+          "headline": "Editas to Receive $30M in BEAM Shares for Certain Cas9 Patent Rights",
+          "summary": "EDIT is set to receive $30M in Beam shares for Cas9 patent rights, adding financial flexibility as its EDIT-401 program approaches clinical milestones.",
+          "url": "https://finnhub.io/api/news?id=05d62a272f12bc048a99eed11b596682f04d8aa4482fc280627f817074b67e49",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T14:48:00+00:00"
+        },
+        {
+          "headline": "Editas Medicine Announces Beam Therapeutics\u2019 Exercise of Cas9 Patent Option",
+          "summary": "Beam exercises $30 million option to license certain Cas9 patent rights for development and commercialization Option exercise fee reinforces strategic value of Editas\u2019 CRISPR/Cas9 intellectual property and further supports cash runway into the second half of 2028 CAMBRIDGE, Mass., Dec. 16, 2026 (GLOBE NEWSWIRE) -- Editas Medicine, Inc. (Nasdaq: EDIT), a pioneering gene editing company focused on developing transformative medicines for serious diseases, today announced that it has received notice",
+          "url": "https://finnhub.io/api/news?id=53f366ac1792497b2d340592a505c319d0b71e8cedce7dfc8aeaa8123f588ff9",
+          "source": "Yahoo",
+          "published_at": "2026-12-16T22:14:00+00:00"
+        },
+        {
+          "headline": "Beam Therapeutics shares are trading higher after the company reported better-than-expected Q4 financial results.",
+          "summary": "",
+          "url": "https://finnhub.io/api/news?id=76c5da3081980eddd5346d56c786294e6de7ff5ef05161bf2a8ea62e74d3a092",
+          "source": "Benzinga",
+          "published_at": "2026-12-16T18:17:39+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "GTM",
+      "severity": 7.6410236521663775,
+      "headline": "GTM dropped 7.64% \u2014 1 headline(s) found",
+      "details": {
+        "pct_change": -7.6410236521663775,
+        "last_close": 2.1612000465393066,
+        "prior_close": 2.34,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "GTM Holdings",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "ZoomInfo Technologies Bets on GTM One as It Sees Path to Growth in 2027",
+          "summary": "ZoomInfo Technologies (NASDAQ:ZI) expects its acquisition of email intelligence platform Lavender to have a limited financial impact, while its newly launched GTM One platform could help improve customer renewals and create opportunities to sell more services, Chief Financial Officer Graham O\u2019Brien",
+          "url": "https://www.marketbeat.com/instant-alerts/event-zoominfo-technologies-bets-on-gtm-one-as-it-sees-path-to-growth-in-2027-2026-12-17/?utm_source=yahoofinance&utm_medium=yahoofinance",
+          "source": "MarketBeat",
+          "published_at": "2026-12-17T12:12:21+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "SPXU",
+      "severity": 5.409389671248775,
+      "headline": "SPXU dropped 5.41% \u2014 13 headline(s) found",
+      "details": {
+        "pct_change": -5.409389671248775,
+        "last_close": 38.470001220703125,
+        "prior_close": 40.67,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "ProShares UltraPro Short S&P500",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Think Emerging Markets Is Just Asia? Think Again",
+          "summary": "While emerging market equities have recently delivered strong returns, investor concerns about volatility and concentration have been growing.",
+          "url": "https://finnhub.io/api/news?id=3aad442d27bd39373412c132d199c311d37c739ed478891f6109045e882c8900",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-18T07:00:00+00:00"
+        },
+        {
+          "headline": "Developed Economy Growth Slowdown Deepens In December",
+          "summary": "S&P Global\u00e2\u0080\u0099s flash PMI surveys showed business growth across the \u00e2\u0080\u0098G4\u00e2\u0080\u0099 developed economies slowing sharply for a third successive month in December to the weakest since June.",
+          "url": "https://finnhub.io/api/news?id=5b1b7c427b6e02f485204e011429b9613e3a913fa316415e50699ac586afeaf7",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-18T02:50:00+00:00"
+        },
+        {
+          "headline": "Global Economic Outlook: December 2026",
+          "summary": "Futures markets price in about 50 basis points of additional US Federal Reserve\u00c2\u00a0rate increases over the first half of the year.",
+          "url": "https://finnhub.io/api/news?id=2e0bf0b560ff523aa143a8690d995a9b11b144dd39e28fdb8927e3c3966fe216",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-18T02:35:00+00:00"
+        },
+        {
+          "headline": "Initial Jobless Claims Down 14K, Lower Than Expected",
+          "summary": "In the week ending December 12th, initial jobless claims were at a seasonally adjusted level of 181,000.",
+          "url": "https://finnhub.io/api/news?id=c998454f3d5078c0ad4d2eb2420872c2b441afb478f5d450027f30c5a97fe8b4",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-17T21:40:00+00:00"
+        },
+        {
+          "headline": "2027 Market Outlook: Nobody Is Coming To Save Wall Street",
+          "summary": "",
+          "url": "https://finnhub.io/api/news?id=a969318c5d5b28ec045f7ce2a5ca92bd5c6c08f673816b028883fae7c752772a",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-17T07:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "TEAM",
+      "severity": 5.084615854116587,
+      "headline": "TEAM dropped 5.08% \u2014 6 headline(s) found",
+      "details": {
+        "pct_change": -5.084615854116587,
+        "last_close": 123.38999938964844,
+        "prior_close": 130.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Atlassian",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Wells Fargo Cut Its ServiceNow Target to $150. It Still Sees 90% Upside",
+          "summary": "Key TakeawaysWells Fargo cut its ServiceNow price target to $150 from $175 and kept its Overweight rating, so its target is still 90% above the stock\u2019s price. ServiceNow has fallen 50% since late October.",
+          "url": "https://www.tikr.com/blog/wells-fargo-cut-its-servicenow-target-to-150-it-still-sees-90-upside?ref=yahoofinance&tlnk=yf-261218-945hphhg",
+          "source": "TIKR",
+          "published_at": "2026-12-18T13:34:34+00:00"
+        },
+        {
+          "headline": "Mid-Afternoon Market Update: Hooker Furniture Falls Following Downbeat Earnings; Immuron Shares Gain",
+          "summary": "",
+          "url": "https://finnhub.io/api/news?id=54f35d2a71a6b536600a4a2e5d1a3af48b0074d8abb1e5cbf403d8e6ebffdd03",
+          "source": "Benzinga",
+          "published_at": "2026-12-17T14:33:11+00:00"
+        },
+        {
+          "headline": "ROP Gains From Robust Application Software Segment: What's Ahead?",
+          "summary": "Roper's Application Software segment gains momentum from SaaS adoption, AI innovation and recurring revenues, supporting long-term growth.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/rop-gains-robust-application-software-131900343.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T13:19:00+00:00"
+        },
+        {
+          "headline": "ROP Gains From Robust Application Software Segment: What's Ahead?",
+          "summary": "Roper's Application Software segment gains momentum from SaaS adoption, AI innovation and recurring revenues, supporting long-term growth.",
+          "url": "https://finnhub.io/api/news?id=859937e70c1756b5cb4b25197e26cbcd39ca23c253ea8135e5501ebed67bd1b4",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T13:19:00+00:00"
+        },
+        {
+          "headline": "Australia DevOps Market Forecast to Grow from AUD 1.10 Billion (2025) to AUD 3.41 Billion by 2035, Profiling Atlassian, GitHub, GitLab & 6 Other Key Players",
+          "summary": "AI-assisted coding, platform consolidation and data residency rules are lifting DevOps spending, with DevSecOps the fastest-growing tool category at 15.5% and Queensland the fastest-growing state.Dublin, Dec. 16, 2026 (GLOBE NEWSWIRE) -- \"Australia DevOps Market Size and Share - Growth Analysis Report and Forecast Trends (2026-2035)\" has been added to ResearchAndMarkets.com's offering. Australia DevOps Market Forecast to Reach AUD 3.41 Billion by 2035 as AI and Security Investment Accelerate The",
+          "url": "https://finnhub.io/api/news?id=70fcbfdb9f152fea13df0b86eefc7400dfcaee81361687770eb20129b61f97b1",
+          "source": "Yahoo",
+          "published_at": "2026-12-16T20:53:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "drop_with_news",
+      "symbol": "EPR",
+      "severity": 2.698170984932103,
+      "headline": "EPR dropped 2.70% \u2014 6 headline(s) found",
+      "details": {
+        "pct_change": -2.698170984932103,
+        "last_close": 58.060001373291016,
+        "prior_close": 59.67,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "EPR Properties",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "A 67-Year-Old With $1,250,000 in Hormel, EPR Properties and Eastman Chemical Collects $6,611 a Month in Dividends. How Safe Is Each Check?",
+          "summary": "Key TakeawaysA hypothetical 67-year-old with $1,250,000 split evenly across Hormel Foods, EPR Properties and Eastman Chemical collects about $79,300 a year in dividends. EPR Properties\u2019 monthly dividend looks the safest of the three, using 68% of its AFFO in fiscal 2025 while growing 5.",
+          "url": "https://www.tikr.com/blog/a-67-year-old-with-1250000-in-hormel-epr-properties-and-eastman-chemical-collects-6521-a-month-in-dividends-how-safe-is-each-check?ref=yahoofinancedividend&tlnk=yf-261218-jf7hp4qm",
+          "source": "TIKR",
+          "published_at": "2026-12-18T14:07:06+00:00"
+        },
+        {
+          "headline": "A 67-Year-Old With $1,250,000 in Hormel, EPR Properties and Eastman Chemical Collects $6,611 a Month in Dividends. How Safe Is Each Check?",
+          "summary": "Key TakeawaysA hypothetical 67-year-old with $1,250,000 split evenly across Hormel Foods, EPR Properties and Eastman Chemical collects about $79,300 a year in dividends. EPR Properties\u2019 monthly dividend looks the safest of the three, using 68% of its AFFO in fiscal 2025 while growing 5.",
+          "url": "https://finnhub.io/api/news?id=b05b5b531ba41b6056dfbbff19759679a55cd3e066f360e05f2ab13291a2bdc3",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T14:07:06+00:00"
+        },
+        {
+          "headline": "A $1,500,000 Portfolio in Kilroy Realty, Broadstone Net Lease and EPR Properties Pays $95,777 a Year in Dividends. Here\u2019s What Happens if One Cuts",
+          "summary": "Key TakeawaysA hypothetical $1. 5 million portfolio split evenly across Kilroy Realty, Broadstone Net Lease and EPR Properties pays about $7,980 a month in dividends at today\u2019s prices.",
+          "url": "https://www.tikr.com/blog/a-1500000-portfolio-in-kilroy-realty-broadstone-net-lease-and-epr-properties-pays-95777-a-year-in-dividends-heres-what-happens-if-one-cuts?ref=yahoofinancedividend&tlnk=yf-261216-47f96fgr",
+          "source": "TIKR",
+          "published_at": "2026-12-17T00:50:16+00:00"
+        },
+        {
+          "headline": "A $1,500,000 Portfolio in Kilroy Realty, Broadstone Net Lease and EPR Properties Pays $95,777 a Year in Dividends. Here\u2019s What Happens if One Cuts",
+          "summary": "Key TakeawaysA hypothetical $1. 5 million portfolio split evenly across Kilroy Realty, Broadstone Net Lease and EPR Properties pays about $7,980 a month in dividends at today\u2019s prices.",
+          "url": "https://finnhub.io/api/news?id=18d19512ae1ef8d0287b94bd7e0a157f51066657234b8aa497e980b853b55e8f",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T00:50:16+00:00"
+        },
+        {
+          "headline": "Some REITs Pay Their Owners Every Month. What $300,000 Across Four of Them Pays, and What Makes Real Estate Income Wobble",
+          "summary": "Four monthly-paying landlords promise a paycheck-style deposit from a $300,000 IRA, yet each hides a flaw, from shaky tenants to a dividend frozen since 2017. Which weakness could shrink your check first?",
+          "url": "https://247wallst.com/personal-finance/2026/12/16/some-reits-pay-their-owners-every-month-what-300000-across-four-of-them-pays-and-what-makes-real-estate-income-wobble/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-16T19:35:24+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BB",
+      "severity": 13.592380539510549,
+      "headline": "BB gained +13.59%",
+      "details": {
+        "pct_change": 13.592380539510549,
+        "last_close": 12.619999885559082,
+        "prior_close": 11.1099,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "BlackBerry",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Stock Market Today: Dow Jumps 600 Points As Cisco Hits All-Time High; Tesla Makes Bullish Move (Live Coverage)",
+          "summary": "The Dow Jones index rises Friday after the release of a key inflation survey. Micron stock dives on earnings just after the market open.",
+          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-inflation-survey-micron-stock-mu-earnings/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-18T18:21:19+00:00"
+        },
+        {
+          "headline": "Stock Market Midday, Dec. 18: Market Rise Makes Santa Rally Seem Possible, BlackBerry Soars 14%",
+          "summary": "On Dec. 18, 2026, stocks trade higher as triple witching event lifts volume and reshuffles large-cap positions.",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-18T17:51:16+00:00"
+        },
+        {
+          "headline": "BlackBerry (BB) Q3 2027 Earnings Call Transcript",
+          "summary": "QNX royalty backlog rose to $1.2 billion on automotive design wins.",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/12/18/blackberry-bb-q3-2027-earnings-call-transcript/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-18T16:44:28+00:00"
+        },
+        {
+          "headline": "BlackBerry Soars 12% on Record QNX Quarter as CEO Sees \u201cCompounding Waves of Growth\u201d",
+          "summary": "Key TakeawaysBlackBerry shares jumped 12% after fiscal third-quarter revenue rose 15% to $163. 7 million on a record QNX quarter.",
+          "url": "https://www.tikr.com/blog/blackberry-soars-12-on-record-qnx-quarter-as-ceo-sees-compounding-waves-of-growth?ref=yahoofinance&tlnk=yf-261218-88mm93jh",
+          "source": "TIKR",
+          "published_at": "2026-12-18T16:27:33+00:00"
+        },
+        {
+          "headline": "S&P/TSX Composite Index Jumps in Mid-Morning Trade, Led by Information Technology And Energy Shares",
+          "summary": "The S&P/TSX Composite Index extended the prior session's gains on Friday and surged in mid-morning t",
+          "url": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-jumps-154011989.html",
+          "source": "MT Newswires",
+          "published_at": "2026-12-18T15:40:11+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "OPEN",
+      "severity": 11.130184265666871,
+      "headline": "OPEN gained +11.13%",
+      "details": {
+        "pct_change": 11.130184265666871,
+        "last_close": 1.1002999544143677,
+        "prior_close": 0.9901,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Opendoor Technologies",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Opendoor\u2019s CEO Is Buying the Stock at 88 Cents",
+          "summary": "Opendoor's chief executive just put his own money behind a stock that has lost most of its value this year. Cash burn, dilution, and a familiar Nasdaq threat raise the question of whether his bet means much.",
+          "url": "https://247wallst.com/investing/2026/12/17/opendoors-ceo-is-buying-the-stock-at-88-cents/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-17T19:32:28+00:00"
+        },
+        {
+          "headline": "Opendoor\u2019s CEO Is Buying the Stock at 88 Cents",
+          "summary": "Opendoor's chief executive just put his own money behind a stock that has lost most of its value this year. Cash burn, dilution, and a familiar Nasdaq threat raise the question of whether his bet means much.",
+          "url": "https://finnhub.io/api/news?id=6bc7e505ab532a0ace5cfe65a9fec10c85b4d78368e8226347758e0b96aa6ad4",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T19:32:28+00:00"
+        },
+        {
+          "headline": "Pocket Surpasses $200M in Annualized Revenue Run Rate, Doubling in Just Four Months",
+          "summary": "The AI company building hardware and software to bring artificial intelligence into the physical world has doubled its team to 50, expanded to 25 countries and moved into a larger San Francisco headquartersSAN FRANCISCO, Dec. 17, 2026 (GLOBE NEWSWIRE) -- Pocket, an AI company building a new generation of hardware and software for knowledge workers, today announced that it has surpassed $200 million in annualized revenue run rate, up from $100 million just four months ago. The company has sold mo",
+          "url": "https://finnhub.io/api/news?id=caf9dd891f133d1cbba21537aaeb157e1d3bc4bcab36ff1bf68e742bfc7611e2",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T17:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NNOX",
+      "severity": 9.02777452159811,
+      "headline": "NNOX gained +9.03%",
+      "details": {
+        "pct_change": 9.02777452159811,
+        "last_close": 0.23549999296665192,
+        "prior_close": 0.216,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Nano-X Imaging",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "SEDG",
+      "severity": 7.498581066819867,
+      "headline": "SEDG gained +7.50%",
+      "details": {
+        "pct_change": 7.498581066819867,
+        "last_close": 21.03499984741211,
+        "prior_close": 19.5677,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "SolarEdge Technologies",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "SolarEdge (SEDG) Stock Could Be 15% Undervalued On Cash Flow Recovery",
+          "summary": "SolarEdge Technologies has seen its share price fall sharply in recent years, which puts a spotlight on whether the current valuation still lines up with the cash flows the business is expected to generate. With the stock now trading at US$19.98, the question is how much of the past damage is already reflected in the price when you look through a pure cash flow lens. Over the past 5 years the share price has declined 92.9%, which makes the link between SolarEdge Technologies' current...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/solaredge-sedg-stock-could-15-061752580.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T06:17:52+00:00"
+        },
+        {
+          "headline": "SolarEdge (SEDG) Stock Could Be 15% Undervalued On Cash Flow Recovery",
+          "summary": "SolarEdge Technologies has seen its share price fall sharply in recent years, which puts a spotlight on whether the current valuation still lines up with the cash flows the business is expected to generate. With the stock now trading at US$19.98, the question is how much of the past damage is already reflected in the price when you look through a pure cash flow lens. Over the past 5 years the share price has declined 92.9%, which makes the link between SolarEdge Technologies' current...",
+          "url": "https://finnhub.io/api/news?id=414b8479ea3668b5483a3b66d098bd39db6bfb5e95a092880ad13c887350f9a4",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T06:17:52+00:00"
+        },
+        {
+          "headline": "TAN: How To Play With Solar In Our Present Macro Environment",
+          "summary": "The bull case for Invesco Solar ETF: TAN nears its roughly $28 multi-year low as falling costs and data-center demand boost deployment.",
+          "url": "https://finnhub.io/api/news?id=0e4a8d66810859f997c23f0c9ec3958da8221e2de1fa964ce50e3912ba594544",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-17T17:22:13+00:00"
+        },
+        {
+          "headline": "Micron downgraded, Dollar General upgraded: Wall Street's top analyst calls",
+          "summary": "Micron downgraded, Dollar General upgraded: Wall Street's top analyst calls",
+          "url": "https://finance.yahoo.com/news/amd-under-armour-downgraded-wall-133533194.html",
+          "source": "The Fly",
+          "published_at": "2026-12-17T14:56:39+00:00"
+        },
+        {
+          "headline": "AMD, Under Armour downgraded: Wall Street's top analyst calls",
+          "summary": "AMD, Under Armour downgraded: Wall Street's top analyst calls",
+          "url": "https://finnhub.io/api/news?id=b54ab9e2524d3ab07e65488e36a4d660947f471af488ed94cd704d5f76f32c24",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T14:56:39+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "MPT",
+      "severity": 7.397960156810529,
+      "headline": "MPT gained +7.40%",
+      "details": {
+        "pct_change": 7.397960156810529,
+        "last_close": 2.1050000190734863,
+        "prior_close": 1.96,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Medical Properties Trust",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Medical Properties (MPT) Upgraded to Buy: Here's Why",
+          "summary": "Medical Properties (MPT) has been upgraded to a Zacks Rank #2 (Buy), reflecting growing optimism about the company's earnings prospects. This might drive the stock higher in the near term.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/medical-properties-mpt-upgraded-buy-160002550.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T16:00:02+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BFLY",
+      "severity": 7.336121997106973,
+      "headline": "BFLY gained +7.34%",
+      "details": {
+        "pct_change": 7.336121997106973,
+        "last_close": 6.720099925994873,
+        "prior_close": 6.2608,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Butterfly Network",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Butterfly Network (BFLY) Stock May Be 30% Undervalued On Future Cash Flow",
+          "summary": "Butterfly Network has delivered a very strong multi year share price run, and that kind of move naturally raises the question of whether the current US$5.87 price lines up with the cash the business is expected to generate. With such a sharp change in market value already on the board, investors are asking how the stock looks when viewed purely through its cash flows. Over the past 3 years the stock has returned roughly 495.0%, which puts a lot of weight on whether the underlying cash...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/butterfly-network-bfly-stock-may-031813622.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-17T03:18:13+00:00"
+        },
+        {
+          "headline": "Butterfly Network (BFLY) Stock May Be 30% Undervalued On Future Cash Flow",
+          "summary": "Butterfly Network has delivered a very strong multi year share price run, and that kind of move naturally raises the question of whether the current US$5.87 price lines up with the cash the business is expected to generate. With such a sharp change in market value already on the board, investors are asking how the stock looks when viewed purely through its cash flows. Over the past 3 years the stock has returned roughly 495.0%, which puts a lot of weight on whether the underlying cash...",
+          "url": "https://finnhub.io/api/news?id=e1c630398fb072c642878a092ef146f7525d8c7f003565363db8bb7de4d598ea",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T03:18:13+00:00"
+        },
+        {
+          "headline": "Butterfly Network to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "summary": "NEW YORK & BURLINGTON, Mass., December 16, 2026--Butterfly Network, Inc. (NYSE: BFLY) (\"Butterfly\"), a pioneer and leader in semiconductor-based ultrasound devices, programmable cloud software and AI, today announced that it will participate in the 45th Annual J.P. Morgan Healthcare Conference taking place January 11-14, 2027 in San Francisco, California.",
+          "url": "https://finnhub.io/api/news?id=8ee54185831e893bde82067fed3cc7769466ff49edf00b7719f26b891896064c",
+          "source": "Yahoo",
+          "published_at": "2026-12-16T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ASST",
+      "severity": 6.705197020073153,
+      "headline": "ASST gained +6.71%",
+      "details": {
+        "pct_change": 6.705197020073153,
+        "last_close": 9.229999542236328,
+        "prior_close": 8.65,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Asset Entities",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Micron, BlackBerry, Progress Software And Other Big Stocks Moving Lower In Friday\u2019s Pre-Market Session",
+          "summary": "U.S. stock futures fell as Micron dropped 5.4% despite earnings and revenue beats; Nanobiotix, Progress Software and others also declined premarket.",
+          "url": "https://finnhub.io/api/news?id=37efbc407c6b66ba0b0a739e3c7ad35c3a5be4a23508c76ba2f12dccfeddbaee",
+          "source": "Benzinga",
+          "published_at": "2026-12-18T09:18:04+00:00"
+        },
+        {
+          "headline": "MSTR, HOOD, ASST Stocks Rally As Bitcoin Reclaims $45,000: Analyst Sees $50K In Sight, But Coinbase Executive Warns Of More Risks",
+          "summary": "Bitcoin prices briefly edged over $46,000 during regular trading hours on Thursday before settling around $45,357.69 at the time of writing.",
+          "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-btc-reclaims-45000-mstr-hood-asst-stocks-rally-price-target/cNddIveRaP2",
+          "source": "Stocktwits",
+          "published_at": "2026-12-18T02:38:59+00:00"
+        },
+        {
+          "headline": "MSTR, HOOD, ASST Stocks Rally As Bitcoin Reclaims $45,000: Analyst Sees $50K In Sight, But Coinbase Executive Warns Of More Risks",
+          "summary": "Bitcoin prices briefly edged over $46,000 during regular trading hours on Thursday before settling around $45,357.69 at the time of writing.",
+          "url": "https://finnhub.io/api/news?id=f04b66d621c7f40199ec5b6ae2f29154582dc3926f9e774574c84c2f4061d566",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T02:38:59+00:00"
+        },
+        {
+          "headline": "Mark Yusko Says Bitcoin in 'Screaming Buy' Zone, Eyes 2027 Fund",
+          "summary": "Mark Yusko calls Bitcoin a \u201cscreaming buy zone,\u201d sees adoption ahead, and may launch a 2027 fund targeting distressed crypto treasury assets.",
+          "url": "https://finnhub.io/api/news?id=6723be67e4b0be5c99bfdb84d61328dbb5585a2d2e21308e363acab48b3429cd",
+          "source": "Benzinga",
+          "published_at": "2026-12-17T15:28:07+00:00"
+        },
+        {
+          "headline": "Stock Market Today, Dec. 16: Strategy Stock Hits Fresh Lows as a $1.18 Billion Bitcoin Transfer Raises Questions",
+          "summary": "Strategy shares slid as investors weighed Bitcoin's decline and mounting pressure from its increasingly complex financing plan.",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-strategy-stock-hits-fresh-lows-as-a-usd1-18-billion-bitcoin-transfer-raises-questions/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-16T22:31:06+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "JMIA",
+      "severity": 6.58660606754294,
+      "headline": "JMIA gained +6.59%",
+      "details": {
+        "pct_change": 6.58660606754294,
+        "last_close": 4.615200042724609,
+        "prior_close": 4.33,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Jumia Technologies",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Wall Street Analysts Think Jumia Technologies (JMIA) Is a Good Investment: Is It?",
+          "summary": "The average brokerage recommendation (ABR) for Jumia Technologies (JMIA) is equivalent to a Buy. The overly optimistic recommendations of Wall Street analysts make the effectiveness of this highly sought-after metric questionable. So, is it worth buying the stock?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-think-jumia-133004835.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T13:30:04+00:00"
+        },
+        {
+          "headline": "Jumia Technologies (JMIA) Stock Sinks As Market Gains: What You Should Know",
+          "summary": "In the closing of the recent trading day, Jumia Technologies (JMIA) stood at $3.91, denoting a -10.64% move from the preceding trading day.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/jumia-technologies-jmia-stock-sinks-220002632.html",
+          "source": "Zacks",
+          "published_at": "2026-12-16T22:00:02+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "OKTA",
+      "severity": 6.358834412858172,
+      "headline": "OKTA gained +6.36%",
+      "details": {
+        "pct_change": 6.358834412858172,
+        "last_close": 223.5449981689453,
+        "prior_close": 210.18,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Okta",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Okta Stocks Jump 6.40% as Wells Fargo Raises Its Target to $245",
+          "summary": "Okta joined the cybersecurity rally after Wells Fargo lifted its target in a 2027 outlook that favors security software.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/okta-stocks-jump-6-40-175652613.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:56:52+00:00"
+        },
+        {
+          "headline": "Okta Stocks Jump 6.40% as Wells Fargo Raises Its Target to $245",
+          "summary": "Okta joined the cybersecurity rally after Wells Fargo lifted its target in a 2027 outlook that favors security software.",
+          "url": "https://finnhub.io/api/news?id=c50eb436d3976de0b21c4a47757b74309a4e05b68245f645153d22360a3c35d8",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:56:52+00:00"
+        },
+        {
+          "headline": "Okta (OKTA) Cross App Access News Puts Fair Value Back In Focus",
+          "summary": "Okta (OKTA) is back in focus after partner Barndoor announced support for Cross App Access, tying Okta managed identity policies directly to how enterprise AI agents reach business applications. The recent Cross App Access news lands on top of strong momentum for Okta, with a 21.9% 30 day share price return and a 16.7% 90 day move, while the 1 year total shareholder return of 135.8% contrasts with a slightly negative 5 year total shareholder return, showing powerful near term enthusiasm after...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/okta-okta-cross-app-access-170912689.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T17:09:12+00:00"
+        },
+        {
+          "headline": "Okta (OKTA) Cross App Access News Puts Fair Value Back In Focus",
+          "summary": "Okta (OKTA) is back in focus after partner Barndoor announced support for Cross App Access, tying Okta managed identity policies directly to how enterprise AI agents reach business applications. The recent Cross App Access news lands on top of strong momentum for Okta, with a 21.9% 30 day share price return and a 16.7% 90 day move, while the 1 year total shareholder return of 135.8% contrasts with a slightly negative 5 year total shareholder return, showing powerful near term enthusiasm after...",
+          "url": "https://finnhub.io/api/news?id=44846fea216eb837b5b73d69d9f5e8f0c94925c83266affe500edc6189840d13",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:09:12+00:00"
+        },
+        {
+          "headline": "Microsoft, Palo Alto, and More Stocks That Can Survive the Next Wave of AI Selling",
+          "summary": "Some artificial-intelligence stocks are under pressure. A handful of tech stocks are really thriving.",
+          "url": "https://www.barrons.com/articles/microsoft-stock-palo-alto-crowdstrike-ai-selling-7b9b92f7?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-18T16:23:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "PTON",
+      "severity": 6.261343358865455,
+      "headline": "PTON gained +6.26%",
+      "details": {
+        "pct_change": 6.261343358865455,
+        "last_close": 5.855000019073486,
+        "prior_close": 5.51,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Peloton",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "North America Home Fitness Equipment Market Forecast to Grow from $5.85 Billion (2025) to $9.42 Billion by 2035, Profiling Peloton, iFIT, BowFlex & 6 Other Key Players",
+          "summary": "Connected fitness subscriptions, compact strength equipment and online retail are supporting demand, with the United States the largest market and Mexico the fastest growing.Dublin, Dec. 16, 2026 (GLOBE NEWSWIRE) -- \"North America Home Fitness Equipment Market Size and Share - Growth Analysis Report and Forecast Trends (2026-2035)\" has been added to ResearchAndMarkets.com's offering. North America Home Fitness Equipment Market to Reach USD 9.42 Billion by 2035 The North America home fitness equi",
+          "url": "https://finnhub.io/api/news?id=f2e9e694f03794f2f1ad7fb4c03f406532108eee3bb402f291537e51ccb4fece",
+          "source": "Yahoo",
+          "published_at": "2026-12-16T20:51:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ZS",
+      "severity": 6.166297561074095,
+      "headline": "ZS gained +6.17%",
+      "details": {
+        "pct_change": 6.166297561074095,
+        "last_close": 285.4917907714844,
+        "prior_close": 268.91,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Zscaler",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "CrowdStrike Stocks Jump 8.67% as Wells Fargo Names Cybersecurity a 2027 Winner",
+          "summary": "Wells Fargo lifted its CrowdStrike target to $280 and found IT executives expect the company to gain budget share next year.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-stocks-jump-8-67-175808841.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:58:08+00:00"
+        },
+        {
+          "headline": "Palo Alto Networks Stocks Jump 7.41% to a Record as Wells Fargo Lifts Target",
+          "summary": "Wells Fargo named cybersecurity a top software bet for 2027 and raised its Palo Alto target to $540, leading a sector-wide rally.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-stocks-jump-175803766.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:58:03+00:00"
+        },
+        {
+          "headline": "Zscaler Stocks Jump 8.63%, Tracking CrowdStrike Under Their Merger Deal",
+          "summary": "Zscaler holders will receive 1.135 CrowdStrike shares each, so Friday's cyber rally lifted both, and Wells Fargo raised its Zscaler target to $315.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/zscaler-stocks-jump-8-63-175647295.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:56:47+00:00"
+        },
+        {
+          "headline": "SentinelOne Stocks Jump 7.42% in a Broad Cybersecurity Rally",
+          "summary": "SentinelOne posted one of the day's biggest gains among security names as brokers issued bullish 2027 calls on the sector.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-stocks-jump-7-42-175404676.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:54:04+00:00"
+        },
+        {
+          "headline": "Palo Alto Soars 5%, Zscaler Up 7% as Wells Fargo Tips Cybersecurity as a 2027 Winner",
+          "summary": "Key TakeawaysPalo Alto Networks rose 5% after Wells Fargo named cybersecurity a 2027 winner. IT executives named Palo Alto and CrowdStrike top share gainers, and Zscaler, Cloudflare and Fortinet rose too.",
+          "url": "https://www.tikr.com/blog/palo-alto-soars-5-zscaler-up-7-as-wells-fargo-tips-cybersecurity-as-a-2027-winner?ref=yahoofinance&tlnk=yf-261218-x79vqrq5",
+          "source": "TIKR",
+          "published_at": "2026-12-18T17:19:45+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "CRWD",
+      "severity": 6.040198922503103,
+      "headline": "CRWD gained +6.04%",
+      "details": {
+        "pct_change": 6.040198922503103,
+        "last_close": 255.875,
+        "prior_close": 241.3,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "CrowdStrike",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "CrowdStrike Stocks Jump 8.67% as Wells Fargo Names Cybersecurity a 2027 Winner",
+          "summary": "Wells Fargo lifted its CrowdStrike target to $280 and found IT executives expect the company to gain budget share next year.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-stocks-jump-8-67-175808841.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:58:08+00:00"
+        },
+        {
+          "headline": "CrowdStrike Stocks Jump 8.67% as Wells Fargo Names Cybersecurity a 2027 Winner",
+          "summary": "Wells Fargo lifted its CrowdStrike target to $280 and found IT executives expect the company to gain budget share next year.",
+          "url": "https://finnhub.io/api/news?id=d52cbfb555fb7ca50ea46a7643552339eb7f23ff8a40aa01c4ae9f9e6cdf2cf5",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:58:08+00:00"
+        },
+        {
+          "headline": "Palo Alto Networks Stocks Jump 7.41% to a Record as Wells Fargo Lifts Target",
+          "summary": "Wells Fargo named cybersecurity a top software bet for 2027 and raised its Palo Alto target to $540, leading a sector-wide rally.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-stocks-jump-175803766.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:58:03+00:00"
+        },
+        {
+          "headline": "Palo Alto Networks Stocks Jump 7.41% to a Record as Wells Fargo Lifts Target",
+          "summary": "Wells Fargo named cybersecurity a top software bet for 2027 and raised its Palo Alto target to $540, leading a sector-wide rally.",
+          "url": "https://finnhub.io/api/news?id=3e1f64fae24e14d76860d86c87a47dace0cc7f2e2035928b592ef1db26fedeeb",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:58:03+00:00"
+        },
+        {
+          "headline": "Zscaler Stocks Jump 8.63%, Tracking CrowdStrike Under Their Merger Deal",
+          "summary": "Zscaler holders will receive 1.135 CrowdStrike shares each, so Friday's cyber rally lifted both, and Wells Fargo raised its Zscaler target to $315.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/zscaler-stocks-jump-8-63-175647295.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:56:47+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TWST",
+      "severity": 5.889433720223469,
+      "headline": "TWST gained +5.89%",
+      "details": {
+        "pct_change": 5.889433720223469,
+        "last_close": 129.07000732421875,
+        "prior_close": 121.8913,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Twist Bioscience",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Twist Bioscience Stock Enters Bigger Russell Indexes So What Changes Now",
+          "summary": "Twist Bioscience was added to the Russell 1000 Index, Russell 1000 Growth Benchmark, Russell 1000 Dynamic Index, Russell Midcap Index, and Russell Midcap Growth Benchmark in December 2026, while being removed from several Russell 2000 linked indexes. This shift moves Twist Bioscience into larger cap and growth oriented benchmarks, which can reshape its shareholder base and influence how its cost structure, AI and NGS demand exposure, and margin trajectory are assessed by institutional...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/twist-bioscience-stock-enters-bigger-051955572.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T05:19:55+00:00"
+        },
+        {
+          "headline": "10x Genomics Soars 15% as Life Science Tools Stocks Rally",
+          "summary": "Key Takeaways10x Genomics shares jumped 15% today as life science tools stocks rallied, with Twist Bioscience and Bruker also climbing. No company news explains the move: 10x\u2019s only release was its eighth clinical research collaboration this year.",
+          "url": "https://www.tikr.com/blog/10x-genomics-soars-15-as-life-science-tools-stocks-rally?ref=yahoofinance&tlnk=yf-261216-7pfr2hgx",
+          "source": "TIKR",
+          "published_at": "2026-12-16T19:25:40+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TTD",
+      "severity": 5.793710864928099,
+      "headline": "TTD gained +5.79%",
+      "details": {
+        "pct_change": 5.793710864928099,
+        "last_close": 15.375,
+        "prior_close": 14.533,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "The Trade Desk",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Has Trade Desk Stock Become A Different Bet?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/ttd/articles/636733/has-trade-desk-stock-become-a-different-bet-2/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T15:35:11+00:00"
+        },
+        {
+          "headline": "Mizuho Sees 18% Downside in The Trade Desk. Is the Bad News Already Priced In?",
+          "summary": "Key TakeawaysThe Trade Desk (TTD) received an Underperform rating and a $12 price target from Mizuho on Dec. 16, implying approximately 18% downside.",
+          "url": "https://www.tikr.com/blog/mizuho-sees-18-downside-in-the-trade-desk-is-the-bad-news-already-priced-in?ref=yahoofinance&tlnk=yf-261218-rxwp6x82",
+          "source": "TIKR",
+          "published_at": "2026-12-18T08:15:57+00:00"
+        },
+        {
+          "headline": "APP Stock Sinks 36% in a Year: Buy, Hold or Sell the Stock?",
+          "summary": "AppLovin's 36% one-year decline contrasts with strong earnings growth, while AI execution risks, rising competition and a valuation premium warrant caution.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/app-stock-sinks-36-buy-173600637.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T17:36:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "AXON",
+      "severity": 5.791877210969054,
+      "headline": "AXON gained +5.79%",
+      "details": {
+        "pct_change": 5.791877210969054,
+        "last_close": 437.4599914550781,
+        "prior_close": 413.51,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Axon Enterprise",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Axon Enterprise (AXON) Positioned to Benefit from Accelerating TASER Bookings and Software Adoption",
+          "summary": "Sands Capital, an investment management company, released its \u201cGlobal Growth Strategy\u201d third-quarter 2026 investor letter. The letter can be downloaded here. Global Growth adopts a flexible approach to identifying promising growth companies worldwide. Global equities ended the quarter modestly higher despite macroeconomic pressures and AI-related uncertainties, with value outperforming growth. The portfolio returned -1.9% in [\u2026]",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/axon-enterprise-axon-positioned-benefit-164704898.html",
+          "source": "Insider Monkey",
+          "published_at": "2026-12-17T16:47:04+00:00"
+        },
+        {
+          "headline": "Axon Enterprise (AXON) Positioned to Benefit from Accelerating TASER Bookings and Software Adoption",
+          "summary": "Sands Capital, an investment management company, released its \u201cGlobal Growth Strategy\u201d third-quarter 2026 investor letter. The letter can be downloaded here. Global Growth adopts a flexible approach to identifying promising growth companies worldwide. Global equities ended the quarter modestly higher despite macroeconomic pressures and AI-related uncertainties, with value outperforming growth. The portfolio returned -1.9% in [\u2026]",
+          "url": "https://finnhub.io/api/news?id=5e2df2986cb439ff6a1991a6f9bf34ebb4b0e92341adade17a8ffdff34486ffb",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T16:47:04+00:00"
+        },
+        {
+          "headline": "First on Scene: Axon Air Drone as First Responder Programs Cutting Response Times up to 65%",
+          "summary": "Axon (Nasdaq: AXON), the global public safety technology leader, today announced that hundreds of public safety agencies nationwide have adopted Axon Air Drone as First Responder (DFR) programs powered by Skydio, helping reduce priority response times by as much as 65%.",
+          "url": "https://finnhub.io/api/news?id=bab95ce3b795bce85531f5f7918baeb085b38de6ec43c7357bf8bfa6399893d0",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T14:00:00+00:00"
+        },
+        {
+          "headline": "Can Axon Boost Margin Performance Amid Cost Pressures?",
+          "summary": "AXON's adjusted EBITDA margin rises to 25.9% in the third quarter despite escalating costs. Can strong demand and cost discipline fuel further gains?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/axon-boost-margin-performance-amid-130700820.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T13:07:00+00:00"
+        },
+        {
+          "headline": "Can Axon Boost Margin Performance Amid Cost Pressures?",
+          "summary": "AXON's adjusted EBITDA margin rises to 25.9% in the third quarter despite escalating costs. Can strong demand and cost discipline fuel further gains?",
+          "url": "https://finnhub.io/api/news?id=4f8e411893d416a3252f9a251a8435126e43b0b3998d8799c079b80cd87faa85",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T13:07:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NIO",
+      "severity": 5.533599853515633,
+      "headline": "NIO gained +5.53%",
+      "details": {
+        "pct_change": 5.533599853515633,
+        "last_close": 2.6700000762939453,
+        "prior_close": 2.53,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "NIO",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Geely Buys Volvo Plants, XPeng Eyes AI Chip Spinoff U.S. Bans Chinese Cars",
+          "summary": "Congress passed legislation that would keep Chinese cars out of the U.S. until at least 2042.",
+          "url": "https://www.investors.com/news/congress-bans-chinese-cars-geely-xpeng-nio-li-auto-tesla/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-18T15:17:06+00:00"
+        },
+        {
+          "headline": "Li Auto Is Down 43% From Its May High. Will $10 Hold?",
+          "summary": "Key TakeawaysLi Auto stock is down 43% from its May 13 high. The slide began with a price cut on its updated L9 SUV and a first quarter in which its vehicle margin fell to 6.",
+          "url": "https://www.tikr.com/blog/li-auto-is-down-43-from-its-may-high-will-10-hold?ref=yahoofinance&tlnk=yf-261218-fvrm546f",
+          "source": "TIKR",
+          "published_at": "2026-12-18T15:12:15+00:00"
+        },
+        {
+          "headline": "XPeng Is Down 59% From Its January High Despite Record Deliveries. Time to Buy?",
+          "summary": "Key TakeawaysXPeng stock is down 59% from its January high, even after record deliveries of 50,237 in October and 60,041 in November. The car business is holding up better than the stock: vehicle margin rose to 13.",
+          "url": "https://www.tikr.com/blog/xpeng-is-down-59-from-its-january-high-despite-record-deliveries-time-to-buy?ref=yahoofinance&tlnk=yf-261218-r6cvcxwg",
+          "source": "TIKR",
+          "published_at": "2026-12-18T15:00:17+00:00"
+        },
+        {
+          "headline": "Stock Market Sell-Off: 3 Space, EV, and Air Taxi Stocks Down 60% or More That I'd Buy Right Now",
+          "summary": "Rocket Lab, NIO, and Joby Aviation could bounce back in the near future.",
+          "url": "https://www.fool.com/investing/2026/12/17/stock-market-sell-off-3-space-ev-and-air-taxi-stocks-down-60-or-more-that-i-d-buy-right-now/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-17T21:20:02+00:00"
+        },
+        {
+          "headline": "Stock Market Sell-Off: 3 Space, EV, and Air Taxi Stocks Down 60% or More That I'd Buy Right Now",
+          "summary": "Rocket Lab, NIO, and Joby Aviation could bounce back in the near future.",
+          "url": "https://finnhub.io/api/news?id=c438b036f960f822a160ac6205f5240b835583b603aea78ba4305ae7755b148a",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T21:20:02+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "U",
+      "severity": 5.404257267079455,
+      "headline": "U gained +5.40%",
+      "details": {
+        "pct_change": 5.404257267079455,
+        "last_close": 49.540000915527344,
+        "prior_close": 47.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Unity Software",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "3 Software Stocks to Buy for Strong AI Pricing Power Heading Into 2027",
+          "summary": "AI monetization strategies at Unity, MongoDB and DocuSign could help these software stocks capture more customer spending heading into 2027.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/3-software-stocks-buy-strong-144600622.html",
+          "source": "Zacks",
+          "published_at": "2026-12-18T14:46:00+00:00"
+        },
+        {
+          "headline": "What Has The Market Missed In AppLovin Stock's Drop?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/app/articles/636297/what-has-the-market-missed-in-applovin-stock-s-drop/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T11:36:49+00:00"
+        },
+        {
+          "headline": "Unity Software Inc. (U) Advances But Underperforms Market: Key Facts",
+          "summary": "In the latest trading session, Unity Software Inc. (U) closed at $47.37, marking a +2.02% move from the previous day.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/unity-software-inc-u-advances-214505892.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T21:45:05+00:00"
+        },
+        {
+          "headline": "APP Stock Sinks 36% in a Year: Buy, Hold or Sell the Stock?",
+          "summary": "AppLovin's 36% one-year decline contrasts with strong earnings growth, while AI execution risks, rising competition and a valuation premium warrant caution.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/app-stock-sinks-36-buy-173600637.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T17:36:00+00:00"
+        },
+        {
+          "headline": "Unity\u2019s Would-Be Buyer Sold $207 Million of Unity Stock",
+          "summary": "A reported $25 billion bid was supposedly in the works, yet the firm at the table just unloaded millions of shares. A fresh Form 4 raises a pointed question about what Silver Lake knows, and what Unity's next report must prove.",
+          "url": "https://247wallst.com/investing/2026/12/17/unitys-would-be-buyer-sold-207-million-of-unity-stock/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-17T15:27:32+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "LMND",
+      "severity": 5.3580190107599055,
+      "headline": "LMND gained +5.36%",
+      "details": {
+        "pct_change": 5.3580190107599055,
+        "last_close": 42.96500015258789,
+        "prior_close": 40.78,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Lemonade",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Lemonade Stock Has The Bull Case Changed After AI Claims Automation",
+          "summary": "Lemonade recently reported that its AI assistant Jim now initiates 96% of claims and fully resolves about 55%, helping the insurer manage more than double the premiums with 50 fewer employees and a lower cost per claim. This shift toward AI-driven claims handling is reshaping Lemonade\u2019s operating model by concentrating more of the expense and customer experience levers inside software rather than headcount. We will now look at how Lemonade's investment narrative could be affected by AI...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/lemonade-stock-bull-case-changed-031547003.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-17T03:15:47+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TMDX",
+      "severity": 5.356457408649873,
+      "headline": "TMDX gained +5.36%",
+      "details": {
+        "pct_change": 5.356457408649873,
+        "last_close": 95.69000244140625,
+        "prior_close": 90.825,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "TransMedics",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "PLTR",
+      "severity": 5.305069111742176,
+      "headline": "PLTR gained +5.31%",
+      "details": {
+        "pct_change": 5.305069111742176,
+        "last_close": 203.66000366210938,
+        "prior_close": 193.4,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Palantir",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Stock Market Today: Dow Jumps 600 Points As Cisco Hits All-Time High; Tesla Makes Bullish Move (Live Coverage)",
+          "summary": "The Dow Jones index rises Friday after the release of a key inflation survey. Micron stock dives on earnings just after the market open.",
+          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-inflation-survey-micron-stock-mu-earnings/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-18T18:21:19+00:00"
+        },
+        {
+          "headline": "Stock Market Today: Dow Jumps 500 Points, Led By Cisco; Fortinet Scores Breakout (Live Coverage)",
+          "summary": "The Dow Jones index rises Friday after the release of a key inflation survey. Micron stock dives on earnings just after the market open.",
+          "url": "https://finnhub.io/api/news?id=a523188bcbd6e020862cb2cab9bcef60a759ef954cd95fab4f34a023db274547",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T16:45:39+00:00"
+        },
+        {
+          "headline": "Is Palantir Headed For Another Massive Inning As Stock Breaks Out?",
+          "summary": "Palantir stock has moved above an early entry after an earnings beat for its September-ended quarter.",
+          "url": "https://www.investors.com/stock-lists/sector-leaders/palantir-earning-pltr-stock-breakout/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-18T16:06:08+00:00"
+        },
+        {
+          "headline": "Is Palantir Headed For Another Massive Inning As Stock Breaks Out?",
+          "summary": "Palantir stock has moved above an early entry after an earnings beat for its September-ended quarter.",
+          "url": "https://finnhub.io/api/news?id=60e19c762e1d0326b74a27b7f04e1995f67de09dd48e9846c9d28a230f9cb2fe",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T16:06:08+00:00"
+        },
+        {
+          "headline": "Ondas Climbs 5% After Its DZYNE Unit Wins a $500 Million Army Counter-Drone Contract, but the Stock Is Still Down 55% in 2026",
+          "summary": "A fresh Army deal gives Ondas a reason to cheer, yet record revenue and a surging defense budget have not stopped the selloff. What is dragging this drone stock down, and what must happen before the Army's money turns into real sales?",
+          "url": "https://247wallst.com/investing/2026/12/18/ondas-climbs-5-after-its-dzyne-unit-wins-a-500-million-army-counter-drone-contract-but-the-stock-is-still-down-55-in-2026/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T15:47:10+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "SNOW",
+      "severity": 5.286878964740497,
+      "headline": "SNOW gained +5.29%",
+      "details": {
+        "pct_change": 5.286878964740497,
+        "last_close": 296.7300109863281,
+        "prior_close": 281.83,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Snowflake",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Rezolve AI Is Buying Time, But Can Its Stock Shake Off the Short Sellers?",
+          "summary": "Rezolve AI targets positive adjusted EBITDA by June 2027, aided by extended debt maturities, cost cuts, client growth, and a bullish Wall Street outlook amid high short interest.",
+          "url": "https://www.marketbeat.com/articles/rezolve-ai-is-buying-time-but-can-its-stock-shake-off-the-short-sellers/?utm_source=yahoofinance&utm_medium=yahoofinance",
+          "source": "MarketBeat",
+          "published_at": "2026-12-18T13:10:00+00:00"
+        },
+        {
+          "headline": "Rezolve AI Is Buying Time, But Can Its Stock Shake Off the Short Sellers?",
+          "summary": "Rezolve AI targets positive adjusted EBITDA by June 2027, aided by extended debt maturities, cost cuts, client growth, and a bullish Wall Street outlook amid high short interest.",
+          "url": "https://finnhub.io/api/news?id=5b9dfe4737f4ed67504d76aa0ed66c394f748ce8a7485f99e9016977ec29cd0c",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T13:10:00+00:00"
+        },
+        {
+          "headline": "The Real Bull Case for Snowflake May Be Its Growing Role in Enterprise AI",
+          "summary": "Snowflake has already rebounded hard this year, and analysts keep raising their estimates. A new AI product is pulling in users at a pace that could change how Wall Street values the stock. What would it take to double down in 2027?",
+          "url": "https://247wallst.com/investing/2026/12/18/the-real-bull-case-for-snowflake-may-be-its-growing-role-in-enterprise-ai/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T12:17:17+00:00"
+        },
+        {
+          "headline": "The Real Bull Case for Snowflake May Be Its Growing Role in Enterprise AI",
+          "summary": "Snowflake has already rebounded hard this year, and analysts keep raising their estimates. A new AI product is pulling in users at a pace that could change how Wall Street values the stock. What would it take to double down in 2027?",
+          "url": "https://finnhub.io/api/news?id=33869911a5a52482e30cbff4abc36e5f887c440f9c342d91978624b6d3a6bf30",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T12:17:17+00:00"
+        },
+        {
+          "headline": "Snowflake Could Win Twice As AI Gets Cheaper",
+          "summary": "The bull case for Snowflake stock: its consumption model could benefit from cheaper AI; retention rose to 129%, while gross margin fell to 69.2%.",
+          "url": "https://finnhub.io/api/news?id=31f3a66e0c6fc814cbabe8187f7fc5399bf69dea581b9ba55d5a282664f1ae31",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-18T03:32:43+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "SOFI",
+      "severity": 5.125050667831413,
+      "headline": "SOFI gained +5.13%",
+      "details": {
+        "pct_change": 5.125050667831413,
+        "last_close": 13.0600004196167,
+        "prior_close": 12.4233,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "SoFi Technologies",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "CleanSpark Advances Texas Data Centers, Raises $372M From Bitcoin Sales",
+          "summary": "CLSK's Texas power approvals and $372 million in Bitcoin sales advance its data center expansion plans.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/cleanspark-advances-texas-data-centers-140600264.html",
+          "source": "Zacks",
+          "published_at": "2026-12-18T14:06:00+00:00"
+        },
+        {
+          "headline": "SoFi Could Be Building a Much More Profitable Business Than Its Stock Price Suggests",
+          "summary": "SoFi just posted a sixth straight earnings beat and a record quarter, yet its stock has lost more than half its value this year. What is the market so afraid of, and could it be missing the bigger story?",
+          "url": "https://247wallst.com/investing/2026/12/18/sofi-could-be-building-a-much-more-profitable-business-than-its-stock-price-suggests/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T13:47:24+00:00"
+        },
+        {
+          "headline": "Mizuho Still Sees 59% Upside in SoFi, and Its Target Cut Has Nothing to Do With Earnings",
+          "summary": "Key TakeawaysSoFi Technologies is down 58% from its January high. Mizuho cut its price target to $20 from $22 but stayed bullish.",
+          "url": "https://www.tikr.com/blog/mizuho-still-sees-59-upside-in-sofi-and-its-target-cut-has-nothing-to-do-with-earnings?ref=yahoofinance&tlnk=yf-261218-5fjqhf8r",
+          "source": "TIKR",
+          "published_at": "2026-12-18T13:20:59+00:00"
+        },
+        {
+          "headline": "What\u2019s Behind Fair Isaac (FICO) Shares Moving Again?",
+          "summary": "Recent price action and the mortgage scoring backdrop Fair Isaac (FICO) just saw its shares rebound 5.45% on 16 December after a sharp slide in recent months, with the move unfolding against intensifying competition in mortgage credit scoring. That bounce comes after a tough stretch for Fair Isaac, with the share price down 33.3% over three months and the year to date share price return down 61.5%, while the five year total shareholder return of 45.5% still keeps a longer term gain...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/behind-fair-isaac-fico-shares-131016053.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T13:10:16+00:00"
+        },
+        {
+          "headline": "What\u2019s Behind Fair Isaac (FICO) Shares Moving Again?",
+          "summary": "Recent price action and the mortgage scoring backdrop Fair Isaac (FICO) just saw its shares rebound 5.45% on 16 December after a sharp slide in recent months, with the move unfolding against intensifying competition in mortgage credit scoring. That bounce comes after a tough stretch for Fair Isaac, with the share price down 33.3% over three months and the year to date share price return down 61.5%, while the five year total shareholder return of 45.5% still keeps a longer term gain...",
+          "url": "https://finnhub.io/api/news?id=d647fbd2d5c144b9535b37ad86d386ed75d357d0fffbc6af40374027dcf404d0",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T13:10:16+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "FTNT",
+      "severity": 4.965324243130201,
+      "headline": "FTNT gained +4.97%",
+      "details": {
+        "pct_change": 4.965324243130201,
+        "last_close": 189.1999969482422,
+        "prior_close": 180.25,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Fortinet",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Palo Alto Networks Stocks Jump 7.41% to a Record as Wells Fargo Lifts Target",
+          "summary": "Wells Fargo named cybersecurity a top software bet for 2027 and raised its Palo Alto target to $540, leading a sector-wide rally.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-stocks-jump-175803766.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:58:03+00:00"
+        },
+        {
+          "headline": "Fortinet Stocks Jump 8.76% as Cybersecurity Rally Broadens",
+          "summary": "Fortinet led the security group higher after Wells Fargo raised targets across the sector in its 2027 software outlook.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/fortinet-stocks-jump-8-76-175706648.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:57:06+00:00"
+        },
+        {
+          "headline": "Palo Alto Soars 5%, Zscaler Up 7% as Wells Fargo Tips Cybersecurity as a 2027 Winner",
+          "summary": "Key TakeawaysPalo Alto Networks rose 5% after Wells Fargo named cybersecurity a 2027 winner. IT executives named Palo Alto and CrowdStrike top share gainers, and Zscaler, Cloudflare and Fortinet rose too.",
+          "url": "https://www.tikr.com/blog/palo-alto-soars-5-zscaler-up-7-as-wells-fargo-tips-cybersecurity-as-a-2027-winner?ref=yahoofinance&tlnk=yf-261218-x79vqrq5",
+          "source": "TIKR",
+          "published_at": "2026-12-18T17:19:45+00:00"
+        },
+        {
+          "headline": "AI Spending to Accelerate Cybersecurity Market Growth in 2027, BofA Securities Says",
+          "summary": "Palo Alto Networks (PANW), CrowdStrike (CRWD), Fortinet (FTNT) and Cloudflare (NET) are positioned t",
+          "url": "https://finance.yahoo.com/technology/ai/articles/ai-spending-accelerate-cybersecurity-market-170918022.html",
+          "source": "MT Newswires",
+          "published_at": "2026-12-18T17:09:18+00:00"
+        },
+        {
+          "headline": "Microsoft, Palo Alto, and More Stocks That Can Survive the Next Wave of AI Selling",
+          "summary": "Some artificial-intelligence stocks are under pressure. A handful of tech stocks are really thriving.",
+          "url": "https://www.barrons.com/articles/microsoft-stock-palo-alto-crowdstrike-ai-selling-7b9b92f7?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-18T16:23:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "DNA",
+      "severity": 4.512895075844482,
+      "headline": "DNA gained +4.51%",
+      "details": {
+        "pct_change": 4.512895075844482,
+        "last_close": 7.295000076293945,
+        "prior_close": 6.98,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Ginkgo Bioworks",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Ginkgo Bioworks: AI Tailwinds Are Yet To Translate Into Financial Success",
+          "summary": "",
+          "url": "https://finnhub.io/api/news?id=ce4ec410bdff21d0b93c84f2335ae7db395591d28649fb03f5a8a7d74f02c961",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-16T16:42:40+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ACN",
+      "severity": 4.471966039354556,
+      "headline": "ACN gained +4.47%",
+      "details": {
+        "pct_change": 4.471966039354556,
+        "last_close": 223.57000732421875,
+        "prior_close": 214.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Accenture",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Accenture gets Jefferies upgrade on AI and cybersecurity demand",
+          "summary": "Accenture PLC (NYSE:ACN) could be approaching a recovery in corporate technology spending, prompting Jefferies to upgrade the shares to \u201cbuy\u201d from \u201chold\u201d. The brokerage expects demand for IT services to remain weak in the near term, partly because companies are reluctant to commit to technology...",
+          "url": "https://www.proactiveinvestors.com/companies/news/1103839/accenture-gets-jefferies-upgrade-on-ai-and-cybersecurity-demand-1103839.html",
+          "source": "Proactive",
+          "published_at": "2026-12-18T17:04:00+00:00"
+        },
+        {
+          "headline": "ACN Stock Falls After Earnings. Is AI Eating Accenture\u2019s Business?",
+          "summary": "Accenture beat estimates, jumped 7% premarket, then gave it all back. The reason may be a number the company quietly stopped sharing, and what it would reveal about AI's real cost to consulting.",
+          "url": "https://247wallst.com/investing/2026/12/18/acn-stock-falls-after-earnings-is-ai-eating-accentures-business/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T16:57:11+00:00"
+        },
+        {
+          "headline": "ACN Stock Falls After Earnings. Is AI Eating Accenture\u2019s Business?",
+          "summary": "Accenture beat estimates, jumped 7% premarket, then gave it all back. The reason may be a number the company quietly stopped sharing, and what it would reveal about AI's real cost to consulting.",
+          "url": "https://finnhub.io/api/news?id=9e1c5eaeada7ca6baff85a755e005c20c93deccbac1a88c3b9c099493b906550",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T16:57:11+00:00"
+        },
+        {
+          "headline": "Accenture Soars 6% on Twin Upgrades as Jefferies Says AI Is Getting \u201cHarder for Clients to Ignore\u201d",
+          "summary": "Key TakeawaysAccenture shares jumped 6% after Jefferies and William Blair upgraded the stock. The day before, its second-quarter revenue guide came in below what analysts expected.",
+          "url": "https://www.tikr.com/blog/accenture-soars-6-on-twin-upgrades-as-jefferies-says-ai-is-getting-harder-for-clients-to-ignore?ref=yahoofinance&tlnk=yf-261218-6jcmjqqm",
+          "source": "TIKR",
+          "published_at": "2026-12-18T16:57:10+00:00"
+        },
+        {
+          "headline": "Accenture Soars 6% on Twin Upgrades as Jefferies Says AI Is Getting \u201cHarder for Clients to Ignore\u201d",
+          "summary": "Key TakeawaysAccenture shares jumped 6% after Jefferies and William Blair upgraded the stock. The day before, its second-quarter revenue guide came in below what analysts expected.",
+          "url": "https://finnhub.io/api/news?id=47274d1ea8bedd926ba8c84f13e98c5fb99016ae47eb1407d8f8f75cc9a12821",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T16:57:10+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ASML",
+      "severity": 4.400004292582418,
+      "headline": "ASML gained +4.40%",
+      "details": {
+        "pct_change": 4.400004292582418,
+        "last_close": 1425.06005859375,
+        "prior_close": 1365.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "ASML Holding",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Wells Fargo\u2019s $2,200 Target Says ASML\u2019s Selloff Went Too Far",
+          "summary": "Key TakeawaysWells Fargo cut its ASML price target to $2,200 from $2,400 but kept its Overweight rating, and the new target still points to 58% upside. ASML is 30% below its June high because a proposed U.",
+          "url": "https://www.tikr.com/blog/wells-fargos-2200-target-says-asmls-selloff-went-too-far?ref=yahoofinance&tlnk=yf-261218-q5f648x2",
+          "source": "TIKR",
+          "published_at": "2026-12-18T13:36:25+00:00"
+        },
+        {
+          "headline": "Wells Fargo\u2019s $2,200 Target Says ASML\u2019s Selloff Went Too Far",
+          "summary": "Key TakeawaysWells Fargo cut its ASML price target to $2,200 from $2,400 but kept its Overweight rating, and the new target still points to 58% upside. ASML is 30% below its June high because a proposed U.",
+          "url": "https://finnhub.io/api/news?id=b982aee7a95aa2f71fb09f78600ea176490f928983bd39ceecee8a1edd1087f1",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T13:36:25+00:00"
+        },
+        {
+          "headline": "Wells Fargo Cut Its Applied Materials Target to $380 From $500. It Still Sees 25% Upside",
+          "summary": "Key TakeawaysWells Fargo cut its Applied Materials price target to $380 from $500 and kept its Overweight rating, with the stock 58% below its June high. Wells Fargo points to limited visibility into 2028, yet analysts\u2019 fiscal 2028 earnings estimates are higher than they were three months ago.",
+          "url": "https://www.tikr.com/blog/wells-fargo-cut-its-applied-materials-target-to-380-from-500-it-still-sees-25-upside?ref=yahoofinance&tlnk=yf-261218-f5985p98",
+          "source": "TIKR",
+          "published_at": "2026-12-18T12:20:19+00:00"
+        },
+        {
+          "headline": "Wells Fargo Cut Its Applied Materials Target to $380 From $500. It Still Sees 25% Upside",
+          "summary": "Key TakeawaysWells Fargo cut its Applied Materials price target to $380 from $500 and kept its Overweight rating, with the stock 58% below its June high. Wells Fargo points to limited visibility into 2028, yet analysts\u2019 fiscal 2028 earnings estimates are higher than they were three months ago.",
+          "url": "https://finnhub.io/api/news?id=8d78c9d3986b70028712baaa8937e9c42819545d4aec0a3570dc3e49c24c5827",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T12:20:19+00:00"
+        },
+        {
+          "headline": "ASML Holding vs. Dell Technologies: Which AI-Driven Company Is Seeing Stronger Revenue Trends?",
+          "summary": "ASML Holding's revenue the past two years peaked in the quarter ended Sept. 2026, while Dell Technologies has been on a different trajectory.",
+          "url": "https://www.fool.com/coverage/charts/2026/12/18/asml-holding-vs-dell-technologies-which-ai-driven-company-is-seeing-stronger-revenue-trends/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-18T11:50:01+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "PENG",
+      "severity": 4.345193759952374,
+      "headline": "PENG gained +4.35%",
+      "details": {
+        "pct_change": 4.345193759952374,
+        "last_close": 43.10499954223633,
+        "prior_close": 41.31,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Penguin Solutions",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "AXTI vs. PENG: Which AI Infrastructure Stock Has Better Potential?",
+          "summary": "AXT's faster growth, wider margins and strong demand for InP wafers give it an edge over Penguin Solutions despite its premium valuation.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/axti-vs-peng-ai-infrastructure-132900727.html",
+          "source": "Zacks",
+          "published_at": "2026-12-18T13:29:00+00:00"
+        },
+        {
+          "headline": "Micron (MU) Q1 Earnings and Revenues Top Estimates",
+          "summary": "Micron (MU) delivered earnings and revenue surprises of +3.80% and +1.96%, respectively, for the quarter ended November 2026. Do the numbers hold clues to what lies ahead for the stock?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/micron-mu-q1-earnings-revenues-211501127.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T21:15:01+00:00"
+        },
+        {
+          "headline": "Micron (MU) Q1 Earnings and Revenues Top Estimates",
+          "summary": "Micron (MU) delivered earnings and revenue surprises of +3.80% and +1.96%, respectively, for the quarter ended November 2026. Do the numbers hold clues to what lies ahead for the stock?",
+          "url": "https://finnhub.io/api/news?id=d87ae1ef172418f75aba9d14689fc5de24a153daad029e7583504b333dff2e9d",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T21:15:01+00:00"
+        },
+        {
+          "headline": "Memory Card Launch Could Change The Case For Penguin Solutions Stock",
+          "summary": "Penguin Solutions launched the SMART CXL-8F2W-D4 memory add in card, which uses DDR4 and a Marvell CXL controller to expand system capacity for AI data centers, and the firm was removed in December 2026 from several Russell growth and microcap indices. The new CXL card lets organizations repurpose existing DDR4 inventory, which can help address AI driven DRAM demand pressure, memory sourcing constraints, and tighter infrastructure budgets, while Penguin Solutions screens reused modules with...",
+          "url": "https://finance.yahoo.com/technology/ai/articles/memory-card-launch-could-change-232336713.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-16T23:23:36+00:00"
+        },
+        {
+          "headline": "Memory Card Launch Could Change The Case For Penguin Solutions Stock",
+          "summary": "Penguin Solutions launched the SMART CXL-8F2W-D4 memory add in card, which uses DDR4 and a Marvell CXL controller to expand system capacity for AI data centers, and the firm was removed in December 2026 from several Russell growth and microcap indices. The new CXL card lets organizations repurpose existing DDR4 inventory, which can help address AI driven DRAM demand pressure, memory sourcing constraints, and tighter infrastructure budgets, while Penguin Solutions screens reused modules with...",
+          "url": "https://finnhub.io/api/news?id=4554debf9d85d2a0cbd8462426f0853ed7151c831b76b9de47049e2d4a1e4025",
+          "source": "Yahoo",
+          "published_at": "2026-12-16T23:23:36+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TSLA",
+      "severity": 4.222073251985786,
+      "headline": "TSLA gained +4.22%",
+      "details": {
+        "pct_change": 4.222073251985786,
+        "last_close": 389.5299987792969,
+        "prior_close": 373.75,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Tesla",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Uber's record losing streak is over, but the threat remains",
+          "summary": "The stock finally rose, but riders have new ways to book a trip without Uber.",
+          "url": "https://www.thestreet.com/investing/stocks/ubers-record-losing-streak-is-over-but-the-threat-remains",
+          "source": "TheStreet",
+          "published_at": "2026-12-18T18:17:00+00:00"
+        },
+        {
+          "headline": "Rivian Is Up 13% This Week but Still Down 37% in 2026 Despite a Record R2 Ramp. Can RIVN Hit Analysts\u2019 $18 Target by 2028?",
+          "summary": "Rivian's cheaper SUV just became its best seller, yet investors still haven't forgiven the stock for its brutal year. Between record output, fresh partner cash, and mounting losses, one question decides whether shares can climb back to old highs.",
+          "url": "https://247wallst.com/investing/2026/12/18/rivian-is-up-13-this-week-but-still-down-37-in-2026-despite-a-record-r2-ramp-can-rivn-hit-analysts-18-target-by-2028/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T18:02:57+00:00"
+        },
+        {
+          "headline": "DRI Stock Jumps On Exclusive Uber Eats Deal: UBER Shares Head For 3-Week Losing Streak Over Tesla Rivalry Concerns",
+          "summary": "Under the agreement announced on Friday, Uber Eats will become the exclusive third-party on-demand delivery marketplace for participating Darden brands in the U.S.",
+          "url": "https://stocktwits.com/news-articles/markets/equity/dri-stock-jumps-on-exclusive-uber-eats-deal-uber-shares-head-for-3-week-losing-streak-over-tesla-rivalry-concerns/cNdduxHRa5N",
+          "source": "Stocktwits",
+          "published_at": "2026-12-18T17:40:00+00:00"
+        },
+        {
+          "headline": "Elon Musk Gives Update on Plan for SpaceX and Personal Shares He\u2019s Donating to Trump Accounts for Kids",
+          "summary": "Elon Musk is providing more updates on the shares he and his company, SpaceX, plan to give to children for their Trump accounts. \u201cSpaceX and I will donate incremental shares every month as more parents activate their kids\u2019 accounts,\u201d the world\u2019s richest man, 55, explained in an X post on Thursday, December 17. In another [\u2026]",
+          "url": "https://firstformoney.com/elon-musk-gives-update-on-plan-for-spacex-and-personal-shares-hes-donating-to-trump-accounts-for-kids/",
+          "source": "First for Money",
+          "published_at": "2026-12-18T17:02:19+00:00"
+        },
+        {
+          "headline": "Elon Musk Says \u201cNot True\u201d on SpaceX AI Chip Deal With Broadcom. Wall Street Has Good Reason to Think Otherwise.",
+          "summary": "Musk shot down the report in two words, but analysts had already pointed to a mystery customer inside Broadcom's books. Follow the clues, and the financing pressure behind SpaceX's AI ambitions, to see why the denial may not settle anything.",
+          "url": "https://247wallst.com/investing/2026/12/18/elon-musk-says-not-true-on-spacex-ai-chip-deal-with-broadcom-wall-street-has-good-reason-to-think-otherwise/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T16:37:31+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "QS",
+      "severity": 4.0600747956337955,
+      "headline": "QS gained +4.06%",
+      "details": {
+        "pct_change": 4.0600747956337955,
+        "last_close": 2.7578001022338867,
+        "prior_close": 2.6502,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "QuantumScape",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "QuantumScape (QS) Stock Looks Fully Valued As Book Value Questions Linger",
+          "summary": "QuantumScape has seen its share price retreat sharply in recent years, which puts a spotlight on whether the current US$2.66 level lines up with what its balance sheet actually supports. With the stock now trading after a long slide, investors are asking how much of the story is backed by book value and how much rests on future expectations. Over the past 5 years the share price has fallen 89.2%, which makes the relationship between QuantumScape's current valuation and its book value...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/quantumscape-qs-stock-looks-fully-042340875.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T04:23:40+00:00"
+        },
+        {
+          "headline": "QuantumScape (QS) Stock Looks Fully Valued As Book Value Questions Linger",
+          "summary": "QuantumScape has seen its share price retreat sharply in recent years, which puts a spotlight on whether the current US$2.66 level lines up with what its balance sheet actually supports. With the stock now trading after a long slide, investors are asking how much of the story is backed by book value and how much rests on future expectations. Over the past 5 years the share price has fallen 89.2%, which makes the relationship between QuantumScape's current valuation and its book value...",
+          "url": "https://finnhub.io/api/news?id=384ddc0369a93ea54244176d090fb859267a94b4a9a1f0639e9175a4d4887b3e",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T04:23:40+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "PUBM",
+      "severity": 4.02742299876717,
+      "headline": "PUBM gained +4.03%",
+      "details": {
+        "pct_change": 4.02742299876717,
+        "last_close": 24.280000686645508,
+        "prior_close": 23.34000015258789,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "PubMatic",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "PubMatic (PUBM) Stock Sees Modest Fair Value Lift After Strong Q3 Analyst Revisions",
+          "summary": "PubMatic\u2019s updated models now point to a modestly higher fair value, moving from about US$21.00 to roughly US$22.91. This feeds into refreshed analyst price targets in the low to mid US$20s. Analysts link these shifts to Q3 results that were described as well ahead of expectations, a larger focus on higher value ad formats and improving relationships with key demand side partners. At the same time, they are still flagging sector headwinds and long term questions around internet valuations...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/pubmatic-pubm-stock-sees-modest-031517436.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-17T03:15:17+00:00"
+        },
+        {
+          "headline": "PubMatic (PUBM) Stock Sees Modest Fair Value Lift After Strong Q3 Analyst Revisions",
+          "summary": "PubMatic\u2019s updated models now point to a modestly higher fair value, moving from about US$21.00 to roughly US$22.91. This feeds into refreshed analyst price targets in the low to mid US$20s. Analysts link these shifts to Q3 results that were described as well ahead of expectations, a larger focus on higher value ad formats and improving relationships with key demand side partners. At the same time, they are still flagging sector headwinds and long term questions around internet valuations...",
+          "url": "https://finnhub.io/api/news?id=94d9c4574119c1026cc5473255d952c1d45a8d367417dd324c0aaba04b7a47b8",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T03:15:17+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "MITK",
+      "severity": 3.7463976945244872,
+      "headline": "MITK gained +3.75%",
+      "details": {
+        "pct_change": 3.7463976945244872,
+        "last_close": 18.0,
+        "prior_close": 17.35,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Mitek Systems",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NVDA",
+      "severity": 3.6429257941865245,
+      "headline": "NVDA gained +3.64%",
+      "details": {
+        "pct_change": 3.6429257941865245,
+        "last_close": 139.26499938964844,
+        "prior_close": 134.37,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "NVIDIA",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO: Report",
+          "summary": "A letter sent by Nvidia's board to Sen. Corey Booker raises questions about when the board decided to bring back Jensen Huang.",
+          "url": "https://finance.yahoo.com/technology/article/letter-raises-questions-about-when-nvidia-board-decided-to-bring-back-jensen-huang-as-ceo-report-181307711.html",
+          "source": "Yahoo Finance",
+          "published_at": "2026-12-18T18:13:07+00:00"
+        },
+        {
+          "headline": "Should You Buy Rivian Stock Before Its Next Autonomy Push? Here's the Price Where I'd Start a Position.",
+          "summary": "Rivian\u2019s second Autonomy & AI Day showed real progress. But a few deadlines slipped. Here\u2019s what a conservative valuation says about where to buy.",
+          "url": "https://www.fool.com/investing/2026/12/18/should-you-buy-rivian-stock-before-its-next-autonomy-push-here-s-the-price-where-i-d-start-a-position/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-18T18:05:01+00:00"
+        },
+        {
+          "headline": "Anthropic Climbs 4% to a Record High as Index Funds Get Ready to Buy Ahead of Its Nasdaq-100 Debut. It\u2019s Up 48% in a Month",
+          "summary": "Index funds must buy Anthropic on December 21, and traders are already front-running them. But lockup expirations, a skeptical Barron's, and a wave of leveraged short bets could turn the passive-demand story on its head.",
+          "url": "https://247wallst.com/investing/2026/12/18/anthropic-climbs-4-to-a-record-high-as-index-funds-get-ready-to-buy-ahead-of-its-nasdaq-100-debut-its-up-48-in-a-month/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T18:03:04+00:00"
+        },
+        {
+          "headline": "What's Going On With Nvidia Stock Friday",
+          "summary": "Lutnick Tells Senate Panel Nvidia Met Compliance Duties Yet Nvidia Stock Slips The Next Day",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/whats-going-nvidia-stock-friday-175339846.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:53:39+00:00"
+        },
+        {
+          "headline": "Schwab's Dividend ETF's 2026 Payout Increase Was Its Smallest Ever. Here's My Take on the Fund Now.",
+          "summary": "This year's raise came to less than a penny a share, leaving new buyers to rely on the yield.",
+          "url": "https://www.fool.com/investing/2026/12/18/schwab-s-dividend-etf-s-2026-payout-increase-was-its-smallest-ever-here-s-my-take-on-the-fund-now/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-18T17:51:02+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "EEFT",
+      "severity": 3.561360610665296,
+      "headline": "EEFT gained +3.56%",
+      "details": {
+        "pct_change": 3.561360610665296,
+        "last_close": 69.79000091552734,
+        "prior_close": 67.39,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Euronet Worldwide",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "REAL.TO",
+      "severity": 3.3834553107243805,
+      "headline": "REAL.TO gained +3.38%",
+      "details": {
+        "pct_change": 3.3834553107243805,
+        "last_close": 2.75,
+        "prior_close": 2.6600000858306885,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Real Matters",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "COIN",
+      "severity": 3.35555182562934,
+      "headline": "COIN gained +3.36%",
+      "details": {
+        "pct_change": 3.35555182562934,
+        "last_close": 93.0199966430664,
+        "prior_close": 90.0,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Coinbase",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
+          "summary": "Coinbase says customer funds remain secure, but it has stopped sharing information with the identity verification company after a security breach affected an undisclosed number of the crypto exchange\u2019s customers.",
+          "url": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
+          "source": "decrypt",
+          "published_at": "2026-12-18T17:52:03+00:00"
+        },
+        {
+          "headline": "Strategy Stock Is at the Whim of Bitcoin and 2027 Could Get Ugly",
+          "summary": "Strategy stock falls as Bitcoin\u2019s bounce ends, and Citi reduces its Strategy price target by more than half.",
+          "url": "https://www.barrons.com/articles/strategy-stock-price-bitcoin-ea276d2f?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-18T17:09:00+00:00"
+        },
+        {
+          "headline": "Strategy Stock Is at the Whim of Bitcoin and 2027 Could Get Ugly",
+          "summary": "Strategy stock falls as Bitcoin\u2019s bounce ends, and Citi reduces its Strategy price target by more than half.",
+          "url": "https://finnhub.io/api/news?id=3df5bbc8f7343acdcef812ce609a1bc729bbaf20b5d821712a50d2a51a48cbff",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:09:00+00:00"
+        },
+        {
+          "headline": "Coinbase says third-party vendor breach exposed some customer data",
+          "summary": "Investing.com -- Coinbase (NASDAQ: COIN) said a security incident at third-party identity verification provider Au10tix exposed some customer data, although the company\u2019s systems and customer funds remain secure.",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-says-third-party-vendor-170541459.html",
+          "source": "Investing.com",
+          "published_at": "2026-12-18T17:05:41+00:00"
+        },
+        {
+          "headline": "Coinbase says third-party vendor breach exposed some customer data",
+          "summary": "Investing.com -- Coinbase (NASDAQ: COIN) said a security incident at third-party identity verification provider Au10tix exposed some customer data, although the company\u2019s systems and customer funds remain secure.",
+          "url": "https://finnhub.io/api/news?id=57e81e5a7278535fbef9f26ee86478bb8dd111b58281050d5642dad4bd4c553e",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:05:41+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BEPC.TO",
+      "severity": 3.1834507406516575,
+      "headline": "BEPC.TO gained +3.18%",
+      "details": {
+        "pct_change": 3.1834507406516575,
+        "last_close": 51.86000061035156,
+        "prior_close": 50.2599983215332,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Brookfield Renewable",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Want $6,300 In Passive Income? Invest $75,000 In Each of These 2 Brookfield Stocks",
+          "summary": "Two Brookfield businesses are rewriting their corporate structures before year-end, and both still send cash every quarter. Which payout has the stronger cushion, and what hidden risk could trip each one up?",
+          "url": "https://247wallst.com/investing/2026/12/17/want-6300-in-passive-income-invest-75000-in-each-of-these-2-brookfield-stocks/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-17T14:17:25+00:00"
+        },
+        {
+          "headline": "3 US Geothermal Stocks Retail Investors Are Screening After Fervo Energy News",
+          "summary": "Geothermal power just moved from niche science project to front-page energy story, as Fervo Energy secured a US$4.8b DOE loan guarantee and lined up Google for up to 1,000 MW of long-term offtake. That kind of government backing and corporate demand can reshape expectations across clean baseload power. This article walks through three US-listed stocks exposed to that same news ripple and explains why each might deserve a closer look now. The three stocks highlighted below are only a small...",
+          "url": "https://finance.yahoo.com/energy/articles/3-us-geothermal-stocks-retail-220954907.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-16T22:09:54+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NET",
+      "severity": 3.146349780373632,
+      "headline": "NET gained +3.15%",
+      "details": {
+        "pct_change": 3.146349780373632,
+        "last_close": 376.9999084472656,
+        "prior_close": 365.5,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Cloudflare",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Palo Alto Networks Stocks Jump 7.41% to a Record as Wells Fargo Lifts Target",
+          "summary": "Wells Fargo named cybersecurity a top software bet for 2027 and raised its Palo Alto target to $540, leading a sector-wide rally.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-stocks-jump-175803766.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:58:03+00:00"
+        },
+        {
+          "headline": "Palo Alto Soars 5%, Zscaler Up 7% as Wells Fargo Tips Cybersecurity as a 2027 Winner",
+          "summary": "Key TakeawaysPalo Alto Networks rose 5% after Wells Fargo named cybersecurity a 2027 winner. IT executives named Palo Alto and CrowdStrike top share gainers, and Zscaler, Cloudflare and Fortinet rose too.",
+          "url": "https://www.tikr.com/blog/palo-alto-soars-5-zscaler-up-7-as-wells-fargo-tips-cybersecurity-as-a-2027-winner?ref=yahoofinance&tlnk=yf-261218-x79vqrq5",
+          "source": "TIKR",
+          "published_at": "2026-12-18T17:19:45+00:00"
+        },
+        {
+          "headline": "AI Spending to Accelerate Cybersecurity Market Growth in 2027, BofA Securities Says",
+          "summary": "Palo Alto Networks (PANW), CrowdStrike (CRWD), Fortinet (FTNT) and Cloudflare (NET) are positioned t",
+          "url": "https://finance.yahoo.com/technology/ai/articles/ai-spending-accelerate-cybersecurity-market-170918022.html",
+          "source": "MT Newswires",
+          "published_at": "2026-12-18T17:09:18+00:00"
+        },
+        {
+          "headline": "Nebius Group (NBIS) Jumped, But What Is Drawing Fresh Attention?",
+          "summary": "Nebius Group (NasdaqGS:NBIS) is back in focus after a sector wide shift in financing costs and a new partnership with Cloudflare that plugs advanced security and traffic management directly into its AI cloud platform. For Nebius Group, the short term has looked choppy while the longer haul has been kinder, with a 1 day share price return of 9.57% and a 1 year total shareholder return of 31.05% sitting alongside a 5 year total shareholder return of 70.60%. Scan how Nebius Group stacks up...",
+          "url": "https://finance.yahoo.com/technology/ai/articles/nebius-group-nbis-jumped-drawing-140707856.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T14:07:07+00:00"
+        },
+        {
+          "headline": "Jamie Dimon Sets Urgent July 2027 Quantum Target",
+          "summary": "The biggest beneficiaries might not be quantum computing stocks.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/jamie-dimon-sets-urgent-july-133103508.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T13:31:03+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "CHWY",
+      "severity": 3.1405585892469037,
+      "headline": "CHWY gained +3.14%",
+      "details": {
+        "pct_change": 3.1405585892469037,
+        "last_close": 26.594999313354492,
+        "prior_close": 25.7852,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Chewy",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Chewy Is Up 30% in a Month. Is Its Beat and Raise Really That Good?",
+          "summary": "Key TakeawaysChewy stock is up 30% in the past month, almost all of it on Dec. 9, after a third-quarter beat and a raised full-year outlook.",
+          "url": "https://www.tikr.com/blog/chewy-is-up-30-in-a-month-is-its-beat-and-raise-really-that-good?ref=yahoofinance&tlnk=yf-261218-fphx2g56",
+          "source": "TIKR",
+          "published_at": "2026-12-18T15:15:44+00:00"
+        },
+        {
+          "headline": "Chewy Is Up 30% in a Month. Is Its Beat and Raise Really That Good?",
+          "summary": "Key TakeawaysChewy stock is up 30% in the past month, almost all of it on Dec. 9, after a third-quarter beat and a raised full-year outlook.",
+          "url": "https://finnhub.io/api/news?id=17b8826bb9d51848d8136ac20e387062fda6d1ed9e756bfa107e443607b15b04",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T15:15:44+00:00"
+        },
+        {
+          "headline": "Veterinary Drive-Thru Pharmacy Models Market Forecast to Grow from $2.12 Billion (2026) to $2.97 Billion by 2030, Profiling Chewy, Petco, Covetrus & 17 Other Key Players",
+          "summary": "Rising pet ownership, livestock demand and online pre-ordering are driving adoption of drive-thru and curbside veterinary pharmacy services, with North America the largest region.Dublin, Dec. 18, 2026 (GLOBE NEWSWIRE) -- \"Veterinary Drive-Thru Pharmacy Models Market Report 2026\" has been added to ResearchAndMarkets.com's offering. Veterinary Drive-Thru Pharmacy Models Market to Reach $2.97 Billion by 2030 as Demand for Convenient Pet Care Grows The global veterinary drive-thru pharmacy models ma",
+          "url": "https://finnhub.io/api/news?id=980d91313180eb295b2cd119dfe5c1028bf693f9c96d175094bbdb1c9cabf27e",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T14:31:00+00:00"
+        },
+        {
+          "headline": "Best of ACSI 2026: America's Top Brands for Customer Satisfaction",
+          "summary": "ANN ARBOR, Mich., December 17, 2026--ACSI reveals America\u2019s top brands for customer satisfaction in 2026, highlighting industry leaders and key consumer trends.",
+          "url": "https://finnhub.io/api/news?id=ac8f8a666dafd8e2a98a46f75ae433c8d0eff10a5581d92d67b4a8d4e3a85a73",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T13:04:00+00:00"
+        },
+        {
+          "headline": "Is Chewy Stock a Buy Before 2027?",
+          "summary": "The online pet retailer looks undervalued after its year-long decline.",
+          "url": "https://www.fool.com/investing/2026/12/16/is-chewy-stock-a-buy-before-2027/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-16T23:03:02+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "GM",
+      "severity": 3.1208235202736105,
+      "headline": "GM gained +3.12%",
+      "details": {
+        "pct_change": 3.1208235202736105,
+        "last_close": 84.91999816894531,
+        "prior_close": 82.35,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "General Motors",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "GM Tapped to Make Tomahawks. Why That\u2019s a Good Idea.",
+          "summary": "The move boosts General Motors\u2019 defense business, which hopes to achieve meaningful sales and profit growth.",
+          "url": "https://www.barrons.com/articles/general-motors-stock-defense-manufacturing-china-01ec9f9a?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-18T17:47:00+00:00"
+        },
+        {
+          "headline": "General Motors eases supplier mandate to decouple from China, Reuters reports",
+          "summary": "Investing.com -- General Motors Company (NASDAQ:GM) is slowing its multi-year push to move automotive supply chains out of China, according to a Reuters report citing three people familiar with the matter. The shift underscores the operational and financial friction automakers face as they attempt to unwind decades-old sourcing networks amid rising geopolitical scrutiny.",
+          "url": "https://finance.yahoo.com/economy/policy/articles/general-motors-eases-supplier-mandate-171411419.html",
+          "source": "Investing.com",
+          "published_at": "2026-12-18T17:14:11+00:00"
+        },
+        {
+          "headline": "GM to Make Tomahawk Missile Parts in Latest Defense Expansion",
+          "summary": "The automaker has been growing its defense business as the Trump administration calls for arms replenishment.",
+          "url": "https://www.wsj.com/business/autos/gm-to-make-tomahawk-missile-parts-in-latest-defense-expansion-0266a69a?siteid=yhoof2&yptr=yahoo",
+          "source": "The Wall Street Journal",
+          "published_at": "2026-12-18T16:39:00+00:00"
+        },
+        {
+          "headline": "Why Is Ford Stock So Cheap? Follow The Cash",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/f/articles/636775/why-is-ford-stock-so-cheap-follow-the-cash/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T16:14:02+00:00"
+        },
+        {
+          "headline": "GM Promotes Sterling Anderson to President. Barra: \u201cWe\u2019ve Invested $100 Billion Since 2020\u201d",
+          "summary": "Key TakeawaysGeneral Motors will make product chief Sterling Anderson president and Mark Reuss vice chair on January 11, with both reporting to CEO Mary Barra. Barra tied the change to software, autonomy and AI, noting GM has invested $100 billion since 2020 in its people, products and technology.",
+          "url": "https://www.tikr.com/blog/gm-promotes-sterling-anderson-to-president-barra-weve-invested-100-billion-since-2020?ref=yahoofinance&tlnk=yf-261218-phjw5pvq",
+          "source": "TIKR",
+          "published_at": "2026-12-18T15:38:02+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "KXS.TO",
+      "severity": 3.088108177450726,
+      "headline": "KXS.TO gained +3.09%",
+      "details": {
+        "pct_change": 3.088108177450726,
+        "last_close": 245.36000061035156,
+        "prior_close": 238.00999450683594,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Kinaxis",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "FFH.TO",
+      "severity": 3.0372475684060665,
+      "headline": "FFH.TO gained +3.04%",
+      "details": {
+        "pct_change": 3.0372475684060665,
+        "last_close": 2899.530029296875,
+        "prior_close": 2814.06005859375,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Fairfax Financial",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Fairfax Financial Holdings (TSX:FFH) Stock Looks Fairly Valued After IDBI Bank Deal",
+          "summary": "Fairfax Financial Holdings has delivered a very strong run over the past few years, which puts a spotlight on whether its current share price can still be grounded in the earnings power of the underlying insurance and investment business. With the stock now trading around C$2,812 per share, the discussion has shifted from past gains to what those earnings actually justify today. Over the past 5 years the stock has returned about 409%, which raises the question of how much of that move...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/fairfax-financial-holdings-tsx-ffh-021602307.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T02:16:02+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "SE",
+      "severity": 2.9846531909213696,
+      "headline": "SE gained +2.98%",
+      "details": {
+        "pct_change": 2.9846531909213696,
+        "last_close": 73.83999633789062,
+        "prior_close": 71.7,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Sea Limited",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "'Saudi\u2019s PIF to Unite EA and Savvy to Create Video Game Giant' - Bloomberg Exclusive",
+          "summary": "https://www.bloomberg.com/news/articles/2026-12-16/saudi-s-pif-to-unite-ea-and-savvy-to-create-video-game-giant",
+          "url": "https://finnhub.io/api/news?id=eeeb633114635ecf5104e82c93b510b469c86e380f0099d99748118f2dfa68e4",
+          "source": "Benzinga",
+          "published_at": "2026-12-16T09:28:04+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "RKT",
+      "severity": 2.97134815443517,
+      "headline": "RKT gained +2.97%",
+      "details": {
+        "pct_change": 2.97134815443517,
+        "last_close": 15.5600004196167,
+        "prior_close": 15.111,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Rocket Companies",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "S&P 500 Market Movers: Top Gainers and Losers in Today's US Session",
+          "summary": "S&P 500 market movers for today's US session: Moderna gained 13.27% and Lennar fell 4.59% among the largest gains and losses.",
+          "url": "https://finnhub.io/api/news?id=482314dd279bcd8a96843567f31381e3ea1b8be3b5893bcb272ce77e6da41c85",
+          "source": "ChartMill",
+          "published_at": "2026-12-17T20:06:28+00:00"
+        },
+        {
+          "headline": "America\u2019s Biggest Mortgage Lender Is Now a Penny Stock",
+          "summary": "UWM still originates more home loans than any rival and still turns a profit, yet its common shareholders sit at the back of a very long line. A rescue package, rising rates, and a hidden dilution trap explain why.",
+          "url": "https://247wallst.com/investing/2026/12/17/americas-biggest-mortgage-lender-is-now-a-penny-stock/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-17T16:57:06+00:00"
+        },
+        {
+          "headline": "America\u2019s Biggest Mortgage Lender Is Now a Penny Stock",
+          "summary": "UWM still originates more home loans than any rival and still turns a profit, yet its common shareholders sit at the back of a very long line. A rescue package, rising rates, and a hidden dilution trap explain why.",
+          "url": "https://finnhub.io/api/news?id=598226356178363d00cd360908345233cc46eb2d1c3b25cacbaacd3e79a5eaa0",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T16:57:06+00:00"
+        },
+        {
+          "headline": "Redfin Reports Home Prices, Monthly Mortgage Payments Keep Ticking Down",
+          "summary": "U.S. home sale prices edged down for the fifth week in a row, according to a new report from Redfin, the real estate brokerage powered by Rocket.",
+          "url": "https://finnhub.io/api/news?id=84105029579a3c2f9b0ed163b6f62e044be74fe69b25af2c0a562e76eb45f901",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T13:00:00+00:00"
+        },
+        {
+          "headline": "5 Best NYSE Stocks Under $25",
+          "summary": "A stock trading at a low share price is not necessarily a cheap stock. A company priced at $25 could be a multibillion-dollar entity with strong fundamentals. On the other hand, a stock trading at $2 might just be a single bad quarter away from a catastrophe. Yet, many investors have a strong appetite for [\u2026]",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/5-best-nyse-stocks-under-204037060.html",
+          "source": "Insider Monkey",
+          "published_at": "2026-12-16T20:40:37+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TTWO",
+      "severity": 2.955652724000219,
+      "headline": "TTWO gained +2.96%",
+      "details": {
+        "pct_change": 2.955652724000219,
+        "last_close": 211.26499938964844,
+        "prior_close": 205.2,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Take-Two Interactive",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "\u2018Grand Theft Auto VI\u2019 Is Killing It in the U.K.",
+          "summary": "The blockbuster videogame is giving the U.K. economy a boost.",
+          "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-18-2026/card/-grand-theft-auto-vi-is-killing-it-in-the-u-k--DvYMpC6UO6WifiIJwPDJ?siteid=yhoof2&yptr=yahoo",
+          "source": "The Wall Street Journal",
+          "published_at": "2026-12-18T13:03:47+00:00"
+        },
+        {
+          "headline": "Take Two Interactive Software (TTWO) Stock May Be Near Fair Value As BioShock Plans Expand",
+          "summary": "Take-Two Interactive Software has seen its share price fall sharply in recent months, even as its biggest franchises stay in the spotlight. This puts a fresh focus on whether the current valuation lines up with the cash the business is expected to generate. For investors who focus on intrinsic value, the key issue is how that recent share price pullback compares with what a Discounted Cash Flow (DCF) view of Take-Two's future cash streams suggests. Over the past 3 years the stock has gained...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/two-interactive-software-ttwo-stock-090914534.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-17T09:09:14+00:00"
+        },
+        {
+          "headline": "Take-Two Interactive (TTWO) Stock Dips While Market Gains: Key Facts",
+          "summary": "In the latest trading session, Take-Two Interactive (TTWO) closed at $201.56, marking a -2.95% move from the previous day.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/two-interactive-ttwo-stock-dips-214506097.html",
+          "source": "Zacks",
+          "published_at": "2026-12-16T21:45:06+00:00"
+        },
+        {
+          "headline": "BMO\u2019s top 10 internet sector themes to watch in 2027",
+          "summary": "Investing.com -- BMO analyst Brian J. Pitz outlined his top 10 themes for the internet sector in 2027 in a note to clients. The themes span artificial intelligence, autonomous vehicles, gaming, and digital regulation, among other areas.",
+          "url": "https://finance.yahoo.com/technology/articles/bmo-top-10-internet-sector-205724339.html",
+          "source": "Investing.com",
+          "published_at": "2026-12-16T20:57:24+00:00"
+        },
+        {
+          "headline": "TTWO Stock Has a GTA VI Problem Investors Can\u2019t Ignore",
+          "summary": "TTWO stock slid even as GTA VI soared. Here is what worries investors, what the forecast leaves open, and three signals to watch before you act.",
+          "url": "https://www.barchart.com/story/news/9316578/ttwo-stock-has-a-gta-vi-problem-investors-cant-ignore",
+          "source": "Barchart",
+          "published_at": "2026-12-16T19:47:58+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "UPST",
+      "severity": 2.93948478588796,
+      "headline": "UPST gained +2.94%",
+      "details": {
+        "pct_change": 2.93948478588796,
+        "last_close": 17.860000610351562,
+        "prior_close": 17.35,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Upstart",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Upstart CEO calls shares \u2019most undervalued stock I know of\u2019",
+          "summary": "Investing.com -- Upstart Holdings (NASDAQ:UPST) Chief Executive Paul Gu says he can\u2019t find a more undervalued stock than his own. He has committed about $18 million of his money over the past two years to back that view, he said. \u201cKind of a weird thing to say about your own company, but @Upstart is the most undervalued stock I know of,\u201d Gu wrote in an X post.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/upstart-ceo-calls-shares-most-141121057.html",
+          "source": "Investing.com",
+          "published_at": "2026-12-18T14:11:21+00:00"
+        },
+        {
+          "headline": "SoFi Could Be Building a Much More Profitable Business Than Its Stock Price Suggests",
+          "summary": "SoFi just posted a sixth straight earnings beat and a record quarter, yet its stock has lost more than half its value this year. What is the market so afraid of, and could it be missing the bigger story?",
+          "url": "https://247wallst.com/investing/2026/12/18/sofi-could-be-building-a-much-more-profitable-business-than-its-stock-price-suggests/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T13:47:24+00:00"
+        },
+        {
+          "headline": "Strength Seen in Triumph Financial (TFIN): Can Its 5.3% Jump Turn into More Strength?",
+          "summary": "Triumph Financial (TFIN) witnessed a jump in share price last session on above-average trading volume. The latest trend in earnings estimate revisions for the stock doesn't suggest further strength down the road.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/strength-seen-triumph-financial-tfin-164400884.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T16:44:00+00:00"
+        },
+        {
+          "headline": "Upstart (UPST) Is Down 64% Even Though Profit Rose",
+          "summary": "Upstart has had a crowded year of headlines, from renewed funding deals and fresh credit union partnerships to a securities class action accusing the firm of misleading investors about its AI lending model. For Upstart shareholders, the loss from the start of the year was 64.1%, including dividends. If you had been weighing a position back on 1 January, with bullish and bearish research already on record, how should Model 22\u2019s flaws and the bank charter push shape your expectations for this...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/upstart-upst-down-64-even-121051653.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-17T12:10:51+00:00"
+        },
+        {
+          "headline": "SoFi Just Hit a New 52-Week Low, Down 10% in a Week After the Fed\u2019s Hike. Time to Load Up?",
+          "summary": "Key TakeawaysSoFi fell 10% in the past week to a new 52-week low as the Fed\u2019s Dec. 9 rate hike hit fintechs, including Upstart and Robinhood.",
+          "url": "https://www.tikr.com/blog/sofi-just-hit-a-new-52-week-low-down-10-in-a-week-after-the-feds-hike-time-to-load-up?ref=yahoofinance&tlnk=yf-261217-9j77g88p",
+          "source": "TIKR",
+          "published_at": "2026-12-17T11:23:12+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "AMZN",
+      "severity": 2.904997206907355,
+      "headline": "AMZN gained +2.90%",
+      "details": {
+        "pct_change": 2.904997206907355,
+        "last_close": 266.0299987792969,
+        "prior_close": 258.52,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Amazon",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Rivian Is Up 13% This Week but Still Down 37% in 2026 Despite a Record R2 Ramp. Can RIVN Hit Analysts\u2019 $18 Target by 2028?",
+          "summary": "Rivian's cheaper SUV just became its best seller, yet investors still haven't forgiven the stock for its brutal year. Between record output, fresh partner cash, and mounting losses, one question decides whether shares can climb back to old highs.",
+          "url": "https://247wallst.com/investing/2026/12/18/rivian-is-up-13-this-week-but-still-down-37-in-2026-despite-a-record-r2-ramp-can-rivn-hit-analysts-18-target-by-2028/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T18:02:57+00:00"
+        },
+        {
+          "headline": "3G Capital, Co-Founded by Billionaire Jorge Paulo Lemann, Tripled Its Taiwan Semiconductor Stake and Bought Amazon, Nu Holdings and Coupang",
+          "summary": "A tiny 14-stock portfolio just added four big platform names, and only two of them have the numbers to back the bet. Here is what 3G's latest filing really tells retirement savers, and where the risks hide.",
+          "url": "https://247wallst.com/investing/2026/12/18/3g-capital-co-founded-by-billionaire-jorge-paulo-lemann-tripled-its-taiwan-semiconductor-stake-and-bought-amazon-nu-holdings-and-coupang/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T17:37:47+00:00"
+        },
+        {
+          "headline": "3G Capital, Co-Founded by Billionaire Jorge Paulo Lemann, Tripled Its Taiwan Semiconductor Stake and Bought Amazon, Nu Holdings and Coupang",
+          "summary": "A tiny 14-stock portfolio just added four big platform names, and only two of them have the numbers to back the bet. Here is what 3G's latest filing really tells retirement savers, and where the risks hide.",
+          "url": "https://finnhub.io/api/news?id=bcfcfd65b8f01ed35292c235257fc5af1833822a17598a0a6df5ee167ebddf0f",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:37:47+00:00"
+        },
+        {
+          "headline": "The Nasdaq Is in a Correction. 2 Consumer Stocks to Buy and Hold Through the Volatility",
+          "summary": "Amazon and Walmart have strong enough businesses to navigate recent issues.",
+          "url": "https://www.fool.com/investing/2026/12/18/the-nasdaq-is-in-a-correction-2-consumer-stocks-to-buy-and-hold-through-the-volatility/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-18T17:20:02+00:00"
+        },
+        {
+          "headline": "The Nasdaq Is in a Correction. 2 Consumer Stocks to Buy and Hold Through the Volatility",
+          "summary": "Amazon and Walmart have strong enough businesses to navigate recent issues.",
+          "url": "https://finnhub.io/api/news?id=e3eab6d3ebd0e077a0881bbf98008304e811ca6b76fabb0f8ee1cf372ef49cb8",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:20:02+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ULTA",
+      "severity": 2.7901799110037215,
+      "headline": "ULTA gained +2.79%",
+      "details": {
+        "pct_change": 2.7901799110037215,
+        "last_close": 637.7000122070312,
+        "prior_close": 620.3900146484375,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Ulta Beauty",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Ulta Beauty (ULTA) Brings Wellness Push to 1,200 Stores With New Brand Rollouts",
+          "summary": "Ulta Beauty (NasdaqGS:ULTA) expands its wellness offering as Seed Health rolls out across more than 1,200 stores in the U.S. Seed Health introduces its DS-01 Daily Synbiotic probiotics range into Ulta Beauty's retail and online channels as part of the rollout. Laka Cosmetics accelerates its U.S. presence through fresh in-store placements at Ulta locations following strong early sales performance. The Seed Health rollout and Laka Cosmetics expansion only capture one side of how Ulta Beauty is...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/ulta-beauty-ulta-brings-wellness-011807387.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T01:18:07+00:00"
+        },
+        {
+          "headline": "Airbnb vs. Five Below: Which Consumer-Driven Stock Had Higher Revenue the Past Two Years?",
+          "summary": "Airbnb's revenue has been the stronger of the two over this span, while Five Below's has been more uneven.",
+          "url": "https://www.fool.com/coverage/charts/2026/12/17/airbnb-vs-five-below-which-consumer-driven-stock-had-higher-revenue-the-past-two-years/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-17T21:50:02+00:00"
+        },
+        {
+          "headline": "P&G Adds Drmtlgy, Expanding Skincare Portfolio",
+          "summary": "Derm-backed brands now make up a fifth of U.S. skin care, and Olay's parent wants a bigger piece.",
+          "url": "https://www.mediapost.com/publications/article/420177/pg-adds-drmtlgy-expanding-skincare-portfolio.html",
+          "source": "MediaPost",
+          "published_at": "2026-12-17T20:36:39+00:00"
+        },
+        {
+          "headline": "Former Ulta CEO David Kimbell Joins American Eagle Outfitter\u2019s Board",
+          "summary": "The former beauty executive is now the sixth independent voice on the retailer\u2019s seven-person board.",
+          "url": "https://wwd.com/business-news/financial/david-kimbell-ulta-joins-american-eagle-outfitters-board-1239503621/",
+          "source": "WWD",
+          "published_at": "2026-12-17T18:31:50+00:00"
+        },
+        {
+          "headline": "EXCLUSIVE: Prequel to Launch at Ulta Beauty Nationwide",
+          "summary": "The dermatologist-founded skin care brand will enter more than 1,500 doors on Dec. 26.",
+          "url": "https://wwd.com/beauty-industry-news/beauty-features/prequel-skin-care-ulta-beauty-nationwide-launch-1239503111/",
+          "source": "WWD",
+          "published_at": "2026-12-17T17:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "DPZ",
+      "severity": 2.7650967116036957,
+      "headline": "DPZ gained +2.77%",
+      "details": {
+        "pct_change": 2.7650967116036957,
+        "last_close": 371.4649963378906,
+        "prior_close": 361.4700012207031,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Dominos Pizza",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Is Domino's Pizza Stock Underperforming the S&P 500?",
+          "summary": "Domino's Pizza has underperformed the S&P 500 over the past year, but analysts are moderately optimistic about the stock\u2019s prospects.",
+          "url": "https://www.barchart.com/story/news/9345547/is-domino-s-pizza-stock-underperforming-the-s-p-500",
+          "source": "Barchart",
+          "published_at": "2026-12-18T10:38:04+00:00"
+        },
+        {
+          "headline": "Is Domino's Pizza Stock Underperforming the S&P 500?",
+          "summary": "Domino's Pizza has underperformed the S&P 500 over the past year, but analysts are moderately optimistic about the stock\u2019s prospects.",
+          "url": "https://finnhub.io/api/news?id=72bcfbed9b4f43223bcbc56ffd931556e334f24867e47f5f811d87c4945cbe72",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T10:38:04+00:00"
+        },
+        {
+          "headline": "RBC Capital Maintains Sector Perform on Domino's Pizza, Raises Price Target to $350",
+          "summary": "RBC Capital  analyst Logan Reich   maintains Domino&#39;s Pizza (NASDAQ:DPZ) with a Sector Perform and raises the price target from $320 to $350.",
+          "url": "https://finnhub.io/api/news?id=e3ce60666d6d9c3826d4b7964e55a2b19ef8210bacc734b2fc953e0d27a41b5f",
+          "source": "Benzinga",
+          "published_at": "2026-12-18T09:50:44+00:00"
+        },
+        {
+          "headline": "S&P 500 Gap Movers for the Dec. 17 Session",
+          "summary": "S&P 500 gap stocks on Dec. 17: Moderna led gap-up names with a 20.76% gain, while Lennar led gap-down names with a 4.1% decline.",
+          "url": "https://finnhub.io/api/news?id=ac33f00c2350fe5098a8224c4d363e9406f98e9ddee5621a4a5e7228cbdbf5a9",
+          "source": "ChartMill",
+          "published_at": "2026-12-17T15:35:52+00:00"
+        },
+        {
+          "headline": "The Smartest Consumer Stocks to Buy While Tech Stocks Stumble",
+          "summary": "Two restaurant stocks that don't depend on AI financing are quietly growing, and I think both deserve a look while tech catches its breath.",
+          "url": "https://www.fool.com/investing/2026/12/16/the-smartest-consumer-stocks-to-buy-while-tech-stocks-stumble/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-16T21:39:01+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "N2IU.SI",
+      "severity": 2.7522904314424763,
+      "headline": "N2IU.SI gained +2.75%",
+      "details": {
+        "pct_change": 2.7522904314424763,
+        "last_close": 1.12,
+        "prior_close": 1.090000033378601,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Mapletree Pan Asia Commercial",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "GOOG",
+      "severity": 2.708061535918591,
+      "headline": "GOOG gained +2.71%",
+      "details": {
+        "pct_change": 2.708061535918591,
+        "last_close": 278.375,
+        "prior_close": 271.0352,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Alphabet",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Could Anthropic set the pace for consolidating AI revenue?",
+          "summary": "SlateStone Wealth chief market strategist Kenny Polcari and his panel of experts weigh in on how Anthropic (ANT) could be setting the pace for AI model revenues in the broader ecosystem.\n\nToday's Market Hang panel consists of Yahoo Finance's Brooke DiPalma, Futurum Group CEO Daniel Newman, Barron's reporter Jacob Sonenshine, and VistaShares co-founder and CEO Adam Patti.",
+          "url": "https://finance.yahoo.com/video/could-anthropic-set-the-pace-for-consolidating-ai-revenue-181542476.html",
+          "source": "Yahoo Finance Video",
+          "published_at": "2026-12-18T18:15:42+00:00"
+        },
+        {
+          "headline": "MoffettNathanson Flags Growing Risks for Apple Stock in 2027",
+          "summary": "Rising memory costs and changes in Google's search business could put pressure on Apple's profitability.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/moffettnathanson-flags-growing-risks-apple-180752372.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T18:07:52+00:00"
+        },
+        {
+          "headline": "Google reverses major AI policy in $1 billion settlement",
+          "summary": "The record settlement with federal regulators will give parents and schools greater control over the use of AI.",
+          "url": "https://www.thestreet.com/latest-news/google-reverses-major-ai-policy-in-1-billion-settlement",
+          "source": "TheStreet",
+          "published_at": "2026-12-18T17:33:00+00:00"
+        },
+        {
+          "headline": "Why Call Centers Are the New AI Trade",
+          "summary": "It\u2019s worth taking a breather to reconsider just what AI could mean for companies and stocks.",
+          "url": "https://www.barrons.com/articles/call-center-stocks-new-ai-trade-87bfb896?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-18T17:27:00+00:00"
+        },
+        {
+          "headline": "Opinion: Consumers \u201cAre the Winners of AI,\u201d Not Shareholders, per Scott Galloway. So Where Does That Leave Microsoft and Alphabet?",
+          "summary": "Key TakeawaysScott Galloway said on Pivot that consumers will be the winners of AI because no single company can fence off that much shareholder value. Microsoft\u2019s capex took 63% of its cash from operations in fiscal 2026.",
+          "url": "https://www.tikr.com/blog/opinion-consumers-are-the-winners-of-ai-not-shareholders-per-scott-galloway-so-where-does-that-leave-microsoft-and-alphabet?ref=yahoofinance&tlnk=yf-261218-47fqhghx",
+          "source": "TIKR",
+          "published_at": "2026-12-18T17:25:49+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "MRVL",
+      "severity": 2.687818966754706,
+      "headline": "MRVL gained +2.69%",
+      "details": {
+        "pct_change": 2.687818966754706,
+        "last_close": 174.70689392089844,
+        "prior_close": 170.134,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Marvell Technology",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "The Biggest AI Opportunity of 2027 Might Not Be Where You Think",
+          "summary": "While everyone chases GPU makers, one chip company is quietly building the links that make AI clusters work. A record quarter, a risky merger, and a steep selloff recovery raise the question of whether Wall Street is underestimating it.",
+          "url": "https://247wallst.com/investing/2026/12/18/the-biggest-ai-opportunity-of-2027-might-not-be-where-you-think-2/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T18:03:42+00:00"
+        },
+        {
+          "headline": "This Little-Known AI Chip Company Could Be Sitting on a Gold Mine",
+          "summary": "Credo doubled its revenue, beat earnings nine quarters running, and still watched its stock crater from its high. One customer, a beta above 3, and a surprisingly low valuation make this AI connectivity play a puzzle worth solving.",
+          "url": "https://247wallst.com/investing/2026/12/18/this-little-known-ai-chip-company-could-be-sitting-on-a-gold-mine/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T16:17:25+00:00"
+        },
+        {
+          "headline": "What Sent Marvell Stock Higher?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/mrvl/articles/636750/what-sent-marvell-stock-higher/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T15:41:44+00:00"
+        },
+        {
+          "headline": "Is Marvell Stock Stronger Than It Looks?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/mrvl/articles/636723/is-marvell-stock-stronger-than-it-looks/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T15:32:56+00:00"
+        },
+        {
+          "headline": "Micron, Sandisk, Nvidia, Palo Alto, Nike, Carnival, and More Stocks That Explain Today\u2019s Market",
+          "summary": "Micron\u2019s earnings reignite concerns on Wall Street that demand fueled by AI may have peaked.",
+          "url": "https://www.barrons.com/articles/stock-movers-3e361d68?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-18T15:19:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "WHR",
+      "severity": 2.6588570875348534,
+      "headline": "WHR gained +2.66%",
+      "details": {
+        "pct_change": 2.6588570875348534,
+        "last_close": 22.389999389648438,
+        "prior_close": 21.8101,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Whirlpool",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Whirlpool (WHR) Could Be 39% Undervalued As Russell Index Changes Reset The Narrative",
+          "summary": "Whirlpool (WHR) just went through a major reshuffle in the Russell index family, moving out of several large and mid cap benchmarks and into the Russell 2000, its value index, and the Russell 2000 Dynamic Index. Whirlpool\u2019s reshuffle into small cap and value indices comes after a sharp reset in the share price this year, with the stock jumping 9.8% on a one day share price return and 8.8% over seven days, yet still down 70.1% on a year to date share price return and showing a 70.7% decline in...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/whirlpool-whr-could-39-undervalued-091320807.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T09:13:20+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TC.TO",
+      "severity": 2.630494828012108,
+      "headline": "TC.TO gained +2.63%",
+      "details": {
+        "pct_change": 2.630494828012108,
+        "last_close": 24.969999313354492,
+        "prior_close": 24.329999923706055,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "TC Energy",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "CDNS",
+      "severity": 2.5861877831645588,
+      "headline": "CDNS gained +2.59%",
+      "details": {
+        "pct_change": 2.5861877831645588,
+        "last_close": 325.1505126953125,
+        "prior_close": 316.9535,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Cadence Design Systems",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Cadence launches railway systems procurement process for Alto, Canada's future high-speed rail network",
+          "summary": "Cadence today launched a Request for Expression of Interest (RFEOI) for the railway systems that will support the safe, reliable and efficient operation of the Alto project, Canada's future high-speed rail network spanning close to 1,000 kilometres between Qu\u00e9bec City and Toronto.",
+          "url": "https://finnhub.io/api/news?id=da8f10cefe281e137a8042a0a7abaa4f0da184cefb6f85cb2b0ed9fa0307965c",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:48:00+00:00"
+        },
+        {
+          "headline": "Peter Thiel's AI Bet Signals Shift for Software Stocks",
+          "summary": "The next AI battleground could extend well beyond chatbots.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/peter-thiels-ai-bet-signals-132211531.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T13:22:11+00:00"
+        },
+        {
+          "headline": "Peter Thiel's AI Bet Signals Shift for Software Stocks",
+          "summary": "The next AI battleground could extend well beyond chatbots.",
+          "url": "https://finnhub.io/api/news?id=e6b06c239edaa17a2343d94003a5ee94f35e57cac2005d729ef4325dc6105d5b",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T13:22:11+00:00"
+        },
+        {
+          "headline": "\u2018We\u2019re Buying This AI Dip\u2019: Tom Lee Explains Why He\u2019s Not Waiting for a \u2018Needlessly\u2019 Hawkish Fed Despite an Ongoing \u2018Buyer Strike\u2019",
+          "summary": "Fundstrat&#39;s Tom Lee questions the hawkish Fed and says he&#39;s buying the AI dip despite a stock market &#34;buyer strike.&#34;",
+          "url": "https://finnhub.io/api/news?id=d5e8276937057e727743240ad7ef67d1155eab71bb6a327ad4a3a9e6324d3c30",
+          "source": "Benzinga",
+          "published_at": "2026-12-18T04:40:48+00:00"
+        },
+        {
+          "headline": "Cadence Rises 5% as Wells Fargo Names It a Top Chip Stock for 2027",
+          "summary": "Key TakeawaysCadence shares jumped 5% today after Wells Fargo named Cadence and Synopsys among its eight top chip stocks for 2027, in a broad chip rally led by Wolfspeed. Wells Fargo forecasts about 42% chip industry growth next year, which means more design work for Cadence.",
+          "url": "https://www.tikr.com/blog/cadence-rises-5-as-wells-fargo-names-it-a-top-chip-stock-for-2027?ref=yahoofinance&tlnk=yf-261217-8c52hrfh",
+          "source": "TIKR",
+          "published_at": "2026-12-17T19:41:18+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ENB.TO",
+      "severity": 2.4733946162846805,
+      "headline": "ENB.TO gained +2.47%",
+      "details": {
+        "pct_change": 2.4733946162846805,
+        "last_close": 68.36000061035156,
+        "prior_close": 66.70999908447266,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Enbridge",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "The 5 Days of Dividends, Day 5: The Ultimate 2027 Dividend Portfolio",
+          "summary": "With Treasuries paying 4.90% and no risk attached, every dividend stock has to earn its seat. Sixteen holdings faced three tests on coverage, debt and payout history, and each one carries a caveat worth knowing before you buy.",
+          "url": "https://247wallst.com/investing/2026/12/18/the-5-days-of-dividends-day-5-the-ultimate-2027-dividend-portfolio/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T14:49:56+00:00"
+        },
+        {
+          "headline": "Energy Transfer Looks Cheap. Here\u2019s Why I\u2019m Still Staying Away.",
+          "summary": "Energy Transfer is one of the largest midstream businesses in North America, with an attractive yield.",
+          "url": "https://www.fool.com/investing/2026/12/17/energy-transfer-looks-cheap-here-s-why-i-m-still-staying-away/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-18T03:20:02+00:00"
+        },
+        {
+          "headline": "Chevron vs. Enbridge: Which Energy Giant Is Seeing Better Revenue Trends?",
+          "summary": "Chevron's revenue rose year over year in most quarters, while Enbridge's rose in four of seven, a comparison worth weighing before the next report.",
+          "url": "https://www.fool.com/coverage/charts/2026/12/17/chevron-vs-enbridge-which-energy-giant-is-seeing-better-revenue-trends/",
+          "source": "Motley Fool",
+          "published_at": "2026-12-17T17:50:02+00:00"
+        },
+        {
+          "headline": "Tanker Attacks Lift Oil Prices But These 3 Funds Diverge",
+          "summary": "Two funds that sound similar can behave very differently. XOP holds almost 68% in exploration and production companies like EOG Resources and Range Resources, while MLPX has more than 94% in oil and gas storage and transportation operators such as Williams Companies and Enbridge. That difference matters when tanker attacks in the Middle East push crude prices higher by raising perceived supply risk and affecting realized prices for US producers. If you see opportunity in that shift, MLPX, XOP...",
+          "url": "https://finance.yahoo.com/energy/articles/tanker-attacks-lift-oil-prices-131155522.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-17T13:11:55+00:00"
+        },
+        {
+          "headline": "CIBC Raises Price Target on Five Energy Infrastructure Stocks",
+          "summary": "CIBC Capital Markets raised its price targets on five Toronto-listed energy infrastructure stocks.",
+          "url": "https://finance.yahoo.com/energy/articles/cibc-raises-price-target-five-124241111.html",
+          "source": "MT Newswires",
+          "published_at": "2026-12-17T12:42:41+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "DIR-UN.TO",
+      "severity": 2.446720316303736,
+      "headline": "DIR-UN.TO gained +2.45%",
+      "details": {
+        "pct_change": 2.446720316303736,
+        "last_close": 12.979999542236328,
+        "prior_close": 12.670000076293945,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Dream Industrial REIT",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "SU.TO",
+      "severity": 2.4208342087114776,
+      "headline": "SU.TO gained +2.42%",
+      "details": {
+        "pct_change": 2.4208342087114776,
+        "last_close": 94.7699966430664,
+        "prior_close": 92.52999877929688,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Suncor Energy",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Pembina Sets 2027 Guidance as Major Growth Projects Gain Momentum",
+          "summary": "PBA targets C$4.4-C$4.7 billion in 2027 adjusted EBITDA as it advances more than C$20 billion in growth opportunities.",
+          "url": "https://finance.yahoo.com/energy/articles/pembina-sets-2027-guidance-major-155800972.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T15:58:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "EPAM",
+      "severity": 2.412387728060007,
+      "headline": "EPAM gained +2.41%",
+      "details": {
+        "pct_change": 2.412387728060007,
+        "last_close": 152.8300018310547,
+        "prior_close": 149.22999572753906,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "EPAM Systems",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Accenture Soars 6% on Twin Upgrades as Jefferies Says AI Is Getting \u201cHarder for Clients to Ignore\u201d",
+          "summary": "Key TakeawaysAccenture shares jumped 6% after Jefferies and William Blair upgraded the stock. The day before, its second-quarter revenue guide came in below what analysts expected.",
+          "url": "https://www.tikr.com/blog/accenture-soars-6-on-twin-upgrades-as-jefferies-says-ai-is-getting-harder-for-clients-to-ignore?ref=yahoofinance&tlnk=yf-261218-6jcmjqqm",
+          "source": "TIKR",
+          "published_at": "2026-12-18T16:57:10+00:00"
+        },
+        {
+          "headline": "Accelerated Share Repurchases and Massive Buybacks Explained: 10 Stocks to Watch",
+          "summary": "A Buyback Announcement Is Only the Starting Point A $5 billion share-buyback announcement can attract attention without a single share changing hands. A routine authorization gives management permission to repurchase stock, but generally leaves the timing and spending discretionary. Companies can suspend purchases, leave authorizations unused, or spend heavily without meaningfully reducing their share counts [\u2026]",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/accelerated-share-repurchases-massive-buybacks-074653124.html",
+          "source": "Insider Monkey",
+          "published_at": "2026-12-18T07:46:19+00:00"
+        },
+        {
+          "headline": "Accelerated Share Repurchases and Massive Buybacks Explained: 10 Stocks to Watch",
+          "summary": "A Buyback Announcement Is Only the Starting Point A $5 billion share-buyback announcement can attract attention without a single share changing hands. A routine authorization gives management permission to repurchase stock, but generally leaves the timing and spending discretionary. Companies can suspend purchases, leave authorizations unused, or spend heavily without meaningfully reducing their share counts [\u2026]",
+          "url": "https://finnhub.io/api/news?id=b8439c9d5030d8c3119d039f7d01c855f1bb84eecbc879db856ec5c468b498cd",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T07:46:19+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TXG",
+      "severity": 2.4063764330703523,
+      "headline": "TXG gained +2.41%",
+      "details": {
+        "pct_change": 2.4063764330703523,
+        "last_close": 71.91999816894531,
+        "prior_close": 70.23,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "10x Genomics",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "10x Genomics Expands Cancer Research Collaboration With UC San Diego",
+          "summary": "TXG teams up with UC San Diego to uncover cancer biomarkers, expanding research that could support future precision diagnostics.",
+          "url": "https://finance.yahoo.com/healthcare/articles/10x-genomics-expands-cancer-research-153200659.html",
+          "source": "Zacks",
+          "published_at": "2026-12-17T15:32:00+00:00"
+        },
+        {
+          "headline": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys",
+          "summary": "AI stocks fueled a market bounce with Micron earnings and Commerce Secretary Lutnick's testimony ahead. F5 Networks, 10X Genomics led new buys.",
+          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-ai-stocks-micron-earnings-lutnick-testimony-tesla-california/?src=A00220&yptr=yahoo",
+          "source": "Investor's Business Daily",
+          "published_at": "2026-12-17T13:12:28+00:00"
+        },
+        {
+          "headline": "What Next For 10x Genomics Stock After The Jump?",
+          "summary": "Today's big story: Is Google\u2019s $1.2 Trillion Off-Balance-Sheet Bill Alarming.",
+          "url": "https://www.trefis.com/stock/txg/articles/635862/what-next-for-10x-genomics-stock-after-the-jump/2026-12-17",
+          "source": "Trefis",
+          "published_at": "2026-12-17T12:26:10+00:00"
+        },
+        {
+          "headline": "Missed TXG Stock's Run? Was It In Plain Sight?",
+          "summary": "Today's big story: Is Google\u2019s $1.2 Trillion Off-Balance-Sheet Bill Alarming.",
+          "url": "https://www.trefis.com/stock/txg/articles/635805/missed-txg-stock-s-run-was-it-in-plain-sight/2026-12-17",
+          "source": "Trefis",
+          "published_at": "2026-12-17T11:41:13+00:00"
+        },
+        {
+          "headline": "10x Genomics Stock In Focus After UC San Diego Cancer Research Deal",
+          "summary": "10x Genomics announced a multi year research collaboration with UC San Diego\u2019s Moores Cancer Center to use its Flex Apex and Xenium platforms on archived tumor samples in advanced pancreatic, kidney and prostate cancers, aiming to find biomarkers of treatment response and resistance that could inform future diagnostic applications. The Moores Cancer Center agreement is the eighth clinical research collaboration 10x Genomics has disclosed this year, signaling a sustained push to build...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/10x-genomics-stock-focus-uc-231903743.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-16T23:19:03+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "FROG",
+      "severity": 2.355823035297744,
+      "headline": "FROG gained +2.36%",
+      "details": {
+        "pct_change": 2.355823035297744,
+        "last_close": 121.22000122070312,
+        "prior_close": 118.43,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "JFrog",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "AAPL",
+      "severity": 2.3251354525830723,
+      "headline": "AAPL gained +2.33%",
+      "details": {
+        "pct_change": 2.3251354525830723,
+        "last_close": 337.5299987792969,
+        "prior_close": 329.8603,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Apple",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "MoffettNathanson Flags Growing Risks for Apple Stock in 2027",
+          "summary": "Rising memory costs and changes in Google's search business could put pressure on Apple's profitability.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/moffettnathanson-flags-growing-risks-apple-180752372.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T18:07:52+00:00"
+        },
+        {
+          "headline": "Wall Street stocks rally rolls on",
+          "summary": "A global stocks rally rolled on Friday, a day after reassuring news on the AI front sent Wall Street surging following several turbulent sessions.Asia markets largely tracked the Thursday rally on Wall Street, which saw the Nasdaq surge over four percent.",
+          "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stock-markets-head-weekend-024227207.html",
+          "source": "AFP",
+          "published_at": "2026-12-18T17:08:32+00:00"
+        },
+        {
+          "headline": "Alphabet Stock: What Is Behind Thursday's Move?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/googl/articles/636833/alphabet-stock-what-is-behind-thursday-s-move/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T17:03:32+00:00"
+        },
+        {
+          "headline": "Alphabet Stock: What Is Behind Thursday's Move?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://finnhub.io/api/news?id=eeab462303e0d33f8b59f71074caf075f73cb0fdd6cdd88bac17f24ebe03cc67",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:03:32+00:00"
+        },
+        {
+          "headline": "There's a 600% Reason You Should Check Which S&P 500 ETF You're Invested In",
+          "summary": "Disruptive innovation has made stocks a winning asset class over time, and a top-heavy index has helped accelerate long-term wealth creation for investors.",
+          "url": "https://www.kiplinger.com/investing/etfs/rsp-vs-spy-why-these-sp-500-etfs-have-such-different-20-year-returns",
+          "source": "Kiplinger",
+          "published_at": "2026-12-18T15:50:19+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "QQQM",
+      "severity": 2.244685332652039,
+      "headline": "QQQM gained +2.24%",
+      "details": {
+        "pct_change": 2.244685332652039,
+        "last_close": 278.2589111328125,
+        "prior_close": 272.15,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Invesco Nasdaq 100 ETF",
+        "category": "WATCHLIST"
+      },
+      "news": [
+        {
+          "headline": "Investors Are Benefiting From Added Transparency With Exchanges' Entry To 23/5 Trading",
+          "summary": "Value traded increased 26% with 27% on exchange; on Monday, December 7, value traded increased to $9.4bn.",
+          "url": "https://finnhub.io/api/news?id=412eecfe4b5354f4afd96598c517a5f4d5217709c9620f85f48b1b6df2c337a9",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-18T03:15:00+00:00"
+        },
+        {
+          "headline": "2027 Market Outlook: 5 Charts Flash Warning Signs",
+          "summary": "Nasdaq 100 and Nvidia face potential major trend reversals, with 22,140 and 124.50, respectively, acting as key downside triggers.",
+          "url": "https://finnhub.io/api/news?id=8132bcbfc370d1c418374d7a37ca2d1311d30cd5fb2864261528241e49a7e3f7",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-18T02:25:00+00:00"
+        },
+        {
+          "headline": "CoreWeave Joined QQQ At $118 In June. The Fund Must Sell It Around $47 On Friday",
+          "summary": "Today's big story: Is Google\u2019s $1.2 Trillion Off-Balance-Sheet Bill Alarming.",
+          "url": "https://www.trefis.com/stock/qqq/articles/635630/coreweave-joined-qqq-at-118-in-june-friday-the-fund-must-sell-near-47/2026-12-17",
+          "source": "Trefis",
+          "published_at": "2026-12-17T15:18:49+00:00"
+        },
+        {
+          "headline": "CoreWeave Joined QQQ At $118 In June. The Fund Must Sell It Around $47 On Friday",
+          "summary": "Today's big story: Is Google\u2019s $1.2 Trillion Off-Balance-Sheet Bill Alarming.",
+          "url": "https://finnhub.io/api/news?id=3260b1f15326d785dcf1ec3ea24db33b1847304b050aa4e137a1bb93d430dff0",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T15:18:49+00:00"
+        },
+        {
+          "headline": "Was Last Week's Flirt With A Market Correction Just A Pause En Route To Bear Market?",
+          "summary": "",
+          "url": "https://finnhub.io/api/news?id=bafbc1d2bc501f754ecb731e54f6ecd0a747d4eab81bbd8c8d705776afb0cc47",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-17T03:23:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BL",
+      "severity": 2.2444867688108525,
+      "headline": "BL gained +2.24%",
+      "details": {
+        "pct_change": 2.2444867688108525,
+        "last_close": 25.510000228881836,
+        "prior_close": 24.950000762939453,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "BlackLine",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Caught Out By BlackLine (BL)'s 57% Fall? Here's What The Bears Saw",
+          "summary": "If you only skimmed the recent headlines, BlackLine\u2019s story looked upbeat, with rising revenue, higher net income, and a wider net margin by Q3 2026. For BlackLine shareholders, the loss over the past year was 56.8%, including dividends. That gap between a stronger income statement and a sharply weaker share price is hard to ignore. If you were weighing a fresh position back in December 2025, what warning signs or blind spots actually showed up on record? A Narrative on Simply Wall St is one...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/caught-blackline-bl-57-fall-071336607.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T07:13:36+00:00"
+        },
+        {
+          "headline": "Caught Out By BlackLine (BL)'s 57% Fall? Here's What The Bears Saw",
+          "summary": "If you only skimmed the recent headlines, BlackLine\u2019s story looked upbeat, with rising revenue, higher net income, and a wider net margin by Q3 2026. For BlackLine shareholders, the loss over the past year was 56.8%, including dividends. That gap between a stronger income statement and a sharply weaker share price is hard to ignore. If you were weighing a fresh position back in December 2025, what warning signs or blind spots actually showed up on record? A Narrative on Simply Wall St is one...",
+          "url": "https://finnhub.io/api/news?id=27f1949b505f806e25e6fc1c867006ae6b451f064c1751fceb630ec757b345c6",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T07:13:36+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ATD.TO",
+      "severity": 2.23266928313365,
+      "headline": "ATD.TO gained +2.23%",
+      "details": {
+        "pct_change": 2.23266928313365,
+        "last_close": 87.0,
+        "prior_close": 85.0999984741211,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Alimentation Couche-Tard",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "3 Big Numbers: Couche-Tard\u2019s year of growth",
+          "summary": "The Canadian company took some big swings on the M&A front while continuing to expand through store development and new builds.",
+          "url": "https://www.cstoredive.com/news/3-big-numbers-couche-tards-year-of-growth/886207/",
+          "source": "C-Store Dive",
+          "published_at": "2026-12-18T13:46:18+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "ORCL",
+      "severity": 2.2013641461577405,
+      "headline": "ORCL gained +2.20%",
+      "details": {
+        "pct_change": 2.2013641461577405,
+        "last_close": 119.77999877929688,
+        "prior_close": 117.2,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Oracle",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Anthropic Climbs 4% to a Record High as Index Funds Get Ready to Buy Ahead of Its Nasdaq-100 Debut. It\u2019s Up 48% in a Month",
+          "summary": "Index funds must buy Anthropic on December 21, and traders are already front-running them. But lockup expirations, a skeptical Barron's, and a wave of leveraged short bets could turn the passive-demand story on its head.",
+          "url": "https://247wallst.com/investing/2026/12/18/anthropic-climbs-4-to-a-record-high-as-index-funds-get-ready-to-buy-ahead-of-its-nasdaq-100-debut-its-up-48-in-a-month/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T18:03:04+00:00"
+        },
+        {
+          "headline": "Musk Says Grok 4.8 Is \u201cNot Yet a Leading Model.\u201d SpaceX\u2019s AI Story Now Rides on Grok 3.6T",
+          "summary": "Key TakeawaysElon Musk said Grok 4. 8, due next week, is not yet a leading model, and that the larger Grok 3.",
+          "url": "https://www.tikr.com/blog/musk-says-grok-4-8-is-not-yet-a-leading-model-spacexs-ai-story-now-rides-on-grok-3-6t?ref=yahoofinance&tlnk=yf-261218-6xpjgw56",
+          "source": "TIKR",
+          "published_at": "2026-12-18T17:54:31+00:00"
+        },
+        {
+          "headline": "Wells Fargo Names CrowdStrike Its Top Software Pick With a $280 Price Target",
+          "summary": "Wells Fargo Says AI Budgets Could Grow More Than 10% in 2027. These Companies Stand to Benefit",
+          "url": "https://finance.yahoo.com/technology/ai/articles/wells-fargo-names-crowdstrike-top-174820546.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T17:48:20+00:00"
+        },
+        {
+          "headline": "Wells Fargo Names CrowdStrike Its Top Software Pick With a $280 Price Target",
+          "summary": "Wells Fargo Says AI Budgets Could Grow More Than 10% in 2027. These Companies Stand to Benefit",
+          "url": "https://finnhub.io/api/news?id=ffdb190a032cc4708c61b05c006e0834458acdb4859dc56e7750ff3045eeb88a",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:48:20+00:00"
+        },
+        {
+          "headline": "Opinion: Consumers \u201cAre the Winners of AI,\u201d Not Shareholders, per Scott Galloway. So Where Does That Leave Microsoft and Alphabet?",
+          "summary": "Key TakeawaysScott Galloway said on Pivot that consumers will be the winners of AI because no single company can fence off that much shareholder value. Microsoft\u2019s capex took 63% of its cash from operations in fiscal 2026.",
+          "url": "https://www.tikr.com/blog/opinion-consumers-are-the-winners-of-ai-not-shareholders-per-scott-galloway-so-where-does-that-leave-microsoft-and-alphabet?ref=yahoofinance&tlnk=yf-261218-47fqhghx",
+          "source": "TIKR",
+          "published_at": "2026-12-18T17:25:49+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "DIBS",
+      "severity": 2.184240282461494,
+      "headline": "DIBS gained +2.18%",
+      "details": {
+        "pct_change": 2.184240282461494,
+        "last_close": 5.380000114440918,
+        "prior_close": 5.264999866485596,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "1stDibs",
+        "category": "HOLDING"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "BBY",
+      "severity": 2.1783261520621937,
+      "headline": "BBY gained +2.18%",
+      "details": {
+        "pct_change": 2.1783261520621937,
+        "last_close": 95.69000244140625,
+        "prior_close": 93.65,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Best Buy",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Best Buy Stock: Is BBY Outperforming the Consumer Cyclical Sector?",
+          "summary": "Over the past year, Best Buy has outperformed the consumer cyclical sector, yet analysts remain neutral about the stock.",
+          "url": "https://www.barchart.com/story/news/9345219/best-buy-stock-is-bby-outperforming-the-consumer-cyclical-sector",
+          "source": "Barchart",
+          "published_at": "2026-12-18T10:05:09+00:00"
+        },
+        {
+          "headline": "Best Buy Stock: Is BBY Outperforming the Consumer Cyclical Sector?",
+          "summary": "Over the past year, Best Buy has outperformed the consumer cyclical sector, yet analysts remain neutral about the stock.",
+          "url": "https://finnhub.io/api/news?id=c645582d62905dface81056311f0a2425d11d39eb70aa3a80390ee80f7a945e4",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T10:05:09+00:00"
+        },
+        {
+          "headline": "AlbaneseCormier Expands Texas Footprint with Acquisition of The Fountains at Farah, a 595,061 Square Foot Power-Lifestyle Center in El Paso",
+          "summary": "AlbaneseCormier (\"AC\"), one of the nation's largest privately held owners and operators of open-air shopping centers, announced today that it has closed the acquisition of The Fountains at Farah (\"Fountains at Farah\" or \"The Property\"), a 595,061 square foot power-lifestyle center located in El Paso, Texas. The acquisition marks AC's first in El Paso and further expands the Company's presence in its home state of Texas.",
+          "url": "https://finnhub.io/api/news?id=8ebfcd788b7146d14aa22893e016a44160cb79eb3eec04521987101b5afefca1",
+          "source": "Yahoo",
+          "published_at": "2026-12-17T03:49:00+00:00"
+        },
+        {
+          "headline": "Public Storage Announces Hiring of Karl Sanft as Chief Operating Officer",
+          "summary": "FRISCO, Texas, December 16, 2026--Public Storage (NYSE:PSA; the \"Company\") announced today that Karl Sanft will join the Company as Chief Operating Officer, effective on January 4, 2027.",
+          "url": "https://finnhub.io/api/news?id=7941b833d40a2b8d6238aadbd8ee4e881a1aa4e003af5dcc2350e5cbb9160a8c",
+          "source": "Yahoo",
+          "published_at": "2026-12-16T21:05:00+00:00"
+        },
+        {
+          "headline": "\u201cElectronics Discounts\u201d Are Shrinking Because of AI Memory, per Bloomberg Economics\u2019 Anna Wong. Micron\u2019s Pricing Now Shows Up in Inflation",
+          "summary": "Key TakeawaysBloomberg Economics\u2019 Anna Wong said this year\u2019s Black Friday and Cyber Monday discounts on video and audio products were smaller than in the past two years, and tied that to AI-driven memory chip prices. Micron and Sandisk hold the pricing power, with quarterly gross margins above 85%, though Sandisk faces a fast-growing Chinese flash rival in YMTC.",
+          "url": "https://www.tikr.com/blog/electronics-discounts-are-shrinking-because-of-ai-memory-per-bloomberg-economics-anna-wong-microns-pricing-now-shows-up-in-inflation?ref=yahoofinance&tlnk=yf-261216-xvjwpx2g",
+          "source": "TIKR",
+          "published_at": "2026-12-16T19:16:16+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "IFC.TO",
+      "severity": 2.15150348837095,
+      "headline": "IFC.TO gained +2.15%",
+      "details": {
+        "pct_change": 2.15150348837095,
+        "last_close": 285.3500061035156,
+        "prior_close": 279.3399963378906,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Intact Financial",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Intact Financial (TSX:IFC) Stock Could Be Undervalued After Its 90% Run",
+          "summary": "Intact Financial has delivered a strong long term share price run, yet the recent pullback and weather related earnings hit raise a sharper question about whether today\u2019s valuation is properly supported by the returns it earns on its capital. With the stock close to its recent levels and recent news focused on storm related claims and pricing, the spotlight turns to how efficiently the insurer can keep turning invested capital into durable profits. Over the past 5 years the share price has...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/intact-financial-tsx-ifc-stock-032245280.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T03:22:45+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "NTR.TO",
+      "severity": 2.1436226522849178,
+      "headline": "NTR.TO gained +2.14%",
+      "details": {
+        "pct_change": 2.1436226522849178,
+        "last_close": 95.30000305175781,
+        "prior_close": 93.30000305175781,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Nutrien",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "QTUM",
+      "severity": 2.13569075289678,
+      "headline": "QTUM gained +2.14%",
+      "details": {
+        "pct_change": 2.13569075289678,
+        "last_close": 133.47500610351562,
+        "prior_close": 130.684,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Defiance Quantum ETF",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Tech's Historic Round Trip",
+          "summary": "As recently as 10/6, the S&P 500 Technology sector was up 31.9% YTD. Fast forward just over two months, and it's hard to believe that as of Tuesday's close, the sector had given it all back",
+          "url": "https://finnhub.io/api/news?id=5f7875b8e9f20fbdaa380adae40e4913707f9cc64208686a7a39b849ba45a654",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-17T21:20:00+00:00"
+        },
+        {
+          "headline": "Equity Market Outlook Q1 2027",
+          "summary": "AI is moving fast, and that means the investment opportunities within the theme are constantly evolving as well.",
+          "url": "https://finnhub.io/api/news?id=a5a06ef8e5c2418f11b4a2eb7ec58d91f7ae9f676ad3032dac3e7c7f4990d8ad",
+          "source": "SeekingAlpha",
+          "published_at": "2026-12-17T11:00:00+00:00"
+        },
+        {
+          "headline": "\u2018Next Major Investment Horizon\u2019: Kevin O\u2019Leary Sees Big Opportunity in Quantum Computing Even as Stocks Tumble",
+          "summary": "Kevin O&#39;Leary said Wednesday quantum computing is the next big investment theme, even as many quantum stocks have slumped this year.",
+          "url": "https://finnhub.io/api/news?id=48dd2e616d52da31b50862492608c2d65f8d19be0edf948f310a1f7741277f9a",
+          "source": "Benzinga",
+          "published_at": "2026-12-17T04:48:28+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "GEI.TO",
+      "severity": 2.1314424118463857,
+      "headline": "GEI.TO gained +2.13%",
+      "details": {
+        "pct_change": 2.1314424118463857,
+        "last_close": 34.5,
+        "prior_close": 33.779998779296875,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Gibson Energy",
+        "category": "WATCHLIST"
+      },
+      "news": []
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "META",
+      "severity": 2.112505176338557,
+      "headline": "META gained +2.11%",
+      "details": {
+        "pct_change": 2.112505176338557,
+        "last_close": 713.9400024414062,
+        "prior_close": 699.17,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Meta Platforms",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Robinhood Wants AI Chatbots to Pick Up the Slack From Crypto",
+          "summary": "The online brokerage is bringing AI-powered trading to popular chatbots as cryptocurrency trading volumes decline.",
+          "url": "https://www.barrons.com/articles/robinhood-stock-ai-chatbot-trading-crypto-935760c4?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-18T17:35:00+00:00"
+        },
+        {
+          "headline": "Opinion: Consumers \u201cAre the Winners of AI,\u201d Not Shareholders, per Scott Galloway. So Where Does That Leave Microsoft and Alphabet?",
+          "summary": "Key TakeawaysScott Galloway said on Pivot that consumers will be the winners of AI because no single company can fence off that much shareholder value. Microsoft\u2019s capex took 63% of its cash from operations in fiscal 2026.",
+          "url": "https://www.tikr.com/blog/opinion-consumers-are-the-winners-of-ai-not-shareholders-per-scott-galloway-so-where-does-that-leave-microsoft-and-alphabet?ref=yahoofinance&tlnk=yf-261218-47fqhghx",
+          "source": "TIKR",
+          "published_at": "2026-12-18T17:25:49+00:00"
+        },
+        {
+          "headline": "Meta Stocks Rise as RBC Names It a Best Idea for 2027",
+          "summary": "RBC pointed to Muse adoption running ahead of monetization and improving compute efficiency, even as Meta's capex bill keeps climbing.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/meta-stocks-rise-rbc-names-165047080.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T16:50:47+00:00"
+        },
+        {
+          "headline": "Elon Musk Says \u201cNot True\u201d on SpaceX AI Chip Deal With Broadcom. Wall Street Has Good Reason to Think Otherwise.",
+          "summary": "Musk shot down the report in two words, but analysts had already pointed to a mystery customer inside Broadcom's books. Follow the clues, and the financing pressure behind SpaceX's AI ambitions, to see why the denial may not settle anything.",
+          "url": "https://247wallst.com/investing/2026/12/18/elon-musk-says-not-true-on-spacex-ai-chip-deal-with-broadcom-wall-street-has-good-reason-to-think-otherwise/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T16:37:31+00:00"
+        },
+        {
+          "headline": "Most Of Ciena's Order Book Isn't Locked In",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/cien/articles/636780/ciena-s-big-buyers-now-borrow-to-pay-for-its-gear/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T16:28:55+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "DIS",
+      "severity": 2.0886022833329165,
+      "headline": "DIS gained +2.09%",
+      "details": {
+        "pct_change": 2.0886022833329165,
+        "last_close": 129.0399932861328,
+        "prior_close": 126.4,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Walt Disney",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Disney Shares Slide As Avengers: Doomsday Gets Marvel's Worst Reviews. But It's On Track To Break A Box Office Record.",
+          "summary": "The film has a 42% critics' rating despite an 84% audience score and record domestic preview earnings ahead of its wide release.",
+          "url": "https://www.ibtimes.com/disney-shares-avengers-doomsday-lowest-mcu-score-3811059",
+          "source": "International Business Times",
+          "published_at": "2026-12-18T17:02:52+00:00"
+        },
+        {
+          "headline": "Disney Shares Slide As Avengers: Doomsday Gets Marvel's Worst Reviews. But It's On Track To Break A Box Office Record.",
+          "summary": "The film has a 42% critics' rating despite an 84% audience score and record domestic preview earnings ahead of its wide release.",
+          "url": "https://finnhub.io/api/news?id=83122a982894ef6c53bd978fe13e5c953bc7c448e2f0663a4ca962b7b86d4235",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T17:02:52+00:00"
+        },
+        {
+          "headline": "Disney Stock: What Happens Before Summer?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/dis/articles/636773/disney-stock-what-happens-before-summer/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T16:22:30+00:00"
+        },
+        {
+          "headline": "Disney Stock: What Happens Before Summer?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://finnhub.io/api/news?id=35ce8725d6df07e9d42a15b6d3919f4e16c517f64fd7cb8436047bdaac6d3a94",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T16:22:30+00:00"
+        },
+        {
+          "headline": "Disney China and Shanghai Disney Resort Announce Multi-Year Strategic Alliances with Ant Group",
+          "summary": "SHANGHAI, December 18, 2026--The Walt Disney Company (China) Limited and Shanghai Disney Resort today announced new multi-year strategic alliances with Ant Group, bringing together Disney's beloved stories and characters with Ant Group's digital innovation and extensive consumer reach to create exciting new experiences for Disney fans and Ant Group users. Through the collaboration, consumers will discover new ways to connect with Disney's iconic stories and characters across Alipay's digital eco",
+          "url": "https://finnhub.io/api/news?id=3188f9eb7dff91b99ada196cf3306f54bf13b05c61e0318a7e1d3b072409098d",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T15:55:00+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "SBUX",
+      "severity": 2.026950993746518,
+      "headline": "SBUX gained +2.03%",
+      "details": {
+        "pct_change": 2.026950993746518,
+        "last_close": 105.1449966430664,
+        "prior_close": 103.0561,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Starbucks",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Is Starbucks Stock Overvalued?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/sbux/articles/636358/is-starbucks-stock-overvalued/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T15:37:16+00:00"
+        },
+        {
+          "headline": "Is Starbucks Stock Overvalued?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://finnhub.io/api/news?id=7a1b7abfd09027867cb1154ed3e4e9bc5721fac3e2b7b515f4a9590691d77057",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T15:37:16+00:00"
+        },
+        {
+          "headline": "Will Store Overhaul Change Starbucks (SBUX) Narrative",
+          "summary": "Starbucks is shifting its Back to Starbucks program from a turnaround focus to a growth agenda, closing about 250 weaker North American caf\u00e9s while committing over US$1b to remodel thousands of locations and trialling smaller store formats aimed at faster, higher margin cold beverage sales. Management now highlights store uplift projects, margin recovery and a potential 5,000 additional North American units as proof points that operational fixes and capital spending are reshaping Starbucks'...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/store-overhaul-change-starbucks-sbux-111119834.html",
+          "source": "Simply Wall St.",
+          "published_at": "2026-12-18T11:11:19+00:00"
+        },
+        {
+          "headline": "Will Store Overhaul Change Starbucks (SBUX) Narrative",
+          "summary": "Starbucks is shifting its Back to Starbucks program from a turnaround focus to a growth agenda, closing about 250 weaker North American caf\u00e9s while committing over US$1b to remodel thousands of locations and trialling smaller store formats aimed at faster, higher margin cold beverage sales. Management now highlights store uplift projects, margin recovery and a potential 5,000 additional North American units as proof points that operational fixes and capital spending are reshaping Starbucks'...",
+          "url": "https://finnhub.io/api/news?id=44251c3134e5fa99a59b4541bb9a936f4003ea2e02b3c25b9361118c9e5dcf92",
+          "source": "Yahoo",
+          "published_at": "2026-12-18T11:11:19+00:00"
+        },
+        {
+          "headline": "AT&T or Starbucks: The One Dividend Stock I\u2019d Hold for the Next 20 Years",
+          "summary": "Key TakeawaysAT&T yields 4. 9% on a dividend it plans to keep at $1.",
+          "url": "https://www.tikr.com/blog/att-or-starbucks-the-one-dividend-stock-id-hold-for-the-next-20-years?ref=yahoofinancedividend&tlnk=yf-261218-gwc8m3c6",
+          "source": "TIKR",
+          "published_at": "2026-12-18T11:07:01+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "LRCX",
+      "severity": 2.024111078440046,
+      "headline": "LRCX gained +2.02%",
+      "details": {
+        "pct_change": 2.024111078440046,
+        "last_close": 196.3249969482422,
+        "prior_close": 192.43,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Lam Research",
+        "category": "HOLDING"
+      },
+      "news": [
+        {
+          "headline": "Lam Research Stocks Fall 2.42% as Micron Trims Its First-Half Capex Plan",
+          "summary": "Micron now sees first-half spending near $24 billion, below its earlier plan, a warning shot for the memory-heavy equipment maker.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/lam-research-stocks-fall-2-180658709.html",
+          "source": "GuruFocus.com",
+          "published_at": "2026-12-18T18:06:58+00:00"
+        },
+        {
+          "headline": "Why Is Lam Research Stock Going Up?",
+          "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+          "url": "https://www.trefis.com/stock/lrcx/articles/636849/why-is-lam-research-stock-going-up/2026-12-18",
+          "source": "Trefis",
+          "published_at": "2026-12-18T16:35:17+00:00"
+        },
+        {
+          "headline": "Most of the Market Is Climbing. Chip Stocks Aren't.",
+          "summary": "The major indexes are on track for a third straight day of gains, and most stocks are taking part in the rise.",
+          "url": "https://www.barrons.com/livecoverage/stock-market-news-today-121826/card/most-of-the-market-is-climbing-chip-stocks-aren-t--K6zXBDtU6Qj3Iy65A5Rg?siteid=yhoof2&yptr=yahoo",
+          "source": "Barrons.com",
+          "published_at": "2026-12-18T15:37:52+00:00"
+        },
+        {
+          "headline": "Lam Research Is Still Nearly 58% Off Its Peak After China Curbs\u20141 Hedge Fund Split Explains Why I Can\u2019t Stop Buying at $200",
+          "summary": "Wall Street treats Lam Research like a China casualty while the company posts record margins and a bigger dividend. When two hedge funds walked out and one doubled down, which signal deserves your attention?",
+          "url": "https://247wallst.com/investing/2026/12/18/lam-research-is-still-nearly-58-off-its-peak-after-china-curbs-1-hedge-fund-split-explains-why-i-cant-stop-buying-at-200/",
+          "source": "24/7 Wall St.",
+          "published_at": "2026-12-18T13:47:46+00:00"
+        },
+        {
+          "headline": "Forget Micron: Lam Research Has More Riding on Its $25 Billion New York HBM Site",
+          "summary": "Key TakeawaysMicron is committing $25 billion to an HBM packaging site in New York, and Lam Research rose 8% on Dec. 17.",
+          "url": "https://www.tikr.com/blog/forget-micron-lam-research-has-more-riding-on-its-25-billion-new-york-hbm-site?ref=yahoofinance&tlnk=yf-261218-2cq347pv",
+          "source": "TIKR",
+          "published_at": "2026-12-18T13:36:29+00:00"
+        }
+      ]
+    },
+    {
+      "signal_name": "significant_gain",
+      "symbol": "TRUP",
+      "severity": 2.0196606430000004,
+      "headline": "TRUP gained +2.02%",
+      "details": {
+        "pct_change": 2.0196606430000004,
+        "last_close": 38.38999938964844,
+        "prior_close": 37.630001068115234,
+        "threshold": 2.0,
+        "cap_tier": null,
+        "description": "Trupanion",
+        "category": "HOLDING"
+      },
+      "news": []
+    }
+  ]
+}

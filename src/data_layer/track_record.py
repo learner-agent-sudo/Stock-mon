@@ -57,6 +57,7 @@ MISS_RETRY_DAYS = 28         # an empty answer is retried after 28 days x misses
 EMPTY_STOP = 12              # this many empty answers in a row: Yahoo is refusing us
 KEEP_YEARS = 11              # cached results older than this are dropped
 MIN_N = 8                    # fewer graded decisions than this: "too few to tell"
+MIN_FILINGS = 3              # ... or all of them from fewer filings than this
 SELLS = ("EXIT", "CUT")
 GROUPS = ("sell", "loss", "buy")
 _SYMBOL = re.compile(r"^[A-Z]{1,5}([/.\-][A-Z]{1,2})?$")
@@ -371,15 +372,31 @@ def excess(x) -> float | None:
     return (1 + r) / (1 + b) - 1
 
 
-def verdict(n: int, hits: int, ps: list[float]) -> tuple[str, float | None]:
+def verdict(n: int, hits: int, ps: list[float], hs: list[bool] | None = None,
+            keys: list | None = None) -> tuple[str, float | None]:
     """How a hit count compares with what the base rates predict, where
     ps[i] is the chance decision i would have been a hit anyway:
     'few' (n < MIN_N), 'strong' (z >= 2), 'some' (z >= 1), 'opposite'
-    (z <= -2) or 'none' (no clear edge). z treats decisions as independent,
-    which they aren't quite (same quarters, same stocks), so it flatters."""
+    (z <= -2) or 'none' (no clear edge).
+
+    Given each decision's outcome (hs) and filing (keys), decisions filed
+    together count as one bundle of evidence: they share a market and often
+    a sector, so they tend to come out right or wrong together. The noise
+    is then the larger of the independent (binomial) one and a cluster-
+    robust one over filings, and fewer than MIN_FILINGS filings is 'few'."""
     var = sum(p * (1 - p) for p in ps)
     if n < MIN_N or var <= 0:
         return "few", None
+    if hs is not None and keys is not None:
+        if len(set(keys)) < MIN_FILINGS:
+            return "few", None
+        resid = [(1.0 if h else 0.0) - p for h, p in zip(hs, ps)]
+        mean = sum(resid) / n
+        sums: dict = {}
+        for k, r in zip(keys, resid):
+            sums[k] = sums.get(k, 0.0) + r - mean
+        c = len(sums)
+        var = max(var, c / (c - 1) * sum(s * s for s in sums.values()))
     z = (hits - sum(ps)) / math.sqrt(var)
     v = "strong" if z >= 2 else "some" if z >= 1 else "opposite" if z <= -2 else "none"
     return v, round(z, 2)
@@ -424,7 +441,7 @@ def summarize(events: list[dict]) -> tuple[list, dict, dict]:
     def stat(evs: list[dict], group: str) -> list:
         out = []
         for j in range(len(HORIZONS)):
-            xs, ps = [], []
+            xs, ps, keys = [], [], []
             for ev in evs:
                 v = ev["ex"][j] if ev.get("ex") else None
                 p_lag = by_q[j].get(ev["rd"]) if v is not None else None
@@ -432,8 +449,10 @@ def summarize(events: list[dict]) -> tuple[list, dict, dict]:
                     continue
                 xs.append(v)
                 ps.append(1 - p_lag if group == "buy" else p_lag)
-            hits = sum(1 for v in xs if (v > 0 if group == "buy" else v < 0))
-            verd, z = verdict(len(xs), hits, ps)
+                keys.append(ev["f"])
+            hs = [(v > 0 if group == "buy" else v < 0) for v in xs]
+            hits = sum(hs)
+            verd, z = verdict(len(xs), hits, ps, hs, keys)
             out.append([len(xs), hits, _sig(median(xs)) if xs else None,
                         round(sum(ps), 1), z, verd])
         return out

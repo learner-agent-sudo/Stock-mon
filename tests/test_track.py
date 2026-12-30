@@ -194,7 +194,7 @@ def test_verdicts_and_summary():
     assert tr.verdict(20, 5, [0.5] * 20)[0] == "opposite"      # z -2.24
     evs = []
     for k in range(10):
-        evs.append({"i": "P", "k": "EXIT", "s": f"S{k}", "f": "2025-01-01", "rd": D[3],
+        evs.append({"i": "P", "k": "EXIT", "s": f"S{k}", "f": f"2025-01-{k + 1:02d}", "rd": D[3],
                     "ex": [-0.1 if k < 9 else 0.1, None, None]})
         evs.append({"i": "Q", "k": "NEW", "s": f"T{k}", "f": "2025-01-01", "rd": D[3],
                     "ex": [0.2 if k < 3 else -0.2, None, None]})
@@ -205,9 +205,25 @@ def test_verdicts_and_summary():
     n, hits, med, exp, z, v = per["P"]["sell"][0]
     # 90% of P's sales lagged SPY, but so did 80% of everything: z 0.79, no clear edge.
     assert (n, hits, med, exp) == (10, 9, -0.1, 8.0) and v == "none" and z == 0.79
+    # Q's ten buys all came in one filing: counted, but too few filings to judge.
     assert per["Q"]["buy"][0][:2] == [10, 3] and per["Q"]["buy"][0][3] == 2.0   # 20% of stocks beat SPY
+    assert per["Q"]["buy"][0][4:] == [None, "few"]
     assert per["Q"]["loss"][0][:2] == [1, 1] and per["Q"]["loss"][0][5] == "few"
     assert pooled["sell"][0][:2] == [11, 10]
+
+
+def test_verdict_counts_a_filing_as_one_bundle():
+    # 20 decisions in 4 filings of 5 that each came out all right or all wrong:
+    # 15 of 20 against 10 expected looks strong (z 2.24) if they were
+    # independent, but it's 3 good filings and 1 bad one.
+    ps, hs, keys = [0.5] * 20, [k < 15 for k in range(20)], [k // 5 for k in range(20)]
+    assert tr.verdict(20, 15, ps)[0] == "strong"
+    assert tr.verdict(20, 15, ps, hs, keys) == ("some", 1.0)
+    # Outcomes mixed within each filing: no penalty, same as independent.
+    mixed = [k % 4 != 3 for k in range(20)]                     # 15 hits, spread evenly
+    assert tr.verdict(20, 15, ps, mixed, keys) == tr.verdict(20, 15, ps)
+    # Everything from two filings: too few to judge, however many decisions.
+    assert tr.verdict(20, 18, ps, [k < 18 for k in range(20)], [k % 2 for k in range(20)]) == ("few", None)
 
 
 def test_base_rate_is_matched_by_quarter():
@@ -218,7 +234,7 @@ def test_base_rate_is_matched_by_quarter():
     for k in range(40):
         q1 = k < 20
         lagged = (k < 18) if q1 else (k < 24)
-        evs.append({"i": "P" if q1 else "Q", "k": "EXIT", "s": f"S{k}", "f": D[1] if q1 else D[2],
+        evs.append({"i": "P" if q1 else "Q", "k": "EXIT", "s": f"S{k}", "f": f"2025-0{5 if q1 else 8}-1{k % 4}",
                     "rd": D[0] if q1 else D[1], "ex": [-0.1 if lagged else 0.1, None, None]})
     base, per, _ = tr.summarize(evs)
     assert base[0] == [0.55, 40]
@@ -339,6 +355,7 @@ if __name__ == "__main__":
     test_decisions_from_history()
     test_measure_returns_in_spy_days()
     test_verdicts_and_summary()
+    test_verdict_counts_a_filing_as_one_bundle()
     test_base_rate_is_matched_by_quarter()
     test_build_track_cache_backoff_and_budget()
     test_build_track_when_yahoo_refuses()

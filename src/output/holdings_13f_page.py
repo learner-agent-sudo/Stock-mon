@@ -2243,7 +2243,8 @@ function trkRow(i, s, h, foc){
       t.appendChild(el('div', 'tr', 'Expected anyway: ≈' + s[3] + ' (' + p0(s[3] / s[0]) + ') — how often stocks filed in the same quarters did'));
       t.appendChild(el('div', 'tr', 'Median stock: ' + rpct(s[2]) + ' vs the S&P 500'));
       if (s[4] != null) t.appendChild(el('div', 'tr', 'z-score ' + s[4].toFixed(1) + ' (2+ = clear edge, 1+ = some, −2 or less = opposite)'));
-      else t.appendChild(el('div', 'tr', 'Fewer than ' + (TRK.mn || 8) + ' results — too few to judge'));
+      else t.appendChild(el('div', 'tr', s[0] < (TRK.mn || 8) ? 'Fewer than ' + (TRK.mn || 8) + ' results — too few to judge' :
+                                         'All from one or two filings — too few to judge'));
     } else t.appendChild(el('div', 'tr', 'None has reached ' + HZ_LONG[h] + ' with a price yet.'));
     if (!pool) t.appendChild(el('div', 'tr', i === foc ? 'Click to show everyone again' : 'Click to see each of their decisions'));
   });
@@ -2402,7 +2403,8 @@ function renderTrack(){
   // Investors with too few results get one line of names, still clickable.
   if (thin.length) {
     var tl = el('div', 'trk-thin');
-    tl.appendChild(document.createTextNode('Too few ' + G.past + ' with a ' + HZ_ADJ[h] + ' result to judge (under ' + (TRK.mn || 8) + '): '));
+    tl.appendChild(document.createTextNode('Too few ' + G.past + ' with a ' + HZ_ADJ[h] + ' result to judge (under ' + (TRK.mn || 8) +
+                                           ', or from fewer than 3 filings): '));
     thin.forEach(function(r, k){
       var b = el('button', 'tk' + (r.i === foc ? ' sel' : ''), INV[r.i].m); b.type = 'button';
       b.addEventListener('click', function(){ st.inv = (st.inv === r.i) ? -1 : r.i; hideTip(); resetPaging(); renderAll(); $('c-track').scrollIntoView({block: 'start'}); });
@@ -2790,8 +2792,10 @@ def render(dataset: dict[str, Any]) -> str:
   return (Yahoo prices, dividends included) is compared with the S&amp;P 500 (SPY) over the next 3, 6 and 12 months of
   trading days. A sale "hit" if the stock then lagged the S&amp;P; a new buy if it beat it. "Expected" is how often stocks
   whose 13Fs came out in the same quarters did that anyway, so a good or bad market for stocks doesn't count as skill.
-  "Clear edge" means the hit rate is about two standard errors above expected, "some edge" one. Decisions overlap in time
-  and with ~30 investors one or two will look strong by luck alone, so read these as hints, not proof. Stocks that stopped
+  "Clear edge" means the hit rate is about two standard errors above expected, "some edge" one; moves filed on the same day
+  count as one bundle of evidence (they tend to come out right or wrong together), and a record from fewer than 8 moves or
+  3 filings is too few to judge. With ~30 investors one or two will still look strong by luck alone, so read these as
+  hints, not proof. Stocks that stopped
   trading (taken over, delisted) or aren't on Yahoo aren't graded. The "filed … days ago" dates show how long the market has
   already known about each move.</p>
   <p>13F filings are quarterly, due 45 days after quarter end, and show US-listed long positions only (no shorts; options

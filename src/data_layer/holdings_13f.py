@@ -52,6 +52,11 @@ OPENFIGI_US_VENUES = frozenset({"UA", "UB", "UC", "UD", "UF", "UM", "UN", "UP", 
                                 "UR", "UT", "UU", "UV", "UW", "UX"})
 OPENFIGI_RETRY_SEC = 60  # after a rate-limit answer, wait this long and retry once
 _US_TICKER = re.compile(r"^[A-Z]{1,5}([/.\-][A-Z]{1,2})?$")
+# OpenFIGI's CUSIP index has no US line at all for some US stocks (AvalonBay,
+# Bio-Techne, AES, Atkore when checked), only foreign ones. Many of those
+# carry the US ticker: Mexico's BMV quotes "AES*", some European venues
+# "AVBGBP" or "AMLPUSD". (German codes such as "TE1" or Verizon's "BAC" don't.)
+_CCY_SUFFIX = re.compile(r"^(.+?)(USD|EUR|GBP|GBX|PLN|RUB|CHF|SEK|NOK|DKK|CZK|HUF|CAD|AUD|JPY)$")
 # SEC asks for a descriptive UA with contact info or it returns 403.
 # `os.environ.get(KEY, default)` returns "" when the env var is set to an
 # empty string (which is what GitHub Actions does for an unset secret), so
@@ -581,17 +586,33 @@ def _figi_rows(result: Any) -> list[dict] | None:
     return [] if result.get("warning") else None
 
 
-def _pick_ticker(rows: list[dict]) -> str:
+def _us_from_foreign(ticker: str) -> str:
+    """The US ticker a foreign line's ticker carries ("AES*" -> "AES",
+    "AVBGBP" -> "AVB"), or "" if it doesn't look like it carries one."""
+    if ticker.endswith("*"):
+        cand = ticker[:-1]
+    else:
+        m = _CCY_SUFFIX.match(ticker)
+        cand = m.group(1) if m else ""
+    return cand if _US_TICKER.match(cand) else ""
+
+
+def _pick_ticker(rows: list[dict], taken=lambda t: False) -> str:
     """The ticker to cache from all of a CUSIP's listings: the US composite
-    listing's, else one US venue's. A stock listed only abroad maps to ""
-    (its foreign ticker could name some other US stock); anything else, such
-    as a convertible bond, keeps its first ticker ("AFRM 0 11/15/26")."""
+    listing's, else one US venue's. With no US line, a stock takes the US
+    ticker its foreign lines carry most often, unless taken(ticker) says
+    another CUSIP has it (BMV's "T*" is TELUS, not AT&T); else "" (a foreign
+    ticker could name some other US stock). Anything else, such as a
+    convertible bond, keeps its first ticker ("AFRM 0 11/15/26")."""
     for wanted in (lambda x: x == OPENFIGI_US, lambda x: x in OPENFIGI_US_VENUES):
         for d in rows:
             if d.get("ticker") and wanted(d.get("exchCode")):
                 return d["ticker"]
-    if any(d.get("marketSector") == "Equity" for d in rows):
-        return ""
+    equity = [d for d in rows if d.get("marketSector") == "Equity"]
+    if equity:
+        votes = Counter(c for c in (_us_from_foreign(d.get("ticker") or "") for d in equity)
+                        if c and not taken(c))
+        return votes.most_common(1)[0][0] if votes else ""
     return next((d["ticker"] for d in rows if d.get("ticker")), "")
 
 
@@ -694,13 +715,26 @@ def resolve_cusip_tickers(cusips: set[str], max_budget_sec: float | None = None,
             for c, r in zip(rest, full or []):
                 rows = _figi_rows(r)
                 if rows is not None:
-                    picks[c] = _pick_ticker(rows)
+                    picks[c] = _pick_ticker(
+                        rows, taken=lambda t, c=c: shared[t] - (cache.get(c) == t) > 0)
         for c, t in picks.items():
+            old = cache.get(c)
+            if not t and old:
+                # No US line in OpenFIGI's answer: keep a sound old ticker (or
+                # the one an old foreign line carried) that no other CUSIP has.
+                keep = old if _US_TICKER.match(old) else _us_from_foreign(old)
+                if keep and shared[keep] - (old == keep) <= 0:
+                    t = keep
             if c in cache:
                 rechecked += 1
-                changed += cache[c] != t
+                changed += old != t
             else:
                 mapped += 1
+            if old != t:
+                if old:
+                    shared[old] -= 1
+                if t:
+                    shared[t] += 1
             cache[c] = t
             checked.add(c)
         if rest and full is None:

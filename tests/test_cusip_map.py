@@ -25,6 +25,20 @@ LISTINGS = {
     "00827TAB4": [{"ticker": "AFRM 0 11/15/26", "exchCode": None, "marketSector": "Corp"}],
     "D1668R123": [{"ticker": "DAI", "exchCode": "GR", "marketSector": "Equity"}],  # abroad only
     "BADCUSIP1": None,  # OpenFIGI answers this one with an error
+    # US stocks whose US lines OpenFIGI's CUSIP index lacks (as seen live):
+    "053484101": [{"ticker": "AVBGBP", "exchCode": "ER", "marketSector": "Equity"},   # AvalonBay
+                  {"ticker": "AVBEUR", "exchCode": "ER", "marketSector": "Equity"}],
+    "00130H105": [{"ticker": "AES*", "exchCode": "MM", "marketSector": "Equity"},     # AES
+                  {"ticker": "AES*", "exchCode": "MF", "marketSector": "Equity"},
+                  {"ticker": "AESC", "exchCode": "AV", "marketSector": "Equity"},
+                  {"ticker": "AESD", "exchCode": "PO", "marketSector": "Equity"}],
+    "00912X302": [{"ticker": "ALGBP", "exchCode": "ER", "marketSector": "Equity"},    # Air Lease
+                  {"ticker": "AL1EUR", "exchCode": "ER", "marketSector": "Equity"}],
+    "09073M104": [{"ticker": "TE1", "exchCode": "GR", "marketSector": "Equity"},      # Bio-Techne
+                  {"ticker": "TE1D", "exchCode": "PO", "marketSector": "Equity"}],
+    "09073M999": [{"ticker": "TE1", "exchCode": "GR", "marketSector": "Equity"}],
+    "00206R102": [{"ticker": "T", "exchCode": "US", "marketSector": "Equity"}],       # AT&T
+    "87971M999": [{"ticker": "T*", "exchCode": "MM", "marketSector": "Equity"}],      # TELUS-like
 }
 
 
@@ -97,6 +111,15 @@ def test_pick_ticker_and_rows():
     assert h._pick_ticker(LISTINGS["D1668R123"]) == ""             # a foreign-only stock: none
     assert h._pick_ticker(LISTINGS["00827TAB4"]) == "AFRM 0 11/15/26"  # a bond keeps its name
     assert h._pick_ticker([]) == ""
+    # No US line: the US ticker foreign lines carry, never a German code.
+    assert h._pick_ticker(LISTINGS["053484101"]) == "AVB"
+    assert h._pick_ticker(LISTINGS["00130H105"]) == "AES"
+    assert h._pick_ticker(LISTINGS["00912X302"]) == "AL"
+    assert h._pick_ticker(LISTINGS["09073M104"]) == ""
+    assert h._pick_ticker(LISTINGS["87971M999"]) == "T"
+    assert h._pick_ticker(LISTINGS["87971M999"], taken=lambda t: t == "T") == ""
+    assert [h._us_from_foreign(t) for t in ("AMLPUSD", "AMLPGBX", "ATKR*", "ABC2EUR", "TE1", "BAC", "USD", "VZEUR")] \
+        == ["AMLP", "AMLP", "ATKR", "", "", "", "", "VZ"]
     assert h._figi_rows({"warning": "No identifier found."}) == []
     assert h._figi_rows({"error": "Invalid idValue format."}) is None
     assert h._figi_rows(None) is None
@@ -140,6 +163,27 @@ def test_new_lookups_and_rechecks():
     with faked(cache=out, checked=checked + ["BADCUSIP1"]) as (fake, clock, log):
         h.resolve_cusip_tickers(want - {"BADCUSIP1"})
     assert fake.calls == [] and log.getvalue() == ""
+
+
+def test_no_us_line_in_openfigi():
+    old = {"053484101": "AVB", "09073M104": "TECH", "03463K737": "MBS", "00507V109": "ATVIEUR",
+           "00206R102": "T", "87971M999": "T", "004397105": "XEJ", "001234567": "ZZZ1"}
+    want = set(old) | {"00130H105", "00912X302", "09073M999"}
+    with faked(cache=old) as (fake, clock, log):
+        out = h.resolve_cusip_tickers(want)
+        checked = set(json.loads(h.CUSIP_CHECKED_PATH.read_text()))
+    assert out["053484101"] == "AVB"      # from "AVBGBP"/"AVBEUR"
+    assert out["00130H105"] == "AES"      # new: from BMV's "AES*"
+    assert out["00912X302"] == "AL"       # "ALGBP" (not "AL1EUR")
+    assert out["09073M104"] == "TECH"     # only German codes now: the old ticker stays
+    assert out["09073M999"] == ""         # the same, with no old ticker to keep
+    assert out["03463K737"] == "MBS"      # not found at all: the old ticker stays
+    assert out["00507V109"] == "ATVI"     # ... or the one its old foreign line carried
+    assert out["00206R102"] == "T"        # AT&T, from its US line
+    assert out["87971M999"] == ""         # "T*" -> "T" is AT&T's: neither taken nor kept
+    assert out["004397105"] == "XEJ"      # can't tell this one is wrong: kept, as before
+    assert out["001234567"] == ""         # an odd old ticker carrying nothing: dropped
+    assert checked == want                # all asked about, none to ask again
 
 
 def test_budget_rate_limit_and_fixture_mode():
@@ -199,6 +243,7 @@ def test_recheck_script():
 if __name__ == "__main__":
     test_pick_ticker_and_rows()
     test_new_lookups_and_rechecks()
+    test_no_us_line_in_openfigi()
     test_budget_rate_limit_and_fixture_mode()
     test_recheck_script()
     print("all CUSIP map tests passed")

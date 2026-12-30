@@ -408,11 +408,35 @@ def _sig(x: float, digits: int = 4) -> float:
 # Entry point
 # --------------------------------------------------------------------------
 
+def scope(investors: list) -> tuple[list, list]:
+    """(healthy filers, stock-pickers with a prior filing): who feeds the
+    price and split indexes, and who gets a cost walk."""
+    ok = [i for i in investors if i.status == "ok" and i.as_of]
+    return ok, [i for i in ok if i.style != "diversified" and i.prior_as_of]
+
+
+def all_series(ok: list, pickers: list, cache: dict) -> tuple[dict, dict, dict]:
+    """({picker name: (dates, holdings)}, price index, split ratios).
+
+    Every healthy filer (the diversified funds too, from their latest two
+    filings) feeds the price and split indexes; only the stock-pickers'
+    full histories are walked."""
+    picker_ids = {id(i) for i in pickers}
+    every, mine = [], {}
+    for inv in ok:
+        is_picker = id(inv) in picker_ids
+        s = series(inv, cache.get(str(inv.cik)) if is_picker else None)
+        every.append(s)
+        if is_picker:
+            mine[inv.name] = s
+    price, ratios = indexes(every)
+    return mine, price, ratios
+
+
 def build_estimates(investors: list, budget_sec: float = 0.0) -> dict[str, dict[str, dict]]:
     """{investor name: {cusip: estimate}} for every stock-picker trade between
     its prior and latest filing that has an estimable cost."""
-    ok = [i for i in investors if i.status == "ok" and i.as_of]
-    pickers = [i for i in ok if i.style != "diversified" and i.prior_as_of]
+    ok, pickers = scope(investors)
     cache = load_cache()
     if not _fixture() and pickers:
         stats = backfill(pickers, cache, budget_sec)
@@ -421,17 +445,7 @@ def build_estimates(investors: list, budget_sec: float = 0.0) -> dict[str, dict[
               f"({stats['no_xml']} without an XML table, {stats['errors']} error(s), "
               f"{stats['pending']} left for the next run)")
 
-    # Every healthy filer (the diversified funds too) feeds the price and
-    # split indexes; only the stock-pickers get cost estimates.
-    picker_ids = {id(i) for i in pickers}
-    all_series, mine = [], {}
-    for inv in ok:
-        is_picker = id(inv) in picker_ids
-        s = series(inv, cache.get(str(inv.cik)) if is_picker else None)
-        all_series.append(s)
-        if is_picker:
-            mine[inv.name] = s
-    price, ratios = indexes(all_series)
+    mine, price, ratios = all_series(ok, pickers, cache)
 
     out: dict[str, dict[str, dict]] = {}
     depth = []

@@ -601,7 +601,7 @@ def _pick_ticker(rows: list[dict], taken=lambda t: False) -> str:
     """The ticker to cache from all of a CUSIP's listings: the US composite
     listing's, else one US venue's. With no US line, a stock takes the US
     ticker its foreign lines carry most often, unless taken(ticker) says
-    another CUSIP has it (BMV's "T*" is TELUS, not AT&T); else "" (a foreign
+    another issuer has it (BMV's "T*" is TELUS, not AT&T); else "" (a foreign
     ticker could name some other US stock). Anything else, such as a
     convertible bond, keeps its first ticker ("AFRM 0 11/15/26")."""
     for wanted in (lambda x: x == OPENFIGI_US, lambda x: x in OPENFIGI_US_VENUES):
@@ -639,13 +639,13 @@ def _openfigi_post(jobs: list[dict], headers: dict, deadline: float) -> list | N
     return None
 
 
-def _recheck_rank(ticker: str, shared: Counter) -> int:
+def _recheck_rank(ticker: str, holders: int) -> int:
     """Old mappings most likely to be a foreign line go first: odd-looking
     tickers ("AG8", "MLB1", "RMBS*") and tickers two CUSIPs share (Verizon
     and Bank of America were both "BAC"); bond names ("AFRM 0 11/15/26") last."""
     if " " in ticker:
         return 2
-    return 0 if not _US_TICKER.match(ticker) or shared[ticker] > 1 else 1
+    return 0 if not _US_TICKER.match(ticker) or holders > 1 else 1
 
 
 def resolve_cusip_tickers(cusips: set[str], max_budget_sec: float | None = None,
@@ -669,11 +669,22 @@ def resolve_cusip_tickers(cusips: set[str], max_budget_sec: float | None = None,
     if requests is None or os.environ.get(FIXTURE_ENV) == "1":
         return cache
     checked = _load_cusip_checked()
-    shared = Counter(t for t in cache.values() if t)
+    by_ticker: dict[str, set[str]] = {}
+    for c0, t0 in cache.items():
+        if t0:
+            by_ticker.setdefault(t0, set()).add(c0)
+
+    def taken(t: str, c: str) -> bool:
+        """Another issuer's CUSIP has ticker t. (One issuer's old and new
+        CUSIPs, after a reverse split say, rightly share a ticker; a CUSIP's
+        first six characters name its issuer.)"""
+        return any(x != c and x[:6] != c[:6] for x in by_ticker.get(t, ()))
+
     prio = priority or {}
     new = sorted(c for c in cusips if c not in cache)
     old = sorted((c for c in cusips if cache.get(c) and c not in checked),
-                 key=lambda c: (_recheck_rank(cache[c], shared), -prio.get(c, 0), c))
+                 key=lambda c: (_recheck_rank(cache[c], len(by_ticker.get(cache[c], ()))),
+                                -prio.get(c, 0), c))
     todo = new + old
     if not todo:
         return cache
@@ -715,16 +726,21 @@ def resolve_cusip_tickers(cusips: set[str], max_budget_sec: float | None = None,
             for c, r in zip(rest, full or []):
                 rows = _figi_rows(r)
                 if rows is not None:
-                    picks[c] = _pick_ticker(
-                        rows, taken=lambda t, c=c: shared[t] - (cache.get(c) == t) > 0)
+                    picks[c] = _pick_ticker(rows, taken=lambda t, c=c: taken(t, c))
         for c, t in picks.items():
             old = cache.get(c)
             if not t and old:
-                # No US line in OpenFIGI's answer: keep a sound old ticker (or
-                # the one an old foreign line carried) that no other CUSIP has.
-                keep = old if _US_TICKER.match(old) else _us_from_foreign(old)
-                if keep and shared[keep] - (old == keep) <= 0:
-                    t = keep
+                # No US line in OpenFIGI's answer. A sound old ticker stays even
+                # if another CUSIP has it (a company's old CUSIP, from before a
+                # reincorporation, shares its ticker with the new one), as does a
+                # bond's name; one an old foreign line carried ("ATVIEUR" -> ATVI)
+                # only if no other issuer has it.
+                if _US_TICKER.match(old) or " " in old:
+                    t = old
+                else:
+                    keep = _us_from_foreign(old)
+                    if keep and not taken(keep, c):
+                        t = keep
             if c in cache:
                 rechecked += 1
                 changed += old != t
@@ -732,9 +748,9 @@ def resolve_cusip_tickers(cusips: set[str], max_budget_sec: float | None = None,
                 mapped += 1
             if old != t:
                 if old:
-                    shared[old] -= 1
+                    by_ticker.get(old, set()).discard(c)
                 if t:
-                    shared[t] += 1
+                    by_ticker.setdefault(t, set()).add(c)
             cache[c] = t
             checked.add(c)
         if rest and full is None:

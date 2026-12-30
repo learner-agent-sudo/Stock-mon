@@ -39,6 +39,13 @@ LISTINGS = {
     "09073M999": [{"ticker": "TE1", "exchCode": "GR", "marketSector": "Equity"}],
     "00206R102": [{"ticker": "T", "exchCode": "US", "marketSector": "Equity"}],       # AT&T
     "87971M999": [{"ticker": "T*", "exchCode": "MM", "marketSector": "Equity"}],      # TELUS-like
+    # A company's old CUSIP, after a reincorporation (new issuer number) or a
+    # reverse split (same issuer, new issue number), has no US line any more.
+    "30231G102": [{"ticker": "XOM*", "exchCode": "MM", "marketSector": "Equity"}],
+    "30233Q108": [{"ticker": "XOM", "exchCode": "US", "marketSector": "Equity"}],
+    "00162Q866": [{"ticker": "AMLPUSD", "exchCode": "XS", "marketSector": "Equity"},
+                  {"ticker": "AMLPGBX", "exchCode": "XS", "marketSector": "Equity"},
+                  {"ticker": "AMLP", "exchCode": "XJ", "marketSector": "Equity"}],
 }
 
 
@@ -167,9 +174,11 @@ def test_new_lookups_and_rechecks():
 
 def test_no_us_line_in_openfigi():
     old = {"053484101": "AVB", "09073M104": "TECH", "03463K737": "MBS", "00507V109": "ATVIEUR",
-           "00206R102": "T", "87971M999": "T", "004397105": "XEJ", "001234567": "ZZZ1"}
+           "00206R102": "T", "87971M999": "T*", "004397105": "XEJ", "001234567": "ZZZ1",
+           "30231G102": "XOM", "30233Q108": "XOM", "00162Q866": "AMLPUSD", "00162Q452": "AMLP",
+           "03768E105": "APOEUR", "03769M106": "APO"}
     want = set(old) | {"00130H105", "00912X302", "09073M999"}
-    with faked(cache=old) as (fake, clock, log):
+    with faked(cache=old, checked=["30233Q108", "00162Q452", "03769M106"]) as (fake, clock, log):
         out = h.resolve_cusip_tickers(want)
         checked = set(json.loads(h.CUSIP_CHECKED_PATH.read_text()))
     assert out["053484101"] == "AVB"      # from "AVBGBP"/"AVBEUR"
@@ -180,9 +189,12 @@ def test_no_us_line_in_openfigi():
     assert out["03463K737"] == "MBS"      # not found at all: the old ticker stays
     assert out["00507V109"] == "ATVI"     # ... or the one its old foreign line carried
     assert out["00206R102"] == "T"        # AT&T, from its US line
-    assert out["87971M999"] == ""         # "T*" -> "T" is AT&T's: neither taken nor kept
+    assert out["87971M999"] == ""         # "T*" -> "T" is another issuer's (AT&T's): dropped
     assert out["004397105"] == "XEJ"      # can't tell this one is wrong: kept, as before
     assert out["001234567"] == ""         # an odd old ticker carrying nothing: dropped
+    assert out["30231G102"] == "XOM"      # a sound old ticker stays, though a new CUSIP has it
+    assert out["00162Q866"] == "AMLP"     # the same issuer's other CUSIP has AMLP: fine
+    assert out["03768E105"] == ""         # another issuer's CUSIP has APO: can't tell, dropped
     assert checked == want                # all asked about, none to ask again
 
 

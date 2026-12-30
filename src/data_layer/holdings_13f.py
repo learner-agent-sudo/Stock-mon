@@ -14,8 +14,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import xml.etree.ElementTree as ET
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -30,6 +32,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = REPO_ROOT / "data"
 INVESTORS_PATH = DATA_DIR / "super_investors.json"
 CUSIP_CACHE_PATH = DATA_DIR / "cusip_map.json"
+# CUSIPs whose cached ticker came from the US-listing lookup below. Older
+# entries took OpenFIGI's first listing, often a foreign line, and are
+# re-checked a few hundred per run (and by scripts/recheck_cusips.py).
+CUSIP_CHECKED_PATH = DATA_DIR / "cusip_checked.json"
 HOLDINGS_CACHE_PATH = DATA_DIR / "13f_holdings_cache.json"
 FIXTURE_ENV = "STOCKMON_USE_FIXTURE"
 FIXTURE_DIR = REPO_ROOT / "tests" / "fixtures" / "edgar"
@@ -37,6 +43,15 @@ FIXTURE_DIR = REPO_ROOT / "tests" / "fixtures" / "edgar"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 ARCHIVE_BASE = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}"
 OPENFIGI_URL = "https://api.openfigi.com/v3/mapping"
+# OpenFIGI lists a security on every venue that quotes it, and the first
+# listing is often a foreign line: Verizon's is "BAC" (Frankfurt), Chevron's
+# "CHV", TELUS's "T" (Toronto). Ask for the US composite listing; failing
+# that, take a single US venue's line.
+OPENFIGI_US = "US"
+OPENFIGI_US_VENUES = frozenset({"UA", "UB", "UC", "UD", "UF", "UM", "UN", "UP", "UQ",
+                                "UR", "UT", "UU", "UV", "UW", "UX"})
+OPENFIGI_RETRY_SEC = 60  # after a rate-limit answer, wait this long and retry once
+_US_TICKER = re.compile(r"^[A-Z]{1,5}([/.\-][A-Z]{1,2})?$")
 # SEC asks for a descriptive UA with contact info or it returns 403.
 # `os.environ.get(KEY, default)` returns "" when the env var is set to an
 # empty string (which is what GitHub Actions does for an unset secret), so
@@ -541,59 +556,167 @@ def _save_cusip_cache(cache: dict[str, str]) -> None:
         pass
 
 
-def resolve_cusip_tickers(cusips: set[str],
-                          max_budget_sec: float | None = None) -> dict[str, str]:
+def _load_cusip_checked() -> set[str]:
+    try:
+        data = json.loads(CUSIP_CHECKED_PATH.read_text())
+    except Exception:  # noqa: BLE001 — missing or unreadable: nothing checked yet
+        return set()
+    return {c for c in data if isinstance(c, str)} if isinstance(data, list) else set()
+
+
+def _save_cusip_checked(checked: set[str]) -> None:
+    try:
+        CUSIP_CHECKED_PATH.write_text(json.dumps(sorted(checked), indent=0) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _figi_rows(result: Any) -> list[dict] | None:
+    """The listings in one OpenFIGI mapping result: [] for "not found", None
+    for an error (so the CUSIP is asked about again next time)."""
+    if not isinstance(result, dict):
+        return None
+    if "data" in result:
+        return [d for d in (result.get("data") or []) if isinstance(d, dict)]
+    return [] if result.get("warning") else None
+
+
+def _pick_ticker(rows: list[dict]) -> str:
+    """The ticker to cache from all of a CUSIP's listings: the US composite
+    listing's, else one US venue's. A stock listed only abroad maps to ""
+    (its foreign ticker could name some other US stock); anything else, such
+    as a convertible bond, keeps its first ticker ("AFRM 0 11/15/26")."""
+    for wanted in (lambda x: x == OPENFIGI_US, lambda x: x in OPENFIGI_US_VENUES):
+        for d in rows:
+            if d.get("ticker") and wanted(d.get("exchCode")):
+                return d["ticker"]
+    if any(d.get("marketSector") == "Equity" for d in rows):
+        return ""
+    return next((d["ticker"] for d in rows if d.get("ticker")), "")
+
+
+def _openfigi_post(jobs: list[dict], headers: dict, deadline: float) -> list | None:
+    """POST one batch of mapping jobs: the per-job results in order, or None
+    if OpenFIGI refused or failed. One rate-limit answer is waited out when
+    the budget allows."""
+    for attempt in (0, 1):
+        try:
+            resp = requests.post(OPENFIGI_URL, headers=headers, json=jobs, timeout=20)
+        except Exception:  # noqa: BLE001
+            return None
+        if (resp.status_code == 429 and attempt == 0
+                and deadline - time.monotonic() > OPENFIGI_RETRY_SEC + 30):
+            time.sleep(OPENFIGI_RETRY_SEC)
+            continue
+        if resp.status_code != 200:
+            return None
+        try:
+            out = resp.json()
+        except Exception:  # noqa: BLE001
+            return None
+        return out if isinstance(out, list) and len(out) == len(jobs) else None
+    return None
+
+
+def _recheck_rank(ticker: str, shared: Counter) -> int:
+    """Old mappings most likely to be a foreign line go first: odd-looking
+    tickers ("AG8", "MLB1", "RMBS*") and tickers two CUSIPs share (Verizon
+    and Bank of America were both "BAC"); bond names ("AFRM 0 11/15/26") last."""
+    if " " in ticker:
+        return 2
+    return 0 if not _US_TICKER.match(ticker) or shared[ticker] > 1 else 1
+
+
+def resolve_cusip_tickers(cusips: set[str], max_budget_sec: float | None = None,
+                          cap_sec: float | None = None,
+                          priority: dict[str, float] | None = None) -> dict[str, str]:
     """Map CUSIP -> ticker via OpenFIGI, caching results. Unmapped CUSIPs are
-    cached as "" so we don't re-query them every run.
+    cached as "" so we don't re-query them every run. Requested CUSIPs whose
+    cached ticker predates the US-listing lookup are re-checked after the new
+    ones, likeliest-wrong first, as far as the budget goes.
 
     Hard wall-clock budget so OpenFIGI can never blow the job timeout. Without
     an API key the limit is 25 req/min in batches of 10 — adding a large fund
     like Citadel can introduce thousands of new CUSIPs and consume 20+ minutes
     on a cold cache. When the budget is exhausted we save the partial cache
     and continue; the page falls back to issuer names for unmapped CUSIPs.
+    cap_sec replaces the default cap (10 min with a key, 2 without), and
+    within each likeliness rank, re-checks with a higher `priority` go first;
+    see scripts/recheck_cusips.py.
     """
     cache = _load_cusip_cache()
-    todo = sorted(c for c in cusips if c not in cache)
-    if not todo or requests is None or os.environ.get(FIXTURE_ENV) == "1":
+    if requests is None or os.environ.get(FIXTURE_ENV) == "1":
+        return cache
+    checked = _load_cusip_checked()
+    shared = Counter(t for t in cache.values() if t)
+    prio = priority or {}
+    new = sorted(c for c in cusips if c not in cache)
+    old = sorted((c for c in cusips if cache.get(c) and c not in checked),
+                 key=lambda c: (_recheck_rank(cache[c], shared), -prio.get(c, 0), c))
+    todo = new + old
+    if not todo:
         return cache
     key = os.environ.get("OPENFIGI_API_KEY")
     headers = {"Content-Type": "application/json"}
     batch = 100 if key else 10  # OpenFIGI: 100 jobs/req with key, 10 without
     if key:
         headers["X-OPENFIGI-APIKEY"] = key
-    budget_sec = 600 if key else 120  # plenty when fast; firm cap when slow
+    pause = 0.3 if key else 2.6  # respect 25 req/min without a key
+    budget_sec = cap_sec if cap_sec is not None else (600 if key else 120)
     if max_budget_sec is not None:
         budget_sec = max(0.0, min(budget_sec, max_budget_sec))
     deadline = time.monotonic() + budget_sec
-    resolved = skipped = 0
-    for i in range(0, len(todo), batch):
+    mapped = rechecked = changed = us_failed = 0
+    for n, i in enumerate(range(0, len(todo), batch)):
         if time.monotonic() > deadline:
-            skipped = len(todo) - i
-            print(f"  [13f] OpenFIGI budget ({budget_sec}s) exhausted — "
-                  f"{skipped} of {len(todo)} CUSIPs left unmapped this run.")
             break
         chunk = todo[i:i + batch]
-        body = [{"idType": "ID_CUSIP", "idValue": c} for c in chunk]
-        try:
-            resp = requests.post(OPENFIGI_URL, headers=headers, json=body, timeout=20)
-            if resp.status_code != 200:
-                break  # rate-limited or blocked; keep what we have
-            results = resp.json()
-        except Exception:  # noqa: BLE001
-            break
-        for c, r in zip(chunk, results):
-            ticker = ""
-            for d in (r.get("data") or []):
-                t = d.get("ticker")
-                if t:
-                    ticker = t
-                    break
-            cache[c] = ticker
-            resolved += 1
-        time.sleep(2.6 if not key else 0.3)  # respect 25 req/min without key
-    print(f"  [13f] OpenFIGI: resolved {resolved} new CUSIP(s); "
-          f"{len(cache)} total cached.")
+        picks: dict[str, str] = {}
+        us = _openfigi_post([{"idType": "ID_CUSIP", "idValue": c, "exchCode": OPENFIGI_US}
+                             for c in chunk], headers, deadline)
+        if us is None:
+            us_failed += 1  # fall back to all listings (still preferring a US one)
+            us = [None] * len(chunk)
+        else:
+            time.sleep(pause)
+        rest = []
+        for c, r in zip(chunk, us):
+            t = next((d["ticker"] for d in (_figi_rows(r) or [])
+                      if d.get("ticker") and d.get("exchCode", OPENFIGI_US) == OPENFIGI_US), "")
+            if t:
+                picks[c] = t
+            else:
+                rest.append(c)  # no US listing (a bond?), or the lookup failed
+        full = None
+        if rest:
+            full = _openfigi_post([{"idType": "ID_CUSIP", "idValue": c} for c in rest],
+                                  headers, deadline)
+            for c, r in zip(rest, full or []):
+                rows = _figi_rows(r)
+                if rows is not None:
+                    picks[c] = _pick_ticker(rows)
+        for c, t in picks.items():
+            if c in cache:
+                rechecked += 1
+                changed += cache[c] != t
+            else:
+                mapped += 1
+            cache[c] = t
+            checked.add(c)
+        if rest and full is None:
+            break  # rate-limited or blocked; keep what we have
+        if rest:
+            time.sleep(pause)
+        if n % 25 == 24:  # a long re-check keeps its progress if the job is killed
+            _save_cusip_cache(cache)
+            _save_cusip_checked(checked)
+    left = sum(1 for c in todo if c not in checked)
+    print(f"  [13f] OpenFIGI: {mapped} new CUSIP(s) looked up, {rechecked} older mapping(s) re-checked "
+          f"against the US listing ({changed} changed); {len(cache)} cached"
+          + (f"; {left} left for the next run (budget {budget_sec:.0f}s)" if left else "")
+          + (f"; the US-listing lookup failed for {us_failed} batch(es)" if us_failed else ""))
     _save_cusip_cache(cache)
+    _save_cusip_checked(checked)
     return cache
 
 

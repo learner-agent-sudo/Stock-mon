@@ -458,7 +458,8 @@ def build_track(investors: list, cmap: dict[str, str], resolve=None,
     """The "track" block of the 13F dataset (see summarize for the stats).
 
     events: newest filing first, each {i, k, c, t, s, rd, f, w0, w1, latest,
-    pnl?, loss?, pre?, a, ex: [excess or None per horizon], now?}.
+    pnl?, loss?, pre?, a, ex: [excess or None per horizon], now?, pending?}
+    (pending: its prices haven't been downloaded yet).
     resolve(cusips, budget_sec) -> CUSIP map: one more OpenFIGI pass for
     decisions whose CUSIP the map hasn't seen (older quarters' holdings).
     In fixture mode nothing is fetched unless a yf_module is passed in.
@@ -573,6 +574,8 @@ def build_track(investors: list, cmap: dict[str, str], resolve=None,
             cov["no_symbol"] += 1
         elif r is None:
             cov["pending" if e["s"] not in miss else "no_price"] += 1
+            if e["s"] not in miss:
+                e["pending"] = True   # not downloaded yet (the page shows "…", not "no price")
         elif r.get("a") is None:
             cov["no_price"] += 1
         else:

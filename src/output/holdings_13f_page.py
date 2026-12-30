@@ -229,12 +229,14 @@ def _cost_est(d: dict) -> list | None:
 def build_payload(dataset: dict[str, Any]) -> dict[str, Any]:
     """Compact, client-side-aggregatable view of the dataset.
 
-    inv:  [{n,m,s,st,status,ok,det,q,pq,h,tv}]  (index = investor id)
+    inv:  [{n,m,s,st,status,ok,det,q,pq,h,tv,fd,pfd}]  (index = investor id;
+          fd / pfd = when the latest / prior 13F was first filed)
     stk:  [{c,t,n,k,sec,mc?,d:[[inv_id, action_code, shares_delta, flow, pct, w0, est]]}]
           w0  = position size before the trade, % of the book (null if unknown)
           est = estimated trade price vs average cost, see _cost_est (or null)
           mc  = market cap in dollars, only when known
     cards: {cusip: escaped HTML snapshot card}
+    cal:  the filing calendar (see filing_calendar); trk: the track record (see track_payload)
     """
     investors = dataset.get("investors", [])
     idx = {i.get("name"): n for n, i in enumerate(investors)}
@@ -253,6 +255,9 @@ def build_payload(dataset: dict[str, Any]) -> dict[str, Any]:
             "pq": quarter_label(i.get("prior_as_of")),
             "h": i.get("holdings", 0),
             "tv": i.get("total_value") or 0,
+            # When the latest and prior 13Fs came out (None in older archives).
+            "fd": (i.get("filed") or "")[:10] or None,
+            "pfd": (i.get("prior_filed") or "")[:10] or None,
         })
 
     act_code = {a: n for n, a in enumerate(ACTIONS)}
@@ -290,7 +295,55 @@ def build_payload(dataset: dict[str, Any]) -> dict[str, Any]:
         card = _render_info_card(s) + _render_insider(s)
         if card:
             cards[s.get("cusip", "")] = card
-    return {"inv": inv_out, "stk": stk_out, "cards": cards, "cal": filing_calendar(dataset)}
+    return {"inv": inv_out, "stk": stk_out, "cards": cards, "cal": filing_calendar(dataset),
+            "trk": track_payload(dataset, idx)}
+
+
+TRACK_KINDS = {"NEW": 0, "CUT": 1, "EXIT": 2}
+
+
+def track_payload(dataset: dict[str, Any], idx: dict[str, int]) -> dict | None:
+    """Payload for the "Track record" card (see data_layer/track_record.py),
+    or None for archives without one.
+
+    {hl, asof, base, all, st, ev, cov, mw, mn}
+      st  = {investor id: {sell|loss|buy: [[n, hits, median excess, expected
+             hits, z, verdict] per horizon]}}; all = the same, all investors pooled
+      ev  = [[investor id, kind (0 NEW, 1 CUT, 2 EXIT), ticker, filed, quarter,
+              size (% of the book), at a loss (1/0), priced (1, 0 = no price,
+              2 = not downloaded yet), excess vs SPY
+              3m, 6m, 12m (null: not reached, stopped trading or no price)]],
+              newest filing first, only decisions in stocks with a Yahoo symbol;
+              those in an investor's latest filing add [cusip, since filed] where
+              since filed = [stock return, SPY return, as-of date, trading days]
+              or null
+      asof = the latest close the returns use
+    """
+    t = dataset.get("track")
+    if not isinstance(t, dict) or not isinstance(t.get("events"), list):
+        return None
+    ev = []
+    for e in t["events"]:
+        ii = idx.get(e.get("i"))
+        k = TRACK_KINDS.get(e.get("k"))
+        if ii is None or k is None or not e.get("s") or not e.get("f"):
+            continue
+        w = e.get("w1") if k == 0 else e.get("w0")
+        ex = [_sig4(x) if _num(x) else None for x in (e.get("ex") or [])][:3]
+        ex += [None] * (3 - len(ex))
+        row = [ii, k, e.get("t") or e["s"], str(e["f"])[:10], quarter_label(e.get("rd")),
+               float(f"{w * 100:.3g}") if _num(w) else None, 1 if e.get("loss") else 0,
+               1 if e.get("a") else 2 if e.get("pending") else 0, *ex]
+        if e.get("latest"):
+            now = e.get("now")
+            ok = isinstance(now, list) and len(now) == 4 and _num(now[0]) and _num(now[1])
+            row += [e.get("c") or "", [_sig4(now[0]), _sig4(now[1]), now[2], now[3]] if ok else None]
+        ev.append(row)
+    st = {idx[name]: g for name, g in (t.get("stats") or {}).items()
+          if name in idx and isinstance(g, dict)}
+    return {"hl": t.get("labels") or ["3m", "6m", "12m"], "asof": t.get("px_asof"),
+            "base": t.get("base") or [], "all": t.get("all") or {}, "st": st, "ev": ev,
+            "cov": t.get("coverage") or {}, "mw": t.get("min_weight"), "mn": t.get("min_n")}
 
 
 def filing_calendar(dataset: dict[str, Any]) -> dict | None:
@@ -644,6 +697,61 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.78rem}
 .ctbl{width:100%;border-collapse:collapse;margin-top:.35rem}
 .ctbl th,.ctbl td{text-align:left;padding:.2rem .4rem;border-bottom:1px dotted var(--line2);white-space:nowrap}
 .ctbl th{color:var(--muted);font-weight:400}
+/* Track record: hit rate (dot) against the expected rate (tick) per investor */
+.trk-ctl{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center;margin:.1rem 0 .5rem;font-size:.72rem}
+.trk-lead{font-size:.74rem;color:var(--ink2);margin-bottom:.5rem;line-height:1.5;max-width:62rem}
+.trk-lead b{color:var(--ink);font-weight:600}
+.trk-ax,.trow{display:grid;grid-template-columns:12rem 1fr 3.2rem 7.4rem;gap:0 .7rem;align-items:center}
+.trk-ax{font-size:.6rem;color:var(--muted);padding:0 .2rem .2rem}
+.trk-ax .sc{position:relative;height:12px}
+.trk-ax .sc span{position:absolute;top:0;transform:translateX(-50%)}
+.trk-ax .sc span:nth-child(1){left:0;transform:none} .trk-ax .sc span:nth-child(2){left:25%}
+.trk-ax .sc span:nth-child(3){left:50%} .trk-ax .sc span:nth-child(4){left:75%}
+.trk-ax .sc span:nth-child(5){left:100%;transform:translateX(-100%)}
+.trk-ax .hv{text-align:right}
+.trow{font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer;width:100%;
+  min-height:34px;padding:2px .2rem;border-radius:3px;border-bottom:1px dotted var(--line2)}
+.trow:hover,.trow:focus-visible{background:#132232;outline:none}
+.trow.sel{background:#1a2733}
+.trow.pool{cursor:default;border-bottom:1px solid var(--line)}
+.trow.pool:hover{background:none} .trow.pool:focus-visible{background:#132232}
+.trow .nm{font-size:.72rem;min-width:0}
+.trow .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink)}
+.trow.pool .nm b{color:var(--accent)}
+.trow .nm .sm{font-size:.6rem}
+.trow .nm .vm{display:none} .trow .nm .vm.v-strong{color:var(--ink);font-weight:700}
+.trow .hv{font-size:.76rem;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.trow .vw{font-size:.66rem;color:var(--ink2);white-space:nowrap}
+.trow .vw.v-strong{color:var(--ink);font-weight:700}
+.trow.few .hv,.trow.few .vw{color:var(--muted)}
+.tt{position:relative;height:20px;border-right:1px solid var(--line2);
+  background:linear-gradient(to right,var(--line2) 1px,transparent 1px) 0 0/25% 100% repeat-x}
+.tt .tg{position:absolute;top:9px;height:2px;background:var(--faint)}
+.tt .tx{position:absolute;top:3px;width:2px;height:14px;margin-left:-1px;background:var(--ink2);border-radius:1px}
+.tt .dt{position:absolute;top:5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.trow:hover .tt .dt,.trow.sel .tt .dt{box-shadow:0 0 0 2px #132232}
+.d-strong{background:var(--accent)} .d-some{background:var(--card);border:2px solid var(--accent)}
+.d-none{background:var(--ink2)} .d-opposite{background:var(--card);border:2px solid var(--ink2)}
+.d-few{background:var(--faint)}
+.legend .mk{width:10px;height:10px;border-radius:50%}
+.legend .m-edge{background:var(--accent)} .legend .m-some{border:2px solid var(--accent)}
+.legend .m-none{background:var(--ink2)} .legend .m-opp{border:2px solid var(--ink2)}
+.legend .m-exp{width:2px;height:12px;border-radius:1px;background:var(--ink2)}
+.trk-thin{font-size:.68rem;color:var(--muted);margin:.45rem 0 .2rem;line-height:1.7}
+.trk-thin .tk{font-weight:600;color:var(--ink2)} .trk-thin .tk.sel{color:var(--accent)}
+.trk-focus{border:1px solid var(--line);border-radius:4px;background:var(--card2);padding:.5rem .6rem;margin-bottom:.7rem;font-size:.72rem}
+.trk-fh{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;font-size:.76rem;margin-bottom:.35rem;color:var(--muted)}
+.trk-fh b{color:var(--ink)} .trk-fh .btn{margin-left:auto}
+.trk-focus .dh{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:.7rem 0 .1rem}
+.trk-focus .cap{color:var(--muted);font-size:.66rem;margin-top:.1rem}
+.ctbl th.n,.ctbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ctbl th.cur,.ctbl td.cur{background:#132232}
+.ctbl td .sm{font-size:.62rem}
+.trk-sum td{vertical-align:top} .trk-sum td b{color:var(--ink)}
+.trk-ev{font-size:.7rem} .trk-ev .tkr{font-size:.7rem}
+.trk-ev td.a{font-weight:700} .trk-ev td.so{color:var(--ink2);font-style:italic}
+.trk-ev .ok{color:var(--ink2)}
+.trk-ev tr.go{cursor:pointer} .trk-ev tr.go:hover,.trk-ev tr.go:focus-visible{background:#132232;outline:none}
 /* Pyramids: stacked halves + click-to-list drill-down */
 .half .bar.soft{opacity:.5}
 .half.r .bar.gap{box-shadow:inset 2px 0 0 var(--card)}
@@ -680,6 +788,16 @@ footer p{margin-bottom:.3rem}
   .mv .pl{padding-left:3.6rem}
   .iss{max-width:8.5rem}
   .seg button{padding:.3rem .45rem}
+  /* Track record: the verdict moves under the name; the record shows one horizon. */
+  .trk-ax,.trow{grid-template-columns:7.6rem 1fr 2.6rem;gap:0 .5rem}
+  .trow .vw,.trk-ax .vw,.trk-ax .hv,.trow .nm .md{display:none}
+  .trow .nm .vm{display:inline}
+  .trow .nm .sm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trk-ax .sc span:nth-child(2),.trk-ax .sc span:nth-child(4){display:none}
+  .trk-focus{padding:.45rem .4rem}
+  .trk-focus .oth{display:none}
+  .trk-focus .ctbl th,.trk-focus .ctbl td{padding:.2rem .3rem;white-space:normal}
+  .trk-focus .ctbl td.n{white-space:nowrap}
 }
 /* Very narrow phones (320px): the investor grid scrolls inside its card
    instead of widening the page, and the tables tighten a little more. */
@@ -708,16 +826,18 @@ var MEAS = {
 };
 var st = {group:'picker', inv:-1, scope:'all', measure:'conv', q:'',
           page:{buy:25,sell:25,mixed:25}, sort:{buy:null,sell:null,mixed:null}, open:null,
-          dsize:-1, dcap:-1};  // pyramid row whose drill-down list is open
+          dsize:-1, dcap:-1,   // pyramid row whose drill-down list is open
+          tg:'sell', th:1, tall:0};  // track record: decisions, horizon, full list shown
 // Restore the viewer's last view — only values this version understands, so a
 // stale or hand-edited preference can never break the page.
-var ALLOWED = {group:['picker','all'], scope:['all','mine'], measure:['conv','flow','count']};
+var ALLOWED = {group:['picker','all'], scope:['all','mine'], measure:['conv','flow','count'],
+               tg:['sell','loss','buy'], th:[0,1,2]};
 try {
   var saved = JSON.parse(localStorage.getItem('13f-view') || '{}') || {};
   Object.keys(ALLOWED).forEach(function(k){ if (ALLOWED[k].indexOf(saved[k]) >= 0) st[k] = saved[k]; });
 } catch (e) {}
-function resetPaging(){ st.page = {buy:25, sell:25, mixed:25}; }
-function persist(){ try { localStorage.setItem('13f-view', JSON.stringify({group:st.group, scope:st.scope, measure:st.measure})); } catch (e) {} }
+function resetPaging(){ st.page = {buy:25, sell:25, mixed:25}; st.tall = 0; }
+function persist(){ try { localStorage.setItem('13f-view', JSON.stringify({group:st.group, scope:st.scope, measure:st.measure, tg:st.tg, th:st.th})); } catch (e) {} }
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
@@ -871,6 +991,10 @@ function wireFilters(){
   seg('f-group', function(v){ st.group = v; st.inv = -1; resetPaging(); });
   seg('f-scope', function(v){ st.scope = v; resetPaging(); });
   seg('f-measure', function(v){ st.measure = v; st.sort = {buy:null, sell:null, mixed:null}; resetPaging(); });
+  if ($('trk-g')) {
+    seg('trk-g', function(v){ st.tg = v; });
+    seg('trk-h', function(v){ st.th = +v; });
+  }
   $('f-inv').addEventListener('change', function(){ st.inv = +this.value; resetPaging(); renderAll(); });
   Array.prototype.forEach.call(document.querySelectorAll('.chip[data-i]'), function(c){
     c.addEventListener('click', function(){
@@ -975,7 +1099,8 @@ function renderTakeaways(C){
     var ls = lossS[0];
     ul.appendChild(li(['Sold at a loss: ' + lossS.length + ' of ' + known.length + ' sales with a known cost were clearly below the investor’s est. average cost — biggest: ' +
       invName(ls.d[0]) + (ls.d[1] === 3 ? ' sold out of ' : ' trimmed '), tkBtn(ls.r), ' ≈' + rpct(ls.d[6][0], false) +
-      ' below cost (held since ' + ls.d[6][3] + '). Selling at a loss usually means lost conviction — or tax-loss selling.']));
+      ' below cost (held since ' + ls.d[6][3] + '). ' +
+      (trackHint(ls.d) ? trackHint(ls.d) + '.' : 'Selling at a loss usually means lost conviction — or tax-loss selling.')]));
   }
   var avgDown = lossMoves(C, false).filter(function(m){ return m.v === 'loss'; }).sort(bySize);
   if (avgDown.length) {
@@ -1147,6 +1272,7 @@ function renderInvestors(C){
     b.appendChild(el('span', 'val', valShort(p.buy + p.sell)));
     var acts = el('span', 'acts');
     var total = p.n[0] + p.n[1] + p.n[2] + p.n[3];
+    if (v.fd) acts.appendChild(document.createTextNode('filed ' + fmtD(v.fd) + ' (' + rel(daysFrom(v.fd)) + ') · '));
     if (!total) acts.appendChild(document.createTextNode('no position changes in this view'));
     else {
       acts.appendChild(document.createTextNode('NEW ' + p.n[0] + ' · ADD ' + p.n[1] + ' · TRIM ' + p.n[2] + ' · EXIT ' + p.n[3]));
@@ -1160,6 +1286,8 @@ function renderInvestors(C){
       t.appendChild(el('div', 'tl', v.m + ' · ' + v.n));
       t.appendChild(el('div', 'tr', 'bought ' + fmtM(p.buy, false) + ' · sold ' + fmtM(-p.sell, false)));
       t.appendChild(el('div', 'tr', v.h + ' holdings · 13F book ' + money(v.tv, false)));
+      if (v.fd) t.appendChild(el('div', 'tr', v.q + ' 13F filed ' + fmtD(v.fd, true, true) + ' (' + rel(daysFrom(v.fd)) + ')' +
+                                 (v.pfd ? '; ' + v.pq + ' filed ' + fmtD(v.pfd, false, true) : '')));
       t.appendChild(el('div', 'tr', st.inv === p.i ? 'Click to show the whole group again' : 'Click to show only this investor'));
     });
     b.addEventListener('click', function(){ st.inv = (st.inv === p.i) ? -1 : p.i; hideTip(); resetPaging(); renderAll(); $('dash').scrollIntoView({behavior:'smooth', block:'start'}); });
@@ -1839,8 +1967,17 @@ function renderPnl(C){
     list.appendChild(el('div', 'dh', title));
     if (!items.length) { list.appendChild(el('div', 'empty', empty)); return; }
     items.forEach(function(m){
-      list.appendChild(drillItem([el('b', null, label(m.r.s)), el('span', 'w', invName(m.d[0]) + ' · since ' + m.d[6][3]),
-        el('span', 'a a' + m.d[1], ACT[m.d[1]]), el('span', 'r neg', rpct(m.d[6][0]))], function(){ openStock(m.r.s.c); }));
+      var it = drillItem([el('b', null, label(m.r.s)), el('span', 'w', invName(m.d[0]) + ' · since ' + m.d[6][3]),
+        el('span', 'a a' + m.d[1], ACT[m.d[1]]), el('span', 'r neg', rpct(m.d[6][0]))], function(){ openStock(m.r.s.c); });
+      bindTip(it, function(t){
+        var v = INV[m.d[0]];
+        t.appendChild(el('div', 'tv', label(m.r.s) + ' · ' + v.m));
+        t.appendChild(el('div', 'tr', estLine(m.d)));
+        if (v.fd) t.appendChild(el('div', 'tr', v.q + ' 13F filed ' + fmtD(v.fd, false, true) + ', ' + rel(daysFrom(v.fd))));
+        [sinceLine(m.d[0], m.r.s), trackHint(m.d)].forEach(function(x){ if (x) t.appendChild(el('div', 'tr', x)); });
+        t.appendChild(el('div', 'tr', 'Click for details ↓'));
+      });
+      list.appendChild(it);
     });
   }
   var bySize = function(a, b){ return Math.abs(b.d[4]) - Math.abs(a.d[4]); };
@@ -1991,12 +2128,325 @@ function renderTiming(){
     tr.appendChild(el('td', null, v.m));
     tr.appendChild(el('td', null, r.fl[0][0] + (v.ok ? '' : ' (' + v.status + ')')));
     tr.appendChild(el('td', null, fmtD(r.fl[0][1], true, true)));
+    tr.appendChild(el('td', null, rel(daysFrom(r.fl[0][1]))));
     tr.appendChild(el('td', null, earlyTxt(r.fl[0][2])));
     tr.appendChild(el('td', null, earlyTxt(r.ue)));
     tr.appendChild(el('td', null, nextTxt(r.nx)));
     tb.appendChild(tr);
   });
   $('cal-next-h').textContent = 'Next (' + CAL.q + ')';
+}
+
+/* ---------- track record: how their big moves did after each filing ---------- */
+var TRK = D.trk || null;
+var TGRP = {
+  sell: {name: 'Big sales', past: 'big sales', hit: 'lagged', row: 'Big sales → lagged S&P'},
+  loss: {name: 'Sold at a loss', past: 'sales at a loss', hit: 'lagged', row: 'At a loss → lagged S&P'},
+  buy:  {name: 'New buys', past: 'new buys', hit: 'beat', row: 'New buys → beat S&P'}
+};
+var VERD = {strong: 'clear edge', some: 'some edge', none: 'no clear edge', opposite: 'opposite', few: 'too few to judge'};
+var VRANK = {strong: 0, some: 1, none: 2, opposite: 3, few: 4};
+var TKIND = ['NEW', 'CUT', 'EXIT'], TKCLS = ['a0', 'a2', 'a3'];
+var HZ_LONG = ['3 months', '6 months', '12 months'], HZ_ADJ = ['3-month', '6-month', '12-month'];
+var HZ_DAYS = [96, 188, 372];   // 63 / 126 / 252 trading days in calendar days, plus a few for holidays
+var LATE = {};                   // "investor|cusip" -> decision in that investor's latest 13F
+if (TRK) TRK.ev.forEach(function(e){ if (e[11]) LATE[e[0] + '|' + e[11]] = e; });
+var trkTable = false;            // "Show as a table" left open across re-renders
+function vsSpy(r, b){ return (1 + r) / (1 + b) - 1; }
+function p0(x){ return Math.round(x * 100) + '%'; }
+function vword(s){ return !s || !s[0] ? 'no results yet' : VERD[s[5]] || s[5]; }
+function median(a){
+  a = a.slice().sort(function(x, y){ return x - y; });
+  var n = a.length; return !n ? null : n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+}
+// The kind of past decision a move on this page is: EXIT, a cut of half or
+// more, or a NEW position (what the track record grades); else null.
+function moveGroup(d){
+  if (d[1] === 0) return 'buy';
+  if (d[1] === 3 || (d[1] === 2 && d[5] > 0 && -d[4] >= 0.5 * d[5])) return 'sell';
+  return null;
+}
+// One line on how this investor's earlier decisions of the same kind did.
+function trackHint(d){
+  var g = moveGroup(d), T = TRK && TRK.st[d[0]], h = st.th;
+  if (!g || !T) return '';
+  if (g === 'sell' && d[6] && verdict(d[6]) === 'loss' && T.loss && T.loss[h] && T.loss[h][5] !== 'few') g = 'loss';
+  var s = T[g][h];
+  if (!s || !s[0]) return '';
+  return 'Track record: after ' + s[1] + ' of their ' + s[0] + ' earlier ' + TGRP[g].past + ', the stock went on to ' +
+    (g === 'buy' ? 'beat' : 'lag') + ' the S&P 500 over ' + HZ_LONG[h] + ' (' + p0(s[1] / s[0]) + '; ' + p0(s[3] / s[0]) +
+    ' expected) — ' + vword(s);
+}
+// How the stock has done since the 13F with this move came out.
+function sinceLine(i, s){
+  var e = LATE[i + '|' + s.c], n = e && e[12];
+  if (!n) return '';
+  return 'Since this 13F came out: ' + (s.t || 'the stock') + ' ' + rpct(n[0]) + ' vs the S&P 500 ' + rpct(n[1]) +
+    ' (' + n[3] + ' trading day' + (n[3] === 1 ? '' : 's') + ', to ' + fmtD(n[2]) + ')';
+}
+function trkCell(e, j){
+  var x = e[8 + j];
+  if (typeof x === 'number') {
+    var hit = e[1] === 0 ? x > 0 : x < 0;
+    var td = el('td', 'n', rpct(x));
+    if (hit) td.appendChild(el('span', 'ok', ' ✓'));
+    return td;
+  }
+  if (e[7] === 2) return el('td', 'n flat', '…');         // prices not downloaded yet
+  if (!e[7] || (TRK.asof && pd(e[3]) + HZ_DAYS[j] * 864e5 <= pd(TRK.asof))) return el('td', 'n flat', '—');
+  var n = e[12];
+  if (n && j === soFarCol(e)) return el('td', 'n so', rpct(vsSpy(n[0], n[1])) + ' so far');
+  return el('td', 'n flat', '…');
+}
+// Where a latest decision's "so far" goes: the chosen horizon if it hasn't
+// come yet (phones show only that column), else the first that hasn't.
+function soFarCol(e){
+  if (typeof e[8 + st.th] !== 'number') return st.th;
+  for (var j = 0; j < 3; j++) if (typeof e[8 + j] !== 'number') return j;
+  return -1;
+}
+function trkRow(i, s, h, foc){
+  var pool = i < 0, few = !s || s[5] === 'few';
+  var b = el(pool ? 'div' : 'button', 'trow' + (pool ? ' pool' : '') + (i === foc ? ' sel' : '') + (few ? ' few' : ''));
+  if (pool) b.tabIndex = 0; else b.type = 'button';
+  var name = pool ? 'All stock-pickers' : INV[i].m;
+  // Name block: on phones the verdict moves under the name (.vm) and the
+  // median (.md) drops out, so each row stays two lines tall.
+  var nm = el('span', 'nm'), sm = el('span', 'sm');
+  nm.appendChild(el('b', null, name));
+  if (s && s[0]) {
+    sm.appendChild(el('span', 'vm v-' + s[5], vword(s) + ' · '));
+    sm.appendChild(document.createTextNode(s[0] + ' graded'));
+    sm.appendChild(el('span', 'md', ' · median ' + rpct(s[2]) + ' vs S&P'));
+  } else sm.textContent = 'no ' + HZ_ADJ[h] + ' results yet';
+  nm.appendChild(sm);
+  b.appendChild(nm);
+  var tt = el('span', 'tt');
+  if (s && s[0]) {
+    var hp = s[1] / s[0] * 100, ep = s[3] / s[0] * 100;
+    var gap = el('span', 'tg'); gap.style.left = Math.min(hp, ep) + '%'; gap.style.width = Math.abs(hp - ep) + '%'; tt.appendChild(gap);
+    var tx = el('span', 'tx'); tx.style.left = ep + '%'; tt.appendChild(tx);
+    var dt = el('span', 'dt d-' + s[5]); dt.style.left = hp + '%'; tt.appendChild(dt);
+  }
+  b.appendChild(tt);
+  b.appendChild(el('span', 'hv', s && s[0] ? p0(s[1] / s[0]) : '—'));
+  b.appendChild(el('span', 'vw v-' + (s ? s[5] : 'few'), vword(s)));
+  var G = TGRP[st.tg];
+  b.setAttribute('aria-label', name + ': ' + (s && s[0] ? s[1] + ' of ' + s[0] + ' ' + G.past + ' then ' + G.hit + ' the S&P 500 within ' +
+    HZ_LONG[h] + ', ' + p0(s[1] / s[0]) + ' against ' + p0(s[3] / s[0]) + ' expected: ' : '') + vword(s) +
+    (pool ? '' : '. Click to see each decision.'));
+  bindTip(b, function(t){
+    t.appendChild(el('div', 'tv', name + ' · ' + vword(s)));
+    t.appendChild(el('div', 'tl', G.name + ', judged ' + HZ_LONG[h] + ' after each 13F was filed'));
+    if (s && s[0]) {
+      t.appendChild(el('div', 'tr', s[1] + ' of ' + s[0] + ' (' + p0(s[1] / s[0]) + ') then ' + G.hit + ' the S&P 500'));
+      t.appendChild(el('div', 'tr', 'Expected anyway: ≈' + s[3] + ' (' + p0(s[3] / s[0]) + ') — how often stocks filed in the same quarters did'));
+      t.appendChild(el('div', 'tr', 'Median stock: ' + rpct(s[2]) + ' vs the S&P 500'));
+      if (s[4] != null) t.appendChild(el('div', 'tr', 'z-score ' + s[4].toFixed(1) + ' (2+ = clear edge, 1+ = some, −2 or less = opposite)'));
+      else t.appendChild(el('div', 'tr', 'Fewer than ' + (TRK.mn || 8) + ' results — too few to judge'));
+    } else t.appendChild(el('div', 'tr', 'None has reached ' + HZ_LONG[h] + ' with a price yet.'));
+    if (!pool) t.appendChild(el('div', 'tr', i === foc ? 'Click to show everyone again' : 'Click to see each of their decisions'));
+  });
+  if (!pool) b.addEventListener('click', function(){
+    st.inv = (st.inv === i) ? -1 : i; hideTip(); resetPaging(); renderAll();
+    $('c-track').scrollIntoView({block: 'start'});
+  });
+  return b;
+}
+function trkFocus(i){
+  var v = INV[i], T = TRK.st[i], P = el('div', 'trk-focus');
+  var hd = el('div', 'trk-fh'); hd.appendChild(el('b', null, v.m)); hd.appendChild(el('span', null, v.n));
+  var back = el('button', 'btn', 'Show all investors'); back.type = 'button';
+  back.addEventListener('click', function(){ st.inv = -1; hideTip(); resetPaging(); renderAll(); $('c-track').scrollIntoView({block: 'start'}); });
+  hd.appendChild(back); P.appendChild(hd);
+  var sw = el('div', 'tscroll'), sum = el('table', 'ctbl trk-sum'), hr = el('tr'), sh = el('thead'), sb = el('tbody');
+  // Phones show only the chosen horizon (.oth = the other two).
+  function hz(j){ return j === st.th ? 'cur' : 'oth'; }
+  P.appendChild(el('div', 'cap', 'How often the stock then did what the decision bet on, against how often stocks whose 13Fs came out in the same quarters did (exp.):'));
+  hr.appendChild(el('th', null, ''));
+  HZ_LONG.forEach(function(x, j){ hr.appendChild(el('th', hz(j), 'after ' + x)); });
+  sh.appendChild(hr); sum.appendChild(sh);
+  ['sell', 'loss', 'buy'].forEach(function(g){
+    var tr = el('tr'); tr.appendChild(el('td', null, TGRP[g].row));
+    T[g].forEach(function(s, j){
+      var td = el('td', hz(j));
+      if (!s || !s[0]) td.appendChild(el('span', 'flat', '—'));
+      else {
+        td.appendChild(el('b', null, p0(s[1] / s[0])));
+        td.appendChild(document.createTextNode(' vs ' + p0(s[3] / s[0]) + ' exp.'));
+        td.appendChild(el('span', 'sm', s[1] + ' of ' + s[0] + ' · ' + vword(s)));
+      }
+      tr.appendChild(td);
+    });
+    sb.appendChild(tr);
+  });
+  sum.appendChild(sb); sw.appendChild(sum); P.appendChild(sw);
+
+  var evs = TRK.ev.filter(function(e){ return e[0] === i; });
+  P.appendChild(el('div', 'dh', 'Their big moves, newest first (' + evs.length + ')'));
+  if (!evs.length) { P.appendChild(el('div', 'empty', 'No big moves in stocks with a US ticker on record yet.')); return P; }
+  var lw = el('div', 'tscroll'), lt = el('table', 'ctbl trk-ev'), lh = el('thead'), lr = el('tr'), lb = el('tbody');
+  [['Filed'], ['Move'], ['Stock'], ['Size', 'n oth'], ['vs S&P, 3m', 'n ' + hz(0)], ['vs S&P, 6m', 'n ' + hz(1)], ['vs S&P, 12m', 'n ' + hz(2)]]
+    .forEach(function(c){ lr.appendChild(el('th', c[1] || null, c[0])); });
+  lh.appendChild(lr); lt.appendChild(lh);
+  evs.slice(0, st.tall ? evs.length : 25).forEach(function(e){
+    var tr = el('tr'), f = el('td', null, fmtD(e[3], false, true));
+    if (e[11] != null) f.appendChild(el('span', 'sm', rel(daysFrom(e[3]))));
+    tr.appendChild(f);
+    var mv = el('td', 'a ' + TKCLS[e[1]], TKIND[e[1]]);
+    if (e[6]) mv.appendChild(el('span', 'sm', 'at a loss'));
+    tr.appendChild(mv);
+    tr.appendChild(el('td', 'tkr', e[2]));
+    tr.appendChild(el('td', 'n oth', e[5] != null ? pct(e[5], false) : '?'));
+    for (var j = 0; j < 3; j++) { var c = trkCell(e, j); c.className += ' ' + hz(j); tr.appendChild(c); }
+    if (e[11] && LAST && LAST.rows.some(function(r){ return r.s.c === e[11]; })) {
+      tr.className = 'go'; tr.tabIndex = 0; tr.title = 'Open ' + e[2] + ' in the tables below';
+      var open = function(){ openStock(e[11]); };
+      tr.addEventListener('click', open);
+      tr.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') open(); });
+    }
+    lb.appendChild(tr);
+  });
+  lt.appendChild(lb); lw.appendChild(lt); P.appendChild(lw);
+  if (evs.length > 25 && !st.tall) {
+    var more = el('div', 'more'), all = el('button', 'btn', 'Show all ' + evs.length); all.type = 'button';
+    all.addEventListener('click', function(){ st.tall = 1; renderTrack(); });
+    more.appendChild(all); P.appendChild(more);
+  }
+  P.appendChild(el('div', 'foot', 'Size = the position as a share of their portfolio (before a sale, after a new buy). Returns are the stock’s, ' +
+    'relative to the S&P 500, from the first close after the 13F was filed; ✓ = the call was right (a sale that then lagged, a buy that then beat). ' +
+    '“so far” = since filing, for horizons not reached yet; … = not reached yet, or prices still downloading; — = no price (not on Yahoo, or stopped trading).'));
+  return P;
+}
+function renderTrack(){
+  if (!TRK || !$('c-track')) return;
+  setPressed('trk-g', st.tg); setPressed('trk-h', String(st.th));
+  var g = st.tg, h = st.th, G = TGRP[g];
+  var box = clear($('track')), lead = clear($('trk-lead'));
+  function add(txt, bold){ lead.appendChild(bold ? el('b', null, txt) : document.createTextNode(txt)); }
+  var ids = Object.keys(TRK.st).map(Number).filter(function(i){ return INV[i] && TRK.st[i][g]; });
+  var foc = st.inv >= 0 && TRK.st[st.inv] ? st.inv : -1;
+  var rows = ids.map(function(i){ return {i: i, s: TRK.st[i][g][h]}; });
+  rows.sort(function(a, b){
+    return (VRANK[a.s[5]] - VRANK[b.s[5]]) || ((b.s[4] || 0) - (a.s[4] || 0)) || (b.s[0] - a.s[0]) || INV[a.i].m.localeCompare(INV[b.i].m);
+  });
+  var P = TRK.all[g] && TRK.all[g][h];
+
+  if (foc >= 0) {
+    var v = INV[foc], T = TRK.st[foc], ne = {sell: 0, loss: 0, buy: 0}, first = null;
+    TRK.ev.forEach(function(e){ if (e[0] !== foc) return; if (e[1] === 0) ne.buy++; else { ne.sell++; if (e[6]) ne.loss++; } first = e[4]; });
+    add(v.m + ': ', true);
+    add(ne.sell + ' big sale' + (ne.sell === 1 ? '' : 's') + ' (' + ne.loss + ' at a loss) and ' + ne.buy + ' new buy' + (ne.buy === 1 ? '' : 's') +
+        (first ? ' since ' + first : '') + ' in stocks with a US ticker. ');
+    if (v.fd) { add('Latest 13F (' + v.q + ') filed '); add(fmtD(v.fd, false, true) + ', ' + rel(daysFrom(v.fd)), true);
+                add(' — and the trades in it were made during the quarter before that, so the market may have moved on already.'); }
+    box.appendChild(trkFocus(foc));
+  } else {
+    if (st.inv >= 0) add(INV[st.inv].st === 'picker' ? 'No big moves on record for ' + INV[st.inv].m + ' yet. ' :
+                         INV[st.inv].m + ' isn’t graded here — track records cover the stock-pickers only. ');
+    if (P && P[0]) {
+      add('Across ' + ids.length + ' stock-pickers, ' + P[0].toLocaleString('en-US') + ' ' + G.past + ' have a ' + HZ_ADJ[h] + ' result: the stock then ' + G.hit +
+          ' the S&P 500 '); add(p0(P[1] / P[0]), true); add(' of the time, vs ' + p0(P[3] / P[0]) + ' expected — ' + vword(P) + ' as a group. ');
+      ['strong', 'some', 'opposite'].forEach(function(k){
+        var who = rows.filter(function(r){ return r.s[5] === k; }).map(function(r){ return INV[r.i].s; });
+        if (who.length) { add(VERD[k].charAt(0).toUpperCase() + VERD[k].slice(1) + ': '); add(who.join(', '), true); add('. '); }
+      });
+    } else add('No ' + G.past + ' have a ' + HZ_ADJ[h] + ' result with prices yet — the weekly job downloads more each run. ');
+  }
+  // How old the news is: when the latest 13Fs came out, and what the stocks did since.
+  var fds = INV.filter(function(v){ return v.ok && v.st === 'picker' && v.fd; }).map(function(v){ return v.fd; }).sort();
+  if (foc < 0 && fds.length) {
+    var a0 = -daysFrom(fds[fds.length - 1]), a1 = -daysFrom(fds[0]);
+    add('Their latest 13Fs came out ' + fmtD(fds[0]) + (fds[0] !== fds[fds.length - 1] ? '–' + fmtD(fds[fds.length - 1]) : '') + ' (');
+    add(a0 === a1 ? rel(-a0) : a0 + '–' + a1 + ' days ago', true); add(')');
+    var ls = [], lb = [];
+    TRK.ev.forEach(function(e){ var n = e[12]; if (n) (e[1] === 0 ? lb : ls).push(vsSpy(n[0], n[1])); });
+    if (ls.length || lb.length) {
+      add('; since then the median stock they sold out of or cut has moved ');
+      add(ls.length ? rpct(median(ls)) : 'n/a', true); add(' vs the S&P, their new buys ');
+      add(lb.length ? rpct(median(lb)) : 'n/a', true); add(' — part of any move may already be in the price.');
+    } else add('.');
+  }
+
+  // One investor in focus: just their record (the league comes back with
+  // "Show all investors"); its legend describes the league's marks.
+  var none = !P || !P[0];
+  $('trk-legend').style.display = foc >= 0 || none ? 'none' : '';
+  if (foc >= 0) { trkFoot(h, ids.length); return; }
+  if (none) {
+    // Nothing graded yet (the first runs): each investor's dated list of moves is still useful.
+    var pick = el('div', 'trk-thin');
+    pick.appendChild(document.createTextNode('Meanwhile, pick an investor to see their big moves and when each one was filed: '));
+    ids.slice().sort(function(a, b){ return INV[a].m.localeCompare(INV[b].m); }).forEach(function(i, k){
+      var b = el('button', 'tk', INV[i].m); b.type = 'button';
+      b.addEventListener('click', function(){ st.inv = i; hideTip(); resetPaging(); renderAll(); $('c-track').scrollIntoView({block: 'start'}); });
+      if (k) pick.appendChild(document.createTextNode(', '));
+      pick.appendChild(b);
+    });
+    box.appendChild(pick);
+    trkFoot(h, ids.length);
+    return;
+  }
+
+  // League: one row per investor, best record first.
+  var lst = el('div', 'trk-list');
+  var ax = el('div', 'trk-ax'), sc = el('span', 'sc');
+  ax.appendChild(el('span', 'nm', ''));
+  ['0%', '25%', '50%', '75%', '100%'].forEach(function(x){ sc.appendChild(el('span', null, x)); });
+  ax.appendChild(sc); ax.appendChild(el('span', 'hv', 'hit rate')); ax.appendChild(el('span', 'vw', ''));
+  lst.appendChild(ax);
+  if (P) lst.appendChild(trkRow(-1, P, h, foc));
+  var thin = rows.filter(function(r){ return r.s[5] === 'few'; });
+  rows.forEach(function(r){ if (r.s[5] !== 'few') lst.appendChild(trkRow(r.i, r.s, h, foc)); });
+  box.appendChild(lst);
+  // Investors with too few results get one line of names, still clickable.
+  if (thin.length) {
+    var tl = el('div', 'trk-thin');
+    tl.appendChild(document.createTextNode('Too few ' + G.past + ' with a ' + HZ_ADJ[h] + ' result to judge (under ' + (TRK.mn || 8) + '): '));
+    thin.forEach(function(r, k){
+      var b = el('button', 'tk' + (r.i === foc ? ' sel' : ''), INV[r.i].m); b.type = 'button';
+      b.addEventListener('click', function(){ st.inv = (st.inv === r.i) ? -1 : r.i; hideTip(); resetPaging(); renderAll(); $('c-track').scrollIntoView({block: 'start'}); });
+      if (k) tl.appendChild(document.createTextNode(', '));
+      tl.appendChild(b); tl.appendChild(document.createTextNode(' (' + r.s[0] + ')'));
+    });
+    box.appendChild(tl);
+  }
+
+  // The same numbers as a table.
+  var det = el('details', 'cal-tbl'); det.open = trkTable;
+  det.addEventListener('toggle', function(){ trkTable = det.open; });
+  det.appendChild(el('summary', null, 'Show as a table'));
+  var tw = el('div', 'tscroll'), tb = el('table', 'ctbl'), th = el('thead'), tr0 = el('tr'), body = el('tbody');
+  [['Investor'], ['Graded', 'n'], [G.hit === 'beat' ? 'Beat S&P' : 'Lagged S&P', 'n'], ['Hit rate', 'n'], ['Expected', 'n'], ['Median vs S&P', 'n'], ['Verdict']]
+    .forEach(function(c){ tr0.appendChild(el('th', c[1] || null, c[0])); });
+  th.appendChild(tr0); tb.appendChild(th);
+  (P ? [{i: -1, s: P}] : []).concat(rows).forEach(function(r){
+    var s = r.s, tr = el('tr'), has = s && s[0];
+    tr.appendChild(el('td', null, r.i < 0 ? 'All stock-pickers' : INV[r.i].m));
+    tr.appendChild(el('td', 'n', has ? String(s[0]) : '0'));
+    tr.appendChild(el('td', 'n', has ? String(s[1]) : '—'));
+    tr.appendChild(el('td', 'n', has ? p0(s[1] / s[0]) : '—'));
+    tr.appendChild(el('td', 'n', has ? p0(s[3] / s[0]) : '—'));
+    tr.appendChild(el('td', 'n', has ? rpct(s[2]) : '—'));
+    tr.appendChild(el('td', null, vword(s)));
+    body.appendChild(tr);
+  });
+  tb.appendChild(body); tw.appendChild(tb); det.appendChild(tw); box.appendChild(det);
+  trkFoot(h, ids.length);
+}
+// Coverage: what is and isn't graded yet, and the caveats.
+function trkFoot(h, nInv){
+  var cv = TRK.cov || {}, gr = cv.graded || [];
+  var ft = 'Prices: Yahoo Finance' + (TRK.asof ? ', to ' + fmtD(TRK.asof, false, true) : '') + '. ' +
+    (cv.events || 0).toLocaleString('en-US') + ' big moves since ' + (TRK.ev.length ? TRK.ev[TRK.ev.length - 1][4] : '—') +
+    ' (exits and 50%+ cuts of positions worth ' + Math.round((TRK.mw || 0.01) * 100) + '%+ of the portfolio, new positions of ' + Math.round((TRK.mw || 0.01) * 100) + '%+); graded at 3/6/12 months: ' +
+    gr.map(function(x){ return (x || 0).toLocaleString('en-US'); }).join(' / ') + '. Not graded: ' + (cv.no_symbol || 0).toLocaleString('en-US') +
+    ' in stocks without a US ticker, ' + (cv.no_price || 0).toLocaleString('en-US') + ' with no Yahoo price (delisted or renamed)' +
+    (cv.pending ? ', ' + cv.pending.toLocaleString('en-US') + ' still being downloaded' : '') + '. ';
+  if (TRK.base && TRK.base[h] && TRK.base[h][0] != null) ft += 'Over all those years, ' + p0(TRK.base[h][0]) + ' of the stocks lagged the S&P over ' + HZ_LONG[h] +
+    ' (n = ' + TRK.base[h][1].toLocaleString('en-US') + ') — "expected" uses the same share for each quarter separately. ';
+  ft += 'With ~' + nInv + ' investors and three kinds of decision, one or two will look strong by luck alone.';
+  $('trk-foot').textContent = ft;
 }
 
 /* ---------- tables ---------- */
@@ -2045,12 +2495,18 @@ function detailNode(r){
   r.moves.slice().sort(function(a, b){ return Math.abs(b[3]) - Math.abs(a[3]); }).forEach(function(d){
     var v = INV[d[0]], m = el('div', 'mv');
     m.appendChild(el('span', 'a a' + d[1], ACT[d[1]]));
-    var who = el('span', 'who'); who.appendChild(el('b', null, v.m)); who.appendChild(el('span', null, v.n + ' · ' + v.q)); m.appendChild(who);
+    var who = el('span', 'who'); who.appendChild(el('b', null, v.m));
+    who.appendChild(el('span', null, v.n + ' · ' + v.q + (v.fd ? ' · filed ' + fmtD(v.fd) + ', ' + rel(daysFrom(v.fd)) : '')));
+    m.appendChild(who);
     m.appendChild(el('span', 'r ' + cls(d[2]), shares(d[2]) + ' sh'));
     m.appendChild(el('span', 'r ' + cls(d[3]), money(d[3])));
     m.appendChild(el('span', 'r pct ' + cls(d[4]), pct(d[4]) + ' of port.'));
     var x = estLine(d);
     if (x) m.appendChild(el('span', 'pl' + (verdict(d[6]) === 'loss' ? ' loss' : ''), x));
+    var sn = sinceLine(d[0], r.s);
+    if (sn) m.appendChild(el('span', 'pl', sn));
+    var th = trackHint(d);
+    if (th) m.appendChild(el('span', 'pl', th));
     td.appendChild(m);
   });
   var tr = el('tr', 'drowx'); tr.id = 'd-' + r.s.c; tr.appendChild(td);
@@ -2148,7 +2604,7 @@ function renderAll(){
   var C = compute(); LAST = C;
   renderFilters(); renderKpis(C); renderTakeaways(C); renderMovers(C); renderCharts(C);
   renderSizePyramid(C); renderCapPyramid(C); renderMine(C);
-  renderSectors(C); renderInvestors(C); renderHeatmap(C); renderTables(C);
+  renderSectors(C); renderInvestors(C); renderHeatmap(C); renderTables(C); renderTrack();
   fitNums($('dash'));
 }
 wireFilters();
@@ -2204,12 +2660,22 @@ def render(dataset: dict[str, Any]) -> str:
     <div class="chart" id="calmap"></div>
     <div class="legend"><span><i class="dot now"></i>latest 13F</span><span><i class="dot past"></i>earlier quarters (up to 8)</span><span><i class="ln dl"></i>filing deadline</span></div>
     <div class="foot">Each dot is placed by how many days before that quarter’s deadline it was filed. The deadline is 45 days after quarter end, moved to the next business day when it falls on a weekend or US federal holiday. “Next” = that deadline minus the investor’s usual (median) lead time. A fund can also get SEC permission to hold back a position for a while (confidential treatment) and report it later in an amendment.</div>
-    <details class="cal-tbl"><summary>Show as a table</summary><div class="tscroll"><table class="ctbl"><thead><tr><th>Investor</th><th>Latest 13F</th><th>Filed</th><th>Timing</th><th>Usually</th><th id="cal-next-h">Next</th></tr></thead><tbody id="cal-tbody"></tbody></table></div></details>
+    <details class="cal-tbl"><summary>Show as a table</summary><div class="tscroll"><table class="ctbl"><thead><tr><th>Investor</th><th>Latest 13F</th><th>Filed</th><th>Age</th><th>Timing</th><th>Usually</th><th id="cal-next-h">Next</th></tr></thead><tbody id="cal-tbody"></tbody></table></div></details>
   </div></section>
 """
 
     n_pick = sum(1 for i in dataset.get("investors", []) if i.get("status") == "ok" and i.get("style") != "diversified")
     n_all = sum(1 for i in dataset.get("investors", []) if i.get("status") == "ok")
+
+    track_card = ""
+    if payload.get("trk"):
+        track_card = """<section class="card" id="c-track"><h2>Track record: did their big moves pay off? <span class="hint">vs the S&amp;P 500 · timed from each 13F’s filing date · click an investor</span></h2>
+  <div class="body"><div class="trk-ctl"><span class="fgroup"><span class="flabel">Decisions</span><span class="seg" id="trk-g" role="group" aria-label="Which decisions"><button type="button" data-v="sell">Big sales</button><button type="button" data-v="loss">Sold at a loss</button><button type="button" data-v="buy">New buys</button></span></span>
+    <span class="fgroup"><span class="flabel">Judged after</span><span class="seg" id="trk-h" role="group" aria-label="Judged after"><button type="button" data-v="0">3 months</button><button type="button" data-v="1">6 months</button><button type="button" data-v="2">12 months</button></span></span></div>
+    <p class="trk-lead" id="trk-lead"></p><div id="track"></div>
+    <div class="legend" id="trk-legend"><span><i class="mk m-edge"></i>their hit rate: clear edge</span><span><i class="mk m-some"></i>some edge</span><span><i class="mk m-none"></i>no clear edge</span><span><i class="mk m-opp"></i>opposite</span><span><i class="mk m-exp"></i>expected (stocks filed in the same quarters)</span></div>
+    <div class="foot" id="trk-foot"></div></div></section>
+"""
 
     if stocks:
         dash = f"""
@@ -2254,7 +2720,7 @@ def render(dataset: dict[str, Any]) -> str:
   <section class="card"><h2>Selling below cost <span class="hint">click for details</span></h2>
     <div class="body plist" id="pnl-list"></div></section>
 </div>
-<div class="grid2 wrap-gap">
+{track_card}<div class="grid2 wrap-gap">
   <section class="card"><h2>Trade-size pyramid <span class="hint">trades by % of portfolio · click a row to list</span></h2><div class="body" id="pyr-size"></div></section>
   <section class="card"><h2>Company-size pyramid <span class="hint" id="pyr-cap-h"></span></h2><div class="body" id="pyr-cap"></div></section>
 </div>
@@ -2318,6 +2784,16 @@ def render(dataset: dict[str, Any]) -> str:
   start and end prices (average cost; splits detected), and a sale is compared the same way. "At a loss" means the sale was
   below the estimated cost even at the better of the two quarter-end prices. Positions older than the history we have are
   compared with the oldest price we have instead (◇). Estimates only — the real trade prices aren't public.</p>
+  <p><b>Track record.</b> From up to 10 years of each stock-picker's 13Fs we take their big moves: complete exits and cuts
+  of half or more of a position worth 1%+ of the portfolio, and new positions of 1%+. The clock starts at the first close
+  after the 13F was filed — when you could first have acted on it, often 6 weeks or more after the trade — and the stock's
+  return (Yahoo prices, dividends included) is compared with the S&amp;P 500 (SPY) over the next 3, 6 and 12 months of
+  trading days. A sale "hit" if the stock then lagged the S&amp;P; a new buy if it beat it. "Expected" is how often stocks
+  whose 13Fs came out in the same quarters did that anyway, so a good or bad market for stocks doesn't count as skill.
+  "Clear edge" means the hit rate is about two standard errors above expected, "some edge" one. Decisions overlap in time
+  and with ~30 investors one or two will look strong by luck alone, so read these as hints, not proof. Stocks that stopped
+  trading (taken over, delisted) or aren't on Yahoo aren't graded. The "filed … days ago" dates show how long the market has
+  already known about each move.</p>
   <p>13F filings are quarterly, due 45 days after quarter end, and show US-listed long positions only (no shorts; options
   excluded). Investors file on different days, so near a deadline some are a quarter behind — each one's quarter is shown
   above. Filers more than a quarter behind are marked stale and excluded. Prices in the company cards come from Yahoo

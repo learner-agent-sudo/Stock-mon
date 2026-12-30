@@ -278,6 +278,7 @@ def test_build_track_when_yahoo_refuses():
     yf = FakeYF({k: v for k, v in _prices("2026-02-27").items() if k != "SPY"})
     t = _run(yf, "2026-03-01")
     assert yf.calls == ["SPY"] and mem.data["miss"] == {} and t["coverage"]["pending"] == 6
+    assert sum(1 for e in t["events"] if e.get("pending")) == 6     # the page shows "…", not "no price"
     # Every symbol empty: after EMPTY_STOP in a row, undo those misses and stop.
     saved = tr.EMPTY_STOP
     tr.EMPTY_STOP = 2
@@ -288,6 +289,7 @@ def test_build_track_when_yahoo_refuses():
         assert yf.calls[0] == "SPY" and sorted(yf.calls[1:]) == ["BBB", "LLL"]
         assert mem.data["miss"] == {"SSS": ["2025-01-01", 3]}
         assert t["coverage"]["pending"] == 5 and t["coverage"]["no_price"] == 1
+        assert not [e for e in t["events"] if e["s"] == "SSS" and e.get("pending")]   # a known miss
     finally:
         tr.EMPTY_STOP = saved
     # No time left: SPY only, the rest waits for the next run.

@@ -40,11 +40,35 @@ def popularity() -> Counter:
     return seen
 
 
+def probe(cusips: list[str]) -> None:
+    """Print OpenFIGI's raw listings for some CUSIPs, with and without the US
+    filter, to see why one maps the way it does. Changes nothing."""
+    import requests
+    for exch in ("US", None):
+        jobs = [dict({"idType": "ID_CUSIP", "idValue": c}, **({"exchCode": exch} if exch else {}))
+                for c in cusips]
+        resp = requests.post(h13.OPENFIGI_URL, json=jobs, timeout=30)
+        print(f"[probe] exchCode={exch}: HTTP {resp.status_code}")
+        for c, r in zip(cusips, resp.json() if resp.status_code == 200 else []):
+            rows = r.get("data") or []
+            print(f"  {c}: " + (r.get("warning") or r.get("error") or f"{len(rows)} listing(s)"))
+            for d in rows[:40]:
+                print(f"    {d.get('ticker')!s:10} {d.get('exchCode')!s:5} {d.get('marketSector')!s:7} "
+                      f"{d.get('securityType')!s:16} {d.get('name')}")
+        import time
+        time.sleep(3)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--budget-sec", type=int, default=50 * 60,
                         help="Wall-clock budget for OpenFIGI (default 3000s).")
+    parser.add_argument("--probe", default="",
+                        help="Comma-separated CUSIPs: print OpenFIGI's listings and stop.")
     args = parser.parse_args()
+    if args.probe:
+        probe([c.strip() for c in args.probe.split(",") if c.strip()])
+        return 0
     before = h13._load_cusip_cache()
     after = h13.resolve_cusip_tickers(set(before), max_budget_sec=args.budget_sec,
                                       cap_sec=args.budget_sec, priority=popularity())

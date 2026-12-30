@@ -12,6 +12,10 @@ on:
         description: "Wall-clock budget for OpenFIGI lookups (seconds)"
         required: false
         default: "3000"
+      probe:
+        description: "Debug: comma-separated CUSIPs to print OpenFIGI's listings for (changes nothing)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -40,7 +44,8 @@ jobs:
         env:
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
           PYTHONUNBUFFERED: "1"
-        run: python scripts/recheck_cusips.py --budget-sec ${{ inputs.budget_sec }}
+          PROBE: ${{ inputs.probe }}
+        run: python scripts/recheck_cusips.py --budget-sec "${{ inputs.budget_sec }}" --probe "$PROBE"
 
       # Also after a failed re-check: the script saves its progress as it goes.
       - name: Commit the corrected map

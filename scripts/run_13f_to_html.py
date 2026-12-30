@@ -22,6 +22,16 @@ DOCS_DIR = REPO_ROOT / "docs"
 HISTORY_DIR = DOCS_DIR / "history"
 
 
+def archive_copy(dataset: dict) -> dict:
+    """The dataset as archived weekly: the track record keeps its summary but
+    not its ~5,000 decisions (≈1 MB a week, and rebuilt from the history and
+    the price cache on every run anyway)."""
+    track = dataset.get("track")
+    if not isinstance(track, dict) or "events" not in track:
+        return dataset
+    return {**dataset, "track": {k: v for k, v in track.items() if k != "events"}}
+
+
 def main() -> None:
     db.init_schema()
     db.seed_default_settings()
@@ -47,7 +57,7 @@ def main() -> None:
     # Compact JSON: each weekly archive is several MB and is deployed with the
     # Pages site, so indentation alone cost ~2.4 MB per week.
     (HISTORY_DIR / f"13f-{date_tag}.json").write_text(
-        json.dumps(dataset, separators=(",", ":")), encoding="utf-8")
+        json.dumps(archive_copy(dataset), separators=(",", ":")), encoding="utf-8")
 
     print(f"\nWrote docs/13f.html ({len(html) / 1e6:.1f} MB, "
           f"{len(dataset.get('stocks', []))} stocks, "

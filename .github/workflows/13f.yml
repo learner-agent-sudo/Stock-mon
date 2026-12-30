@@ -23,7 +23,7 @@ concurrency:
 jobs:
   thirteen-f:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_final.outputs.page_url }}
@@ -49,6 +49,8 @@ jobs:
           # Identifies us to SEC EDGAR (required) and lifts OpenFIGI limits.
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
+          # Print each phase's log line as it happens, not all at the end.
+          PYTHONUNBUFFERED: "1"
         run: python scripts/run_13f_to_html.py
 
       - name: Commit results back to the repo

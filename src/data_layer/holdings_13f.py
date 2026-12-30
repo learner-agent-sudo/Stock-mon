@@ -48,12 +48,13 @@ SEC_THROTTLE_SEC = 0.2  # SEC fair-access: stay well under 10 req/s
 # (Citadel, Point72, etc. — 5-10 MB info tables) can never blow the job.
 SEC_PHASE_BUDGET_SEC = 720
 _sec_phase_deadline = 0.0  # set per run from build_dataset()
-# Whole-build wall-clock budget. The job timeout is 20 min; the SEC phase,
-# OpenFIGI, ticker info, Wikipedia and insider phases each have their own
-# cap, but on a cold-cache week (e.g. the Saturday after a 13F deadline,
-# when every investor has a new filing) their caps could add up past the
-# job timeout. Every enrichment phase is clamped to what's left of this.
-BUILD_BUDGET_SEC = 14 * 60
+# Whole-build wall-clock budget. The job timeout is 45 min; the SEC phase,
+# OpenFIGI, track record, ticker info, Wikipedia and insider phases each
+# have their own cap, but on a cold-cache week (e.g. the Saturday after a
+# 13F deadline, when every investor has a new filing) their caps could add
+# up past the job timeout. Every enrichment phase is clamped to what's left
+# of this. (18 min = the 14 the other phases had, plus the track record's 4.)
+BUILD_BUDGET_SEC = 18 * 60
 # An investor whose latest 13F is more than this far behind the newest
 # filing in the set is "stale": its quarter-over-quarter change is old news
 # (e.g. a fund that stopped filing) and would pollute this quarter's totals.
@@ -812,6 +813,22 @@ def build_dataset(watchlist_tickers: set[str] | None = None,
 
     stocks = aggregate(investors, cusip_to_ticker, watchlist, cats, estimates)
 
+    # Each stock-picker's track record: how stocks did, against SPY, after
+    # their big moves (exits, cuts and new positions of 1%+ of the book) were
+    # filed. One more OpenFIGI pass maps older quarters' CUSIPs. Leaves at
+    # least 6 minutes for the enrichment phases below.
+    track = None
+    try:
+        from . import track_record
+        track_budget = max(0.0, min(track_record.BUDGET_SEC, remaining() - 360))
+        track = track_record.build_track(
+            investors, cusip_to_ticker, budget_sec=track_budget,
+            resolve=lambda cusips, sec: resolve_cusip_tickers(cusips, max_budget_sec=sec))
+    except Exception as exc:  # noqa: BLE001 — the track record is a nice-to-have
+        import traceback
+        print(f"  [13f] track: CRASHED: {type(exc).__name__}: {exc}")
+        traceback.print_exc()
+
     # Attach brief company info + price for each mapped ticker (build-time
     # snapshot; the page is static). Fetching for ALL ~8000 unique stocks is
     # impractical — fetch in priority order (see info_fetch_order) and let
@@ -898,10 +915,15 @@ def build_dataset(watchlist_tickers: set[str] | None = None,
              "prior_total_value": portfolio_value(i.prior),
              # When they file: latest filing date + days-after-quarter-end
              # of their recent 13Fs (drives the page's filing calendar).
-             **filing_timing(i.filings)}
+             **filing_timing(i.filings),
+             # When the prior quarter's 13F came out (the page shows how old
+             # both are: a move filed weeks ago may be priced in already).
+             "prior_filed": ((i.filings[1].get("first_filed") or i.filings[1].get("filing_date"))
+                             if len(i.filings) > 1 else None)}
             for i in investors
         ],
         "stocks": stocks,
+        "track": track,
         "watchlist_size": len(watchlist),
         "cusips_mapped": sum(1 for v in cusip_to_ticker.values() if v),
         "cusips_total": len(all_cusips),

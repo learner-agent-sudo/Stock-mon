@@ -310,6 +310,28 @@ def test_no_filing_date_and_fixture_mode():
     assert t["coverage"]["pending"] == 2 and all(e["ex"] == [None, None, None] for e in t["events"])
 
 
+def test_dataset_and_archive():
+    import contextlib
+    import io
+    import importlib.util
+    before = h13.HOLDINGS_CACHE_PATH.read_bytes() if h13.HOLDINGS_CACHE_PATH.exists() else None
+    with contextlib.redirect_stdout(io.StringIO()):
+        ds = h13.build_dataset(set(), {})
+    if before is not None:
+        assert h13.HOLDINGS_CACHE_PATH.read_bytes() == before        # the offline build leaves data/ alone
+    assert isinstance(ds["track"], dict) and ds["track"]["labels"] == ["3m", "6m", "12m"]
+    assert all("prior_filed" in i for i in ds["investors"])
+    spec = importlib.util.spec_from_file_location(
+        "run13f", Path(__file__).resolve().parent.parent / "scripts" / "run_13f_to_html.py")
+    run = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(run)
+    full = {"stocks": [], "track": {"base": [[0.5, 10]], "events": [{"i": "P"}], "coverage": {"events": 1}}}
+    arch = run.archive_copy(full)
+    assert "events" not in arch["track"] and arch["track"]["base"] == [[0.5, 10]]
+    assert full["track"]["events"] == [{"i": "P"}]                  # the page still gets them
+    assert run.archive_copy({"track": None}) == {"track": None}
+
+
 if __name__ == "__main__":
     test_symbols_and_filed_dates()
     test_decisions_from_history()
@@ -319,4 +341,5 @@ if __name__ == "__main__":
     test_build_track_cache_backoff_and_budget()
     test_build_track_when_yahoo_refuses()
     test_no_filing_date_and_fixture_mode()
+    test_dataset_and_archive()
     print("all track tests passed")
